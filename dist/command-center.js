@@ -491,7 +491,7 @@ const platformCatalog = [
   ['Social',['X (Twitter)','LinkedIn','Instagram','TikTok','YouTube','Reddit','Threads','Bluesky']],
   ['AI subscriptions',['ChatGPT / Codex','Claude','Gemini','Antigravity','Grok','Cursor','GitHub Copilot','Perplexity']]
 ];
-const prefilled = {'GitHub':'github.com/' + GITHUB_OWNER,'X (Twitter)':'@' + X_HANDLE};
+const prefilled = {'GitHub':'github.com/' + GITHUB_OWNER,'X (Twitter)':'@' + X_HANDLE,'YesWeHack':'https://yeswehack.com/hunters/victrvondoom'};
 
 let googleToken = null;
 async function loadGis() {
