@@ -23,6 +23,12 @@
       "category": "bug-bounty"
     },
     {
+      "platform": "HackenProof",
+      "handle": "victrvondoom",
+      "url": "https://hackenproof.com/hackers/victrvondoom",
+      "category": "bug-bounty"
+    },
+    {
       "platform": "Live dashboard",
       "handle": "Dayboard",
       "url": "https://to-do-list-jet-omega.vercel.app",

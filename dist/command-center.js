@@ -11,8 +11,18 @@ const X_HANDLE = 'VICTRV0ND00M';
 const defaults = () => ({
   accounts:[], platforms:{}, registrations:{}, repoScan:null, posts:[], papers:[],
   notify:false, notified:{}, googleClientId:'', place:null,
-  bountyAccounts:[{id:'ywh-victrvondoom',platform:'YesWeHack',handle:'victrvondoom',url:'https://yeswehack.com/hunters/victrvondoom',email:'',status:'active',note:''}]
+  bountyAccounts:[], removedSeeds:[]
 });
+// Public accounts the owner gave us; added once, and stay removed if the owner removes them.
+const bountySeeds = [
+  {id:'ywh-victrvondoom',platform:'YesWeHack',handle:'victrvondoom',url:'https://yeswehack.com/hunters/victrvondoom',email:'',status:'active',note:''},
+  {id:'hackenproof-victrvondoom',platform:'HackenProof',handle:'victrvondoom',url:'https://hackenproof.com/hackers/victrvondoom',email:'',status:'active',note:''}
+];
+function seedBounty() {
+  for (const seed of bountySeeds) {
+    if (!state.bountyAccounts.some(acc => acc.id === seed.id) && !state.removedSeeds.includes(seed.id)) state.bountyAccounts.push({...seed});
+  }
+}
 let state = defaults();
 function load() {
   state = defaults();
@@ -32,6 +42,7 @@ function save() {
   try { localStorage.setItem(key,JSON.stringify(state)); } catch { /* quota or private mode */ }
 }
 load();
+seedBounty();
 
 // ---------- small DOM helpers (same class names as the rest of Dayboard) ----------
 function el(tag,text = '',className = '') {
@@ -487,13 +498,13 @@ export function showRepos(panel,ctx) {
 
 const platformCatalog = [
   ['Hackathons',['Devpost','Unstop','Devfolio','HackerEarth','HackCulture','Reskilll','lablab.ai','Apart Research','Kaggle','MLH']],
-  ['Bug bounty',['HackerOne','Bugcrowd','Intigriti','YesWeHack','Immunefi','Cantina','Sherlock','Code4rena','CodeHawks','Google Bug Hunters']],
+  ['Bug bounty',['HackerOne','Bugcrowd','Intigriti','YesWeHack','Immunefi','Cantina','Sherlock','Code4rena','CodeHawks','Google Bug Hunters','HackenProof']],
   ['Research',['Google Scholar','ORCID','arXiv','Semantic Scholar','OpenReview','ResearchGate']],
   ['Code',['GitHub','GitLab','LeetCode','Codeforces','Hugging Face']],
   ['Social',['X (Twitter)','LinkedIn','Instagram','TikTok','YouTube','Reddit','Threads','Bluesky']],
   ['AI subscriptions',['ChatGPT / Codex','Claude','Gemini','Antigravity','Grok','Cursor','GitHub Copilot','Perplexity']]
 ];
-const prefilled = {'GitHub':'github.com/' + GITHUB_OWNER,'X (Twitter)':'@' + X_HANDLE,'YesWeHack':'https://yeswehack.com/hunters/victrvondoom'};
+const prefilled = {'GitHub':'github.com/' + GITHUB_OWNER,'X (Twitter)':'@' + X_HANDLE,'YesWeHack':'https://yeswehack.com/hunters/victrvondoom','HackenProof':'https://hackenproof.com/hackers/victrvondoom'};
 
 let googleToken = null;
 async function loadGis() {
@@ -811,7 +822,7 @@ export function showBountyPlatforms(panel) {
       const actions = el('div','','cc-buttons');
       if (acc.url) actions.append(a('Open profile',acc.url));
       if (acc.email) actions.append(a('Mail',gmailSearch(acc.email,acc.platform)));
-      actions.append(btn('Remove',() => { state.bountyAccounts = state.bountyAccounts.filter(x => x.id !== acc.id); save(); paint(); },'danger-quiet'));
+      actions.append(btn('Remove',() => { state.bountyAccounts = state.bountyAccounts.filter(x => x.id !== acc.id); if (bountySeeds.some(x => x.id === acc.id)) state.removedSeeds.push(acc.id); save(); paint(); },'danger-quiet'));
       return [el('strong',acc.platform),acc.handle || '—',email,status,acc.note || '—',actions];
     });
     const counts = {};

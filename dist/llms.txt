@@ -8,6 +8,7 @@ Machine-readable version: /agent.json (regenerated daily by GitHub Actions). Gen
 - GitHub: https://github.com/victrvondoom
 - X (Twitter): https://x.com/VICTRV0ND00M
 - YesWeHack: https://yeswehack.com/hunters/victrvondoom
+- HackenProof: https://hackenproof.com/hackers/victrvondoom
 - Live dashboard: https://to-do-list-jet-omega.vercel.app
 
 ## Hackathons not started yet (open deadlines)
