@@ -10,7 +10,8 @@ const X_HANDLE = 'VICTRV0ND00M';
 
 const defaults = () => ({
   accounts:[], platforms:{}, registrations:{}, repoScan:null, posts:[], papers:[],
-  notify:false, notified:{}, googleClientId:'', place:null
+  notify:false, notified:{}, googleClientId:'', place:null,
+  bountyAccounts:[{id:'ywh-victrvondoom',platform:'YesWeHack',handle:'victrvondoom',url:'https://yeswehack.com/hunters/victrvondoom',email:'',status:'active',note:''}]
 });
 let state = defaults();
 function load() {
@@ -333,7 +334,8 @@ export function briefMarkdown(ctx) {
     '',
     '## Profiles',
     ...profiles.map(p => '- ' + p.platform + ': ' + p.url),
-    ...Object.entries(state.platforms).filter(([,v]) => v.handle).map(([name,v]) => '- ' + name + ': ' + v.handle)
+    ...Object.entries(state.platforms).filter(([,v]) => v.handle).map(([name,v]) => '- ' + name + ': ' + v.handle),
+    ...state.bountyAccounts.map(acc => '- ' + acc.platform + ' (bug bounty): ' + (acc.url || acc.handle))
   ];
   return lines.join('\n');
 }
@@ -772,4 +774,57 @@ export function tickCountdowns(root) {
   for (const node of root?.querySelectorAll?.('.cc-count') ?? []) {
     if (node.dataset?.deadline) node.textContent = preciseCountdown(node.dataset.deadline);
   }
+}
+
+// ---------- Bug bounty → My platforms (many accounts per platform) ----------
+const bountyPlatformNames = ['YesWeHack','HackerOne','Bugcrowd','Intigriti','Immunefi','Cantina','Sherlock','Code4rena','CodeHawks','Google Bug Hunters','Synack','HackenProof','Open Bug Bounty','Huntr','Other'];
+const bountyProfileUrl = (platform,handle) => {
+  const h = encodeURIComponent(handle);
+  return ({YesWeHack:'https://yeswehack.com/hunters/' + h,HackerOne:'https://hackerone.com/' + h,Bugcrowd:'https://bugcrowd.com/' + h,Intigriti:'https://app.intigriti.com/profile/' + h,Immunefi:'https://immunefi.com/profile/' + h,Code4rena:'https://code4rena.com/@' + h,HackenProof:'https://hackenproof.com/hackers/' + h})[platform] ?? '';
+};
+export function showBountyPlatforms(panel) {
+  const box = el('section','','cc-bounty-platforms');
+  box.id = 'my-platforms';
+  const paint = () => {
+    const form = el('form','','cc-inline');
+    const platform = select('Platform',bountyPlatformNames.map(n => [n,n]),'YesWeHack',() => {});
+    const handle = input('Username / handle');
+    const url = input('Profile URL (optional, auto-filled)','','url');
+    const mail = select('Email used',[['','Email used?'],...state.accounts.map(acc => [acc.email,acc.email])],'',() => {});
+    const note = input('Note (team, KYC done, payout…)');
+    const add = el('button','Add account','primary');
+    add.type = 'submit';
+    form.append(platform,handle,url,mail,note,add);
+    form.addEventListener('submit',event => {
+      event.preventDefault();
+      const h = handle.value.trim();
+      const u = url.value.trim() || bountyProfileUrl(platform.value,h);
+      if (!h && !u) return;
+      if (u && !/^https?:\/\//.test(u)) return;
+      state.bountyAccounts.push({id:uid(),platform:platform.value,handle:h,url:u,email:mail.value,status:'active',note:note.value.trim()});
+      save();
+      paint();
+    });
+    const rows = state.bountyAccounts.map(acc => {
+      const status = select('Status of ' + acc.platform + ' ' + acc.handle,[['active','Active'],['kyc','KYC pending'],['paused','Paused']],acc.status,value => { acc.status = value; save(); });
+      const email = select('Email for ' + acc.platform,[['','—'],...state.accounts.map(x => [x.email,x.email])],acc.email,value => { acc.email = value; save(); });
+      const actions = el('div','','cc-buttons');
+      if (acc.url) actions.append(a('Open profile',acc.url));
+      if (acc.email) actions.append(a('Mail',gmailSearch(acc.email,acc.platform)));
+      actions.append(btn('Remove',() => { state.bountyAccounts = state.bountyAccounts.filter(x => x.id !== acc.id); save(); paint(); },'danger-quiet'));
+      return [el('strong',acc.platform),acc.handle || '—',email,status,acc.note || '—',actions];
+    });
+    const counts = {};
+    for (const acc of state.bountyAccounts) counts[acc.platform] = (counts[acc.platform] ?? 0) + 1;
+    box.replaceChildren(
+      el('h3','My platforms'),
+      el('p','Every bug bounty account you own, as many per platform as you like. Only public profile links: never put passwords here. Saved in this browser; emails come from the Accounts tab.','meta'),
+      el('p',state.bountyAccounts.length + ' accounts · ' + Object.entries(counts).map(([k,v]) => k + ' ' + v).join(' · '),'cc-summary'),
+      form,
+      table(['Platform','Handle','Email','Status','Note',''],rows,'No accounts yet. Add your first one above.'),
+      a('Manage linked emails in Accounts →','#accounts')
+    );
+  };
+  paint();
+  panel.append(box);
 }

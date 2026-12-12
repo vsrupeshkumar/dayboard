@@ -8,7 +8,7 @@ import {aossieResearch,cohortTiers} from './selection-research.js';
 import {sobData} from './sob-data.js';
 import {renderSob,sobRoute} from './sob-tracker.js';
 import {readState,writeState} from './storage.js';
-import {mountClock,startAgent,showAgent,showRepos,showAccounts,showSocial,showResearch,tickCountdowns,preciseCountdown} from './command-center.js';
+import {mountClock,startAgent,showAgent,showRepos,showAccounts,showSocial,showResearch,tickCountdowns,preciseCountdown,showBountyPlatforms} from './command-center.js';
 
 const sections = [
   ['radar','Catch-up radar','Urgent & today','⚡'],
@@ -923,6 +923,7 @@ function showBug() {
     toolbar,
     body
   );
+  showBountyPlatforms(panel);
   addForm(panel,'Add bug bounty programs in plain text','Company | Program type | Deadline | https://policy-url',lines => {
     const parsed = lines.map(line => line.split('|').map(value => value.trim()));
     if (!parsed.length || parsed.some(parts => !parts[0] || parts.length > 4 || (parts[3] && !/^https?:\/\//.test(parts[3])))) {
