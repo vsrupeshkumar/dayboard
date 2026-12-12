@@ -2,7 +2,7 @@
 
 > Dayboard: public, machine-readable state of victrvondoom’s hackathons, repositories and profiles. Private data (mail, registrations, account emails) is never published here; it stays in the owner’s browser.
 
-Machine-readable version: /agent.json (regenerated daily by GitHub Actions). Generated 2026-12-12T13:00:30.309Z.
+Machine-readable version: /agent.json (regenerated daily by GitHub Actions). Generated 2026-12-12T20:06:16.994Z.
 
 ## Profiles
 - GitHub: https://github.com/victrvondoom
@@ -38,11 +38,17 @@ Machine-readable version: /agent.json (regenerated daily by GitHub Actions). Gen
 - Twilio Voice AI Hackathon (Devpost) — started, deadline 2027-01-25T17:00:00-08:00, repos: twilio
 
 ## Hackathon repos not in the tracker yet
+- to-do-list: …” line
+- CLINI-CASE: OneAquaHealth IEEE Global Hackathon — Track 7: Digital Health Standards
 - seed-global-hackathon: seed global hackathon
-- FLY.IO-HACKSGIVING: FLY.IO HACKSGIVING
+- Resolve-wipsr-Solve: Scaler × Wispr Hackathon
+- BUILD-2036: BUILD 2036 Hackathon
+- FLY.IO-HACKSGIVING: Hacksgiving 2026)
 - RL-GYM-HACK-PROTOTYPE: RL GYM HACK PROTOTYPE
+- HELLO---a-nexconn-based-chat-SDK: challenge: everything after commit 8bcf07a
 - Global-AI-Hackathon: Global AI Hackathon
 - Payment-Reconciliation: Payment Reconciliation
+- Proxy-Lexsi-AI-Safety: Lexsi AI Safety & Alignment Hackathon
 - Reddit-s-Game-of-the-Day-Hackathon: Reddit s Game of the Day Hackathon
 - DAYOPS---Startup-Buildathon-India-2026: DAYOPS Startup Buildathon India 2026
 - Kidney-AI-Discovery-Challenge: Kidney AI Discovery Challenge
@@ -62,6 +68,10 @@ Machine-readable version: /agent.json (regenerated daily by GitHub Actions). Gen
 - EthnoHack: EthnoHack
 - Food-AgTech-Innovation-Challenge: Food AgTech Innovation Challenge
 - Future-Health-Digital-Innovation-Challenge: Future Health Digital Innovation Challenge
-- Redeem: Redeem
+- Redeem: Y Combinator x Symphony Buildathon, run with Bolna
+- Resolve: WeMakeDevs × Wispr Flow "No Hands" hackathon
+- qloo: Qloo Agentic Hackathon
 - 2026-Epic-AI-MegaJam: 2026 Epic AI MegaJam
 - NEAR-HACKATHON: NEAR HACKATHON
+- Open-Agent: Open Agent Hackathon 2026
+- CLIMATE-CHAIN: IEEE ClimateChain Global Hackathon 2026
