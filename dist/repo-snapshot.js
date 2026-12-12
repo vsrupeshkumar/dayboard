@@ -11,7 +11,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/id-aathar",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "payment-canary-lab",
@@ -20,7 +21,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/payment-canary-lab",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "silicon-valley-buildathon-",
@@ -29,7 +31,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/silicon-valley-buildathon-",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "LTA",
@@ -38,7 +41,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/LTA",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Night-Shift",
@@ -47,7 +51,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Night-Shift",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "twilio",
@@ -56,7 +61,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/twilio",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Neo4js",
@@ -65,7 +71,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Neo4js",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "adaptation-challenge",
@@ -74,7 +81,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/adaptation-challenge",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "CLINI-CASE",
@@ -83,7 +91,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/CLINI-CASE",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "to-do-list",
@@ -92,7 +101,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/to-do-list",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "HACK-SHAKTIDB",
@@ -101,7 +111,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/HACK-SHAKTIDB",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Prompt-Expert",
@@ -110,7 +121,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Prompt-Expert",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "seed-global-hackathon",
@@ -119,7 +131,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/seed-global-hackathon",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Resolve-wipsr-Solve",
@@ -128,7 +141,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Resolve-wipsr-Solve",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "BUILD-2036",
@@ -137,7 +151,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/BUILD-2036",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "AwaazGriha",
@@ -146,7 +161,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/AwaazGriha",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Flag-bisect",
@@ -155,7 +171,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Flag-bisect",
    "claims": [],
-   "readme": " Flag-bisect sits next to your self-hosted [Flagsmith](https://github.com/Flagsmith/flagsmith). It works only through Flagsmith's public API and Flagsmith's own evaluation engine, so Flagsmith stays the source of truth and is never modified. > **Toggle Wars 2026**, the WeMakeDevs × Flagsmith Experimentation Hackathon, **Track 03: Build on Open Source Flagsmith.** > An independent community project: not an official Flagsmith product, and not endorsed by Flagsmith. ![The Rehearsal dashboard: 5,004 identities evaluated, 529 changing, a 10.57% blast radius, a 3D population with the old and new VIP"
+   "readme": " Flag-bisect sits next to your self-hosted [Flagsmith](https://github.com/Flagsmith/flagsmith). It works only through Flagsmith's public API and Flagsmith's own evaluation engine, so Flagsmith stays the source of truth and is never modified. > **Toggle Wars 2026**, the WeMakeDevs × Flagsmith Experimentation Hackathon, **Track 03: Build on Open Source Flagsmith.** > An independent community project: not an official Flagsmith product, and not endorsed by Flagsmith. ![The Rehearsal dashboard: 5,004 identities evaluated, 529 changing, a 10.57% blast radius, a 3D population with the old and new VIP",
+   "readmeChecked": true
   },
   {
    "name": "automate-open-source",
@@ -164,7 +181,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/automate-open-source",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "BAND-DARK-FACTORY",
@@ -173,7 +191,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/BAND-DARK-FACTORY",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "FLY.IO-HACKSGIVING",
@@ -182,7 +201,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/FLY.IO-HACKSGIVING",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "gta6-mod-extensions",
@@ -191,7 +211,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/gta6-mod-extensions",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "roblox-dev",
@@ -200,7 +221,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/roblox-dev",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "track-1-flagsmith",
@@ -209,7 +231,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/track-1-flagsmith",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "RL-GYM-HACK-PROTOTYPE",
@@ -218,7 +241,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/RL-GYM-HACK-PROTOTYPE",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "NADI-GRID",
@@ -227,7 +251,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/NADI-GRID",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "ContextCon-2027",
@@ -236,7 +261,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/ContextCon-2027",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "VoltSwarm",
@@ -245,7 +271,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/VoltSwarm",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "HELLO---a-nexconn-based-chat-SDK",
@@ -254,7 +281,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/HELLO---a-nexconn-based-chat-SDK",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Global-AI-Hackathon",
@@ -263,7 +291,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Global-AI-Hackathon",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "CubeSat-security-model",
@@ -272,7 +301,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/CubeSat-security-model",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Payment-Reconciliation",
@@ -281,7 +311,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Payment-Reconciliation",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Payment-Reconciliation-leetcode-week-1",
@@ -290,7 +321,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Payment-Reconciliation-leetcode-week-1",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "SYSTEM-DESIGN",
@@ -299,7 +331,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/SYSTEM-DESIGN",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "DATA-STRUCTURES-ALGORITHM",
@@ -308,7 +341,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/DATA-STRUCTURES-ALGORITHM",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Festiv-Bazaar",
@@ -317,7 +351,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Festiv-Bazaar",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Proxy-Lexsi-AI-Safety",
@@ -326,7 +361,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Proxy-Lexsi-AI-Safety",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "open-serv",
@@ -335,7 +371,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/open-serv",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Silicon-Valley-Buildathon",
@@ -344,7 +381,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Silicon-Valley-Buildathon",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Reddit-s-Game-of-the-Day-Hackathon",
@@ -353,7 +391,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Reddit-s-Game-of-the-Day-Hackathon",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Open-Agentic-Web-Challenge",
@@ -362,7 +401,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Open-Agentic-Web-Challenge",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Relate-by-Neo4j-Hackathon",
@@ -371,7 +411,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Relate-by-Neo4j-Hackathon",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "-BuildHybridAI-2026",
@@ -380,7 +421,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/-BuildHybridAI-2026",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Groundwork",
@@ -389,7 +431,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Groundwork",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "DAYOPS---Startup-Buildathon-India-2026",
@@ -398,7 +441,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/DAYOPS---Startup-Buildathon-India-2026",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "OPEN-KIRO",
@@ -407,7 +451,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/OPEN-KIRO",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "HETIC---AI-AGENTS-FOR-FOUNDERS",
@@ -416,7 +461,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/HETIC---AI-AGENTS-FOR-FOUNDERS",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "RESOLVE-WISPR-AND-SOLVE",
@@ -425,7 +471,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/RESOLVE-WISPR-AND-SOLVE",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "CONTEXT-COURT---ATLASSIAN",
@@ -434,7 +481,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/CONTEXT-COURT---ATLASSIAN",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "TOGGLE-WARS---Test-Something-Real",
@@ -443,7 +491,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/TOGGLE-WARS---Test-Something-Real",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "TOGGLE-WARS---AI-Agents-and-Feature-Flags-",
@@ -452,7 +501,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/TOGGLE-WARS---AI-Agents-and-Feature-Flags-",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "INHEIR---Real-Estate-and-Land",
@@ -461,7 +511,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/INHEIR---Real-Estate-and-Land",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "REBASE",
@@ -470,7 +521,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/REBASE",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Blaise-Raman-technology",
@@ -479,7 +531,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Blaise-Raman-technology",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Kidney-AI-Discovery-Challenge",
@@ -488,7 +541,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Kidney-AI-Discovery-Challenge",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "SCOPELOCK",
@@ -497,7 +551,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/SCOPELOCK",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "datanova",
@@ -506,7 +561,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/datanova",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "DATASETS",
@@ -515,7 +571,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/DATASETS",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "toggle-wars",
@@ -524,7 +581,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/toggle-wars",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "RIPPLE",
@@ -533,7 +591,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/RIPPLE",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "phytograph",
@@ -542,7 +601,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/phytograph",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "ODSC-Nebius-Hackathon",
@@ -551,7 +611,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/ODSC-Nebius-Hackathon",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "QNX-Global-Hack",
@@ -560,7 +621,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/QNX-Global-Hack",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "AWS-MSP-AI-Hackathon",
@@ -569,7 +631,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/AWS-MSP-AI-Hackathon",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "kubryx",
@@ -578,7 +641,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/kubryx",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Festive-Hacks",
@@ -587,7 +651,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Festive-Hacks",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Arbiter-Hacks",
@@ -596,7 +661,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Arbiter-Hacks",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Alipay-AI-Payment-PAYATHON",
@@ -605,7 +671,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Alipay-AI-Payment-PAYATHON",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "SafeSpace-Hacks",
@@ -614,7 +681,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/SafeSpace-Hacks",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Meta-VR-Star",
@@ -623,7 +691,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Meta-VR-Star",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "HETIC-2026",
@@ -632,7 +701,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/HETIC-2026",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Solar-Filament-Segmentation-Challenge-2026",
@@ -641,7 +711,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Solar-Filament-Segmentation-Challenge-2026",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "FlagOS-Open-Computing-Global-Challenge-Season-2-",
@@ -650,7 +721,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/FlagOS-Open-Computing-Global-Challenge-Season-2-",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "PowerUp-Drenthe-Hackathon",
@@ -659,7 +731,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/PowerUp-Drenthe-Hackathon",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "ARC-Prize-2026-Paper-Track",
@@ -668,7 +741,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/ARC-Prize-2026-Paper-Track",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Kiroween",
@@ -677,7 +751,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Kiroween",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Threat-Intelligence-Threat-Modelling-Hackathon",
@@ -686,7 +761,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Threat-Intelligence-Threat-Modelling-Hackathon",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Agent-Attribution-Hackathon",
@@ -695,7 +771,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Agent-Attribution-Hackathon",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "AI-x-Epistemics-Research-Sprint",
@@ -704,7 +781,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/AI-x-Epistemics-Research-Sprint",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Swarm-Alignment-Hackathon",
@@ -713,7 +791,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Swarm-Alignment-Hackathon",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "HACKGLOBAL",
@@ -722,7 +801,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/HACKGLOBAL",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "HPCL",
@@ -731,7 +811,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/HPCL",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "EthnoHack",
@@ -740,7 +821,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/EthnoHack",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Tw1tchCh4tX",
@@ -749,7 +831,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Tw1tchCh4tX",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Mozilla-Otari",
@@ -758,7 +841,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Mozilla-Otari",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Food-AgTech-Innovation-Challenge",
@@ -767,7 +851,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Food-AgTech-Innovation-Challenge",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Future-Health-Digital-Innovation-Challenge",
@@ -776,7 +861,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Future-Health-Digital-Innovation-Challenge",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Stranger-Builds",
@@ -785,7 +871,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Stranger-Builds",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Vultr-Agent-Rush-lablab.ai-",
@@ -794,7 +881,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Vultr-Agent-Rush-lablab.ai-",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Lexsi-AI-Safety",
@@ -803,7 +891,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Lexsi-AI-Safety",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Adaptive-Crisis-Outbuild-systems",
@@ -812,7 +901,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Adaptive-Crisis-Outbuild-systems",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "PERSONAL-AI-SUPERCOMPUTER",
@@ -821,7 +911,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/PERSONAL-AI-SUPERCOMPUTER",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "AGENT-MEMORY",
@@ -830,7 +921,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/AGENT-MEMORY",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Redeem",
@@ -839,7 +931,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Redeem",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Resolve",
@@ -848,7 +941,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Resolve",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "TAMIL-COMMUNITY-",
@@ -857,7 +951,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/TAMIL-COMMUNITY-",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "qloo",
@@ -866,7 +961,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/qloo",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "flip-the-switch",
@@ -875,7 +971,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/flip-the-switch",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "2026-Epic-AI-MegaJam",
@@ -884,7 +981,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/2026-Epic-AI-MegaJam",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "NEAR-HACKATHON",
@@ -893,7 +991,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/NEAR-HACKATHON",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "payoff",
@@ -902,7 +1001,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/payoff",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "IEEE-AgeTech-Global-Datasets",
@@ -911,7 +1011,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/IEEE-AgeTech-Global-Datasets",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "AR-SPECS",
@@ -920,7 +1021,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/AR-SPECS",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Vultr-Agent-Rush",
@@ -929,7 +1031,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Vultr-Agent-Rush",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Sim4Life",
@@ -938,7 +1041,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Sim4Life",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Resolve---Wispr-and-Solve",
@@ -947,7 +1051,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Resolve---Wispr-and-Solve",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "Open-Agent",
@@ -956,7 +1061,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/Open-Agent",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "RECLAIM",
@@ -965,7 +1071,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/RECLAIM",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "CLIMATE-CHAIN",
@@ -974,7 +1081,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/CLIMATE-CHAIN",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   },
   {
    "name": "CARDIOTWIN",
@@ -983,7 +1091,8 @@ export const repoSnapshot = {
    "fork": false,
    "url": "https://github.com/victrvondoom/CARDIOTWIN",
    "claims": [],
-   "readme": ""
+   "readme": "",
+   "readmeChecked": true
   }
  ]
 };

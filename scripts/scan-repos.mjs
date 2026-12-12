@@ -25,7 +25,7 @@ async function fromSearch(dir) {
   for (const file of files.filter(f => /^repos_.*\.json$/.test(f))) {
     for (const item of JSON.parse(await fs.readFile(path.join(dir, file), 'utf8')).items ?? []) {
       if (item.private) continue;
-      repos.set(item.name, {name:item.name, description:item.description ?? '', pushed:item.pushed_at, fork:item.fork, url:item.html_url, claims:[], readme:''});
+      repos.set(item.name, {name:item.name, description:item.description ?? '', pushed:item.pushed_at, fork:item.fork, url:item.html_url, claims:[], readme:'', readmeChecked:true});
     }
   }
   for (const file of files.filter(f => /^code_.*\.json$/.test(f))) {

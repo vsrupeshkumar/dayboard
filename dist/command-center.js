@@ -225,7 +225,8 @@ async function scanGitHub(onProgress) {
   if (scanning) return;
   scanning = true;
   try {
-    const previous = new Map(currentRepos().map(repo => [repo.name,repo]));
+    // Snapshot repos were already read by the daily scan; only re-read READMEs of repos pushed since.
+    const previous = new Map(currentRepos().map(repo => [repo.name,state.repoScan?.repos?.length ? repo : {...repo,readmeChecked:true}]));
     const listed = [];
     for (let page = 1; page <= 10; page++) {
       onProgress('Listing repositories… page ' + page);
@@ -247,17 +248,16 @@ async function scanGitHub(onProgress) {
         let readme = old?.readme ?? '';
         let readmeChecked = Boolean(old?.readmeChecked && old.pushed === repo.pushed_at);
         if (!repo.fork && !readmeChecked) {
-          for (const file of ['README.md','readme.md','Readme.md']) {
-            try {
-              const res = await fetch('https://raw.githubusercontent.com/' + GITHUB_OWNER + '/' + encodeURIComponent(repo.name) + '/HEAD/' + file);
-              if (!res.ok) continue;
+          // One request finds the README whatever its file name (README.md, readme.md, Readme.rst…).
+          try {
+            const res = await fetch('https://api.github.com/repos/' + GITHUB_OWNER + '/' + encodeURIComponent(repo.name) + '/readme',{headers:{Accept:'application/vnd.github.raw+json'}});
+            if (res.ok) {
               const text = await res.text();
               claims = extractClaims(text);
               readme = text.replace(/\s+/g,' ').slice(0,600);
-              break;
-            } catch { /* network hiccup: keep what we had */ }
-          }
-          readmeChecked = true;
+              readmeChecked = true;
+            } else if (res.status === 404) readmeChecked = true; // repo has no README
+          } catch { /* network hiccup: try again next scan */ }
         }
         repos.push({name:repo.name,description:repo.description ?? '',pushed:repo.pushed_at,fork:repo.fork,url:repo.html_url,claims,readme,readmeChecked});
         onProgress('Reading READMEs… ' + (++done) + ' / ' + listed.length);
