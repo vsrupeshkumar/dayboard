@@ -1,6 +1,6 @@
 {
   "about": "Dayboard: public, machine-readable state of victrvondoom’s hackathons, repositories and profiles. Private data (mail, registrations, account emails) is never published here; it stays in the owner’s browser.",
-  "generatedAt": "2026-12-12T20:06:16.994Z",
+  "generatedAt": "2026-12-13T13:29:21.065Z",
   "site": "https://to-do-list-jet-omega.vercel.app",
   "instructionsForAgents": "Act proactively: start with hackathons whose state is \"not-started\" and whose deadline is nearest, then repos with stale pushes before an open deadline. Every new hackathon repo should say “Built for <hackathon name>” in its README so it maps automatically.",
   "profiles": [
@@ -36,16 +36,6 @@
     }
   ],
   "hackathons": [
-    {
-      "id": "cyberpeace",
-      "title": "CyberPeace Foundation ISR Innovation Hackathon",
-      "platform": "Unstop",
-      "source": "https://api.unstop.com/competitions/cyberpeace-foundation-isr-innovation-hackathon-defence-intelligence-summit-2027-iit-madras-1794097",
-      "deadline": "2026-12-13T18:00:00+05:30",
-      "open": true,
-      "state": "not-started",
-      "repos": []
-    },
     {
       "id": "hackz",
       "title": "HackZ’26 · Anna University",
@@ -186,6 +176,12 @@
       "state": "started",
       "repos": [
         {
+          "name": "QNX-TWIG",
+          "url": "https://github.com/victrvondoom/QNX-TWIG",
+          "pushed": "2026-12-12T05:24:28Z",
+          "evidence": "repo name"
+        },
+        {
           "name": "QNX-Global-Hack",
           "url": "https://github.com/victrvondoom/QNX-Global-Hack",
           "pushed": "2026-11-05T07:54:21Z",
@@ -268,7 +264,7 @@
         {
           "name": "id-aathar",
           "url": "https://github.com/victrvondoom/id-aathar",
-          "pushed": "2026-12-12T12:12:20Z",
+          "pushed": "2026-12-12T20:32:49Z",
           "evidence": "README “built for” line"
         }
       ]
@@ -299,6 +295,12 @@
       "open": true,
       "state": "started",
       "repos": [
+        {
+          "name": "ContextCourt--Atlassian-teams",
+          "url": "https://github.com/victrvondoom/ContextCourt--Atlassian-teams",
+          "pushed": "2026-12-13T04:53:08Z",
+          "evidence": "README “built for” line"
+        },
         {
           "name": "CONTEXT-COURT---ATLASSIAN",
           "url": "https://github.com/victrvondoom/CONTEXT-COURT---ATLASSIAN",
@@ -367,13 +369,23 @@
       "open": false,
       "state": "missed",
       "repos": []
+    },
+    {
+      "id": "cyberpeace",
+      "title": "CyberPeace Foundation ISR Innovation Hackathon",
+      "platform": "Unstop",
+      "source": "https://api.unstop.com/competitions/cyberpeace-foundation-isr-innovation-hackathon-defence-intelligence-summit-2027-iit-madras-1794097",
+      "deadline": "2026-12-13T18:00:00+05:30",
+      "open": false,
+      "state": "missed",
+      "repos": []
     }
   ],
   "untrackedHackathonRepos": [
     {
       "name": "to-do-list",
       "url": "https://github.com/victrvondoom/to-do-list",
-      "pushed": "2026-12-12T20:06:07Z",
+      "pushed": "2026-12-12T20:06:57Z",
       "builtFor": "…” line"
     },
     {
@@ -597,7 +609,7 @@
     {
       "name": "LTA",
       "url": "https://github.com/victrvondoom/LTA",
-      "pushed": "2026-12-12T16:11:57Z"
+      "pushed": "2026-12-13T12:16:32Z"
     },
     {
       "name": "payment-canary-lab",
@@ -881,12 +893,15 @@
     }
   ],
   "openSourceForks": [
+    "jam",
+    "OpenMetadata",
+    "shopstr",
+    "jamdocs",
     "olai",
     "kolu",
     "hyperswitch-helm",
     "hyperswitch-prism",
     "switch",
-    "OpenMetadata",
     "onebusaway-application-modules",
     "cdxgen",
     "streamgres",
@@ -899,16 +914,13 @@
     "helm-charts",
     "Rocket.Chat",
     "typeshed",
-    "shopstr",
     "binance-connector-java",
     "binance-public-data",
-    "jam",
     "mistral-common",
     "pecan",
     "cognee",
     "mostro-cli",
     "protocol",
-    "jamdocs",
     "seedsigner",
     "physics",
     "invesalius3",
@@ -922,6 +934,7 @@
     "BEPs",
     "app",
     "portal",
+    "payeee-proof",
     "yii2",
     "nostream",
     "cpython",

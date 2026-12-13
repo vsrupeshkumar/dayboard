@@ -2,7 +2,7 @@
 
 > Dayboard: public, machine-readable state of victrvondoom’s hackathons, repositories and profiles. Private data (mail, registrations, account emails) is never published here; it stays in the owner’s browser.
 
-Machine-readable version: /agent.json (regenerated daily by GitHub Actions). Generated 2026-12-12T20:06:16.994Z.
+Machine-readable version: /agent.json (regenerated daily by GitHub Actions). Generated 2026-12-13T13:29:21.065Z.
 
 ## Profiles
 - GitHub: https://github.com/victrvondoom
@@ -12,7 +12,6 @@ Machine-readable version: /agent.json (regenerated daily by GitHub Actions). Gen
 - Live dashboard: https://to-do-list-jet-omega.vercel.app
 
 ## Hackathons not started yet (open deadlines)
-- CyberPeace Foundation ISR Innovation Hackathon (Unstop) — not-started, deadline 2026-12-13T18:00:00+05:30
 - HackZ’26 · Anna University (Unstop) — not-started, deadline 2026-12-15
 - iQOO Builders Cup · India Edition (Reskilll) — not-started, deadline 2026-12-20
 - TN Police Hackathon 2026 (Tamil Nadu Police) — not-started, deadline 2026-12-27
@@ -26,13 +25,13 @@ Machine-readable version: /agent.json (regenerated daily by GitHub Actions). Gen
 ## Hackathons with a repository
 - Relate by Neo4j Hackathon (Devpost) — started, deadline 2026-12-11T18:00:00-08:00, repos: Neo4js, Relate-by-Neo4j-Hackathon
 - Hack ShaktiDB (IITM Pravartak) — started, deadline 2026-12-14, repos: HACK-SHAKTIDB
-- QNX Global Hackathon (Devpost) — started, deadline 2026-12-15T14:00:00-05:00, repos: QNX-Global-Hack
+- QNX Global Hackathon (Devpost) — started, deadline 2026-12-15T14:00:00-05:00, repos: QNX-TWIG, QNX-Global-Hack
 - Silicon Valley Buildathon (Devpost) — started, deadline 2026-12-15T23:45:00-05:00, repos: silicon-valley-buildathon-, Silicon-Valley-Buildathon
 - Adaptive Intelligence Challenge (HackCulture) — started, deadline 2026-12-17, repos: adaptation-challenge
 - AI Agents for Founders Challenge · HETIC 2026 (Devpost) — started, deadline 2026-12-18T17:00:00+01:00, repos: HETIC---AI-AGENTS-FOR-FOUNDERS, HETIC-2026
 - Aadhaar VC ID’athon 2.0 (UIDAI) — started, deadline 2026-12-20, repos: id-aathar
 - Arbiter Hacks V1 (Devpost) — started, deadline 2026-12-20T21:00:00-08:00, repos: Arbiter-Hacks
-- Codegeist 2026 (Devpost) — started, deadline 2026-12-22T12:00:00-08:00, repos: CONTEXT-COURT---ATLASSIAN
+- Codegeist 2026 (Devpost) — started, deadline 2026-12-22T12:00:00-08:00, repos: ContextCourt--Atlassian-teams, CONTEXT-COURT---ATLASSIAN
 - Open Agentic Web Challenge (Devpost) — started, deadline 2027-01-11T08:00:00-08:00, repos: Open-Agentic-Web-Challenge
 - ContextCon: Remember Everything (HackerEarth) — started, deadline 2027-01-17T23:59:00-08:00, repos: ContextCon-2027
 - Twilio Voice AI Hackathon (Devpost) — started, deadline 2027-01-25T17:00:00-08:00, repos: twilio
