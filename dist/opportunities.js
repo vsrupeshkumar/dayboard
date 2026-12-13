@@ -214,6 +214,7 @@ export const hackathons = [
   row('tn-police','TN Police Hackathon 2026','Tamil Nadu Police','https://www.pixnoy.com/post/6713223861335717602020/',{apply:'2026-12-27',submit:'2026-12-27',note:'Abstract due Dec 27. Event Jan 29, 2027.',sourceLabel:'Organizer announcement'}),
   row('iqoo','iQOO Builders Cup · India Edition','Reskilll','https://iqoobuilderscup.reskilll.com/',{apply:'2026-12-15',submit:'2026-12-20',note:'Idea submission Dec 8–15, prototype Dec 16–20, offline finale Dec 26–27, 2026. Teams of 1–3. Shared by CIT Centres of Excellence; the CIT form is internal tracking only.'}),
   row('ey-techathon','EY Techathon 7.0 · AI for a Billion Voices','Unstop','https://unstop.com/competitions/ey-techathon-70-ey-1839992',{apply:'2027-01-15',submit:'2027-01-17T23:59:00+05:30',note:'Opened Dec 9, 2026. Teams of 1–5, all UG disciplines. Register on Unstop; the CIT Google Form is internal tracking only.'}),
+  row('zoho-dev','Zoho Developer Community Hackathon 2026','Zoho Developer Community','https://community.zoho.com/developer/hackathon/2026/',{apply:'2027-01-03',submit:'2027-01-31',note:'Free, online, teams of 1–3. Register Dec 10 – Jan 3; Zoho One test account arrives Jan 4; build and submit Jan 4–31; results from Feb 1. The organizer gives dates only, with no cutoff time or time zone.'}),
   row('contextcon','ContextCon: Remember Everything','HackerEarth','https://www.hackerearth.com/lp/challenges/contextcon',{submit:'2027-01-17T23:59:00-08:00',note:'Organizer date is Jan 17 Pacific time.'})
 ];
 
