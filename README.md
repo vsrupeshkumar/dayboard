@@ -100,3 +100,7 @@ Dayboard is hosted on Vercel: https://to-do-list-jet-omega.vercel.app (static `d
 ## Local Persistence & Exports
 
 Browser-local notes, task statuses, Focus `★` pins, custom entries, and node-map edits are stored in `localStorage` per browser origin. Use **Export JSON** in the top bar (or **Download CSV** inside individual sections) to back up or transfer your workspace data.
+
+## Locked notes (`dist/vault.html`)
+
+A private notes page behind a secret key. Notes are encrypted in the browser (PBKDF2-SHA256 → AES-GCM) and stored only in that browser's `localStorage`; the key is never stored or sent anywhere and is not in this repo. First visit on a device asks you to set the key; after that the page stays locked until it is entered. It auto-locks after 2 minutes idle, slows down repeated wrong guesses, and offers an encrypted backup download/restore.

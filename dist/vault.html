@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Locked notes</title>
+<link rel="stylesheet" href="vault.css">
+<script type="module" src="vault.js"></script>
+</head>
+<body>
+<main id="lock" class="lock">
+  <form id="lock-form" autocomplete="off">
+    <div class="glyph" aria-hidden="true">🔒</div>
+    <h1 id="lock-title">Locked</h1>
+    <p id="lock-hint" class="muted">Enter the secret key.</p>
+    <input id="key" type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Secret key" required>
+    <input id="key2" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Repeat secret key" placeholder="Repeat secret key" hidden>
+    <button class="primary" id="lock-submit" type="submit">Unlock</button>
+    <p id="lock-error" class="error" role="alert"></p>
+  </form>
+</main>
+
+<div id="app" class="app" hidden>
+  <header class="bar">
+    <strong>🔒 Locked notes</strong>
+    <input id="search" type="search" placeholder="Search…" aria-label="Search notes">
+    <button id="new" class="primary" type="button">＋ New</button>
+    <button id="menu-btn" type="button">⋯</button>
+    <button id="lock-now" type="button">Lock</button>
+  </header>
+  <div id="menu" class="menu" hidden>
+    <button id="export" type="button">Download encrypted backup</button>
+    <label class="filebtn">Restore backup<input id="import" type="file" accept=".json,application/json" hidden></label>
+    <button id="change-key" type="button">Change secret key</button>
+    <button id="wipe" type="button" class="danger">Erase everything</button>
+  </div>
+  <div class="split">
+    <ul id="list" class="list" aria-label="Notes"></ul>
+    <section id="editor" class="editor" hidden>
+      <input id="title" placeholder="Title (e.g. Gmail – work)" aria-label="Title" maxlength="200">
+      <select id="kind" aria-label="Type">
+        <option value="note">Note</option>
+        <option value="login">Login / password</option>
+        <option value="2fa">2-step codes / backup codes</option>
+      </select>
+      <textarea id="body" placeholder="Anything: usernames, passwords, recovery codes, which authenticator holds the code…" aria-label="Content"></textarea>
+      <div class="row">
+        <button id="copy" type="button">Copy</button>
+        <button id="reveal" type="button" aria-pressed="false">Hide text</button>
+        <button id="delete" type="button" class="danger">Delete</button>
+        <span id="status" class="muted" role="status"></span>
+      </div>
+    </section>
+    <p id="empty" class="muted pad">No notes yet. Tap “＋ New”.</p>
+  </div>
+</div>
+<dialog id="ask"><form method="dialog" class="askform">
+  <label><span id="ask-label"></span><input id="ask-input" type="password" autocomplete="off" autocapitalize="off"></label>
+  <div class="row"><button value="cancel">Cancel</button><button class="primary" value="ok">OK</button></div>
+</form></dialog>
+</body>
+</html>
