@@ -170,5 +170,19 @@ export const eventDetails = {
     source('CIT internal interest form','https://forms.gle/jDSeKWaFVwpQ3cWh9')
   ],
   'Reuse your voice-agent work (AwaazGriha, Night-Shift, Redeem on Bolna) for a multilingual Indian-language voice agent that completes a real public-service or MSME task end to end, with human approval before any action.',
-  ['Register on Unstop before Jan 15 and fill the CIT internal form','Pick one official problem statement and record a Tamil/Hindi voice demo','Submit by Jan 17, 11:59 p.m. IST with repo, deck and video'])
+  ['Register on Unstop before Jan 15 and fill the CIT internal form','Pick one official problem statement and record a Tamil/Hindi voice demo','Submit by Jan 17, 11:59 p.m. IST with repo, deck and video']),
+  'zoho-dev':brief('US$1,000 prizes + merchandise',[
+    'Extensions','SalesIQ Zobot','Cliq','Catalyst','CRM Developer','IoT','Creator','Vertical Studio (new)','Zia Agents (new)'
+  ],[
+    ['Top 3 overall','Prizes worth US$1,000 plus Zoho Developer Community merchandise'],
+    ['Top 2 in each category','Zoho Developer Community merchandise'],
+    ['Winning projects','Video featured on Zoho’s YouTube channel'],
+    ['Every valid submission before the deadline','Certificate of participation']
+  ],[['Registration','10 Dec 2026 – 3 Jan 2027'],['Development and submission','4–31 Jan 2027 (Zoho One test account issued 4 Jan)'],['Evaluation and results','From 1 Feb 2027']],[
+    source('Official page and registration','https://community.zoho.com/developer/hackathon/2026/'),
+    source('Terms and conditions','https://community.zoho.com/developer/hackathon/2026/terms.html'),
+    source('Questions','mailto:zdc@zohocorp.com')
+  ],
+  'Pick one category you can finish and build it only inside the Zoho One test account (work done elsewhere is not evaluated). Judges score problem fit, compulsory sample data, a recorded demo, a product flow diagram, UI/UX and completion, so ship a working MVP with all of those rather than extra features. Zia Agents and Vertical Studio are new this year, so fewer entries are likely there.',
+  ['Register before 3 Jan (individual or team of up to 3; teams cannot change later)','Build only in the Zoho One test account from 4 Jan and keep a copy of the work, because the account is deleted after the deadline','Submit by 31 Jan with sample data, demo video and flow diagram; late submissions are not accepted'])
 };
