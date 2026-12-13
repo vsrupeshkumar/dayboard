@@ -437,6 +437,27 @@ for (const htmlFile of ['index.html', 'map.html']) {
   }
 }
 
+// 8. Locked notes: encryption round-trip, wrong key rejected, tamper detected, no key in source
+{
+  const vc = await mod('vault-crypto.js');
+  const {record, key} = await vc.createVault('correct horse', {notes: [{body: 'pw: hunter2'}]}, 1000);
+  assert.ok(!JSON.stringify(record).includes('hunter2'), 'vault record must not contain plaintext');
+  assert.equal((await vc.unlockVault('correct horse', record)).data.notes[0].body, 'pw: hunter2');
+  await assert.rejects(vc.unlockVault('wrong', record), 'wrong key must not unlock');
+  const updated = await vc.saveVault(record, key, {notes: []});
+  assert.deepEqual((await vc.unlockVault('correct horse', updated)).data, {notes: []});
+  const tampered = {...record, blob: {...record.blob, ct: record.blob.ct.replace(/.$/, c => c === 'A' ? 'B' : 'A')}};
+  await assert.rejects(vc.unlockVault('correct horse', tampered), 'tampered ciphertext must fail');
+  for (const f of ['vault.js', 'vault-crypto.js', 'vault.html']) {
+    const src = await fs.readFile(path.join(dist, f), 'utf8');
+    assert.ok(!/\b4142\b/.test(src), `${f} must not contain the secret key`);
+  }
+}
+for (const htmlFile of ['vault.html']) {
+  const html = await fs.readFile(path.join(dist, htmlFile), 'utf8');
+  for (const m of html.matchAll(/(?:src|href)="\.?\/?([^"#?]+)"/g)) await fs.stat(path.join(dist, m[1]));
+}
+
 console.log('REPO VERIFICATION PASSED:', {
   atlasTracks: atlas.atlasTracks.length,
   atlasOpportunities: atlas.atlasOpportunities.length,
