@@ -100,6 +100,16 @@ export const eventDetails = {
   ],
   'Strict gate: requires DPIIT-recognized Indian startup, TRL ≥ 5 prototype, active paying customers, and alignment with Villgro/MBRDI climate/mobility pillars — do not spend application time without company eligibility.',
   ['Verify DPIIT registration & TRL ≥ 5 traction','Quantify measurable CO2/waste impact','Highlight commercial pilot readiness with MBRDI']),
+  'foss-hack-2027':brief('₹5,00,000 prize pool',['Open Software','Open Hardware','Design','Open Knowledge & Commons','Other'],[
+    ['Prize pool','₹5,00,000 in total; per-award split not published on the event page']
+  ],[['Calls for partner projects, problem statements, mentors and judges','Till 15 Jan 2027'],['Registrations open','15 Jan 2027'],['Hacking starts','1 Feb 2027'],['Last day to register','15 Feb 2027'],['Final submission','28 Feb 2027'],['Results','To be announced']],[
+    source('Official event page','https://fossunited.org/fosshack/2027'),
+    source('Rules','https://fossunited.org/fosshack/rules'),
+    source('Guidelines & FAQ','https://forum.fossunited.org/t/foss-hack-rules-guidelines-faq/3334'),
+    source('Hackathon ideas on the forum','https://forum.fossunited.org/t/hackathon-ideas/159')
+  ],
+  'Build something new (Build) or improve an existing open project / partner problem statement (Contribute). Pick the track that fits, start a repo whose README says Built for **FOSS Hack 2027**, and register between 15 Jan and 15 Feb 2027.',
+  ['Register on the FOSS Hack site after 15 Jan 2027 (before 15 Feb)','Pick a track and check partner problem statements by 15 Jan','Start the repo on 1 Feb with “Built for **FOSS Hack 2027**” in the README','Submit by 28 Feb 2027']),
   hackz:brief('₹1,83,000 across listed prizes',[
     'Women’s safety and digital security','Supply chain, logistics and authenticity','Environment and disaster response','FinTech and fraud prevention','Health, privacy and MedTech','Infrastructure, energy and grid security'
   ],[['First','₹75,000'],['Second','₹50,000'],['Third','₹25,000'],['Best women’s team','₹15,000'],['Track prize','₹3,000 per track × six']],
