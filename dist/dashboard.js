@@ -32,7 +32,7 @@ const storageKey = 'dayboard-opportunities-local-v1';
 const defaultLocal = () => ({
   organizations:[],study:[],github:'',researchChecks:[],researchIndex:[],researchActions:[],
   twitterLinkedin:[],twitterLinkedinStatus:{},customHackathons:[],hackathonProgress:{},
-  orgStatus:{},bugBounties:[],bugStatus:{},focusIds:[],binIds:[],nichePro:[],nicheStatus:{},proChecks:[],
+  orgStatus:{},bugBounties:[],bugStatus:{},focusIds:[],binIds:[],futureIds:[],nichePro:[],nicheStatus:{},proChecks:[],
   atlasCustom:[],atlasStatus:{},collabStatus:{},collabDetails:{}
 });
 let local = defaultLocal();
@@ -1380,18 +1380,36 @@ const radarUi = {mode:'actionable',q:''};
 function showRadar() {
   const panel = $('content');
   if (message) panel.append(element('p',message,'form-alert'));
-  // Items in the recycle bin are hidden from every view except the bin itself.
+  // Items in the recycle bin or the future list are hidden from every view except their own chip.
   const allItems = collectRadarItems();
   const binSet = new Set(local.binIds);
-  const items = allItems.filter(item => !binSet.has(item.uid));
+  const futureSet = new Set(local.futureIds ?? []);
+  const items = allItems.filter(item => !binSet.has(item.uid) && !futureSet.has(item.uid));
   const binnedItems = allItems.filter(item => binSet.has(item.uid));
+  const futureItems = allItems.filter(item => futureSet.has(item.uid));
+  // Moving an item to one list always takes it off the other, so it is never in both.
+  const parkItem = (item, list) => {
+    const current = list === 'bin' ? binSet : futureSet;
+    const isParked = current.has(item.uid);
+    const key = list === 'bin' ? 'binIds' : 'futureIds';
+    const otherKey = list === 'bin' ? 'futureIds' : 'binIds';
+    local[key] = isParked ? local[key].filter(id => id !== item.uid) : [...new Set([...local[key],item.uid])];
+    local[otherKey] = (local[otherKey] ?? []).filter(id => id !== item.uid);
+    store();
+    render('radar');
+  };
   const binButton = item => {
     const isBinned = binSet.has(item.uid);
-    return button(isBinned ? 'Restore' : 'Move to bin',() => {
-      local.binIds = isBinned ? local.binIds.filter(id => id !== item.uid) : [...new Set([...local.binIds,item.uid])];
-      store();
-      render('radar');
-    });
+    return button(isBinned ? 'Restore' : 'Move to bin',() => parkItem(item,'bin'));
+  };
+  const futureButton = item => {
+    const isFuture = futureSet.has(item.uid);
+    return button(isFuture ? 'Restore' : 'Move to future list',() => parkItem(item,'future'));
+  };
+  const parkButtons = item => {
+    const wrap = element('span','','park-actions');
+    wrap.append(binButton(item),futureButton(item));
+    return wrap;
   };
   const counts = {urgent:0,soon:0,focus:0,done:0,verify:0};
   for (const item of items) {
@@ -1431,6 +1449,7 @@ function showRadar() {
     ['verify','Needs verify (' + counts.verify + ')'],
     ['done','Done (' + counts.done + ')'],
     ['all','All (' + items.length + ')'],
+    ['future','Future list (' + futureItems.length + ')'],
     ['bin','Recycle bin (' + binnedItems.length + ')']
   ];
   const search = element('input');
@@ -1479,10 +1498,10 @@ function showRadar() {
   const bucketClass = {urgent:'urgent',soon:'soon',upcoming:'upcoming',verify:'review',rolling:'',closed:'closed',done:'done'};
   function visible() {
     const q = radarUi.q.trim().toLowerCase();
-    const source = radarUi.mode === 'bin' ? binnedItems : items;
+    const source = radarUi.mode === 'bin' ? binnedItems : radarUi.mode === 'future' ? futureItems : items;
     return source.filter(item => {
       const pinned = local.focusIds.includes(item.uid);
-      const modeOk = radarUi.mode === 'all' || radarUi.mode === 'bin' ? true :
+      const modeOk = radarUi.mode === 'all' || radarUi.mode === 'bin' || radarUi.mode === 'future' ? true :
         radarUi.mode === 'actionable' ? !item.done && item.bucket !== 'closed' :
         radarUi.mode === 'focus' ? pinned && !item.done :
         item.bucket === radarUi.mode;
@@ -1528,7 +1547,7 @@ function showRadar() {
             render('radar');
           }),
           primaryUrl:item.url || '',
-          removeBtn:binButton(item),
+          removeBtn:parkButtons(item),
           drawerOpen,
           onToggleDrawer:() => { selectedRadarUid = drawerOpen ? null : item.uid; renderRows(); },
           drawerNode:drawerOpen ? buildEvidenceDrawer('radar-ev-' + item.uid,item.title,[['Source',item.source],['Deadline',item.deadline ? displayDate(item.deadline) : 'Rolling'],['Notes',item.note]],item.sources ?? (item.url ? [{label:linkLabel(item.url),url:item.url}] : []),item.verified,item.checked) : null
@@ -1565,7 +1584,7 @@ function showRadar() {
       const actionLinks = element('div','','row-actions');
       if (item.url) actionLinks.append(link('Open ↗',item.url));
       else actionLinks.append(link('View',item.jump));
-      actionLinks.append(binButton(item));
+      actionLinks.append(parkButtons(item));
 
       return [
         pin,
