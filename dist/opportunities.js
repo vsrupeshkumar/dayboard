@@ -29,6 +29,36 @@ export const twitterLinkedinPrograms = [
   {order:18,title:'Halluminate Research Fellowship',category:'Fellowship',status:'listed',verified:true,checked:'2026-12-09',url:'https://halluminate.ai/experts',urlLabel:'halluminate.ai/experts',sources:[{label:'Halluminate Experts',url:'https://halluminate.ai/experts'}],notes:'4–6 month fellowship ($5,000/mo stipend + compute, data & weekly mentorship) building RL environments & benchmarks for frontier AI agents',strategy:'Pitch a scoped benchmark or multi-step RL verifier environment (code, forensics, or quantitative analysis) backed by reproducible baseline eval metrics.'}
 ];
 
+// Point Blank Winter of Code (PBWoC) projects, as listed on the PBWoC site on 14 Dec 2026.
+// Status is 'Asks for proposal' for every project. `chosen` stays false until the owner picks one.
+export const pbwocProjects = {
+  registeredAt:'2026-12-14',
+  windowOpens:'2026-12-14T12:00:00+05:30',
+  chosen:false,
+  projects:[
+    {name:'Alineo',repo:'https://github.com/DrejT/alineo',site:'https://alineo.tech',summary:'Control plane for sandboxed AI agents (TypeScript SDK)'},
+    {name:'Apogee',repo:'https://github.com/darshi1337/apogee',site:'https://darshi1337.github.io/apogee',summary:'Local-by-default AI summarizer in the browser'},
+    {name:'DocsGPT',repo:'https://github.com/arc53/DocsGPT',site:'https://docsgpt.cloud',summary:'Private AI platform for agents and enterprise search'},
+    {name:'Glowfin',repo:'https://github.com/sumanthd032/Glowfin',site:'https://sumanthd032.github.io/Glowfin',summary:'Codebase Q&A that cites exact file and line ranges'},
+    {name:'KubeOrch',repo:'https://github.com/Kubeorch',site:'https://kubeorch.dev',summary:'Canvas-first workspace for Kubernetes (Go, Next.js)'},
+    {name:'LinkID',repo:'https://github.com/vishnukothakapu/linkid',site:'https://linkid.qzz.io',summary:'Professional link management and public profiles (Next.js, Prisma)'},
+    {name:'Neural-LAM',repo:'https://github.com/mllam/neural-lam',site:'https://mllam.github.io/neural-lam',summary:'Graph-neural-network weather prediction on regional domains'},
+    {name:'OWASP Nest',repo:'https://github.com/OWASP/Nest',site:'https://nest.owasp.org',summary:'Community hub for OWASP chapters, projects and contributors'},
+    {name:'Open World Holidays Framework',repo:'https://github.com/vacanza/holidays',site:'https://pypi.org/project/holidays',summary:'Python library for country and subdivision holidays'},
+    {name:'PVOT OSS Ecosystem',repo:'https://github.com/pvot-oss',site:'https://pvot-oss.github.io',summary:'Privacy-focused open Android app ecosystem'},
+    {name:'Pyodide',repo:'https://github.com/pyodide',site:'https://pyodide.org',summary:'CPython compiled to WebAssembly for the browser and Node.js'},
+    {name:'Runtime Conditions',repo:'https://github.com/runtimeconditions',site:'https://runtimeconditions.io',summary:'Spec and tools for declaring app needs to the platform (CNCF TAG)'},
+    {name:'Skillaudit',repo:'https://github.com/DebugDyanmo/skillaudit',site:'',summary:'Zero-dependency Python CLI that security-audits agent skills'},
+    {name:'Surge',repo:'https://github.com/SurgeDM/Surge',site:'https://surgedm.github.io',summary:'Go download manager with parallel and mirrored downloads'},
+    {name:'Veya',repo:'https://github.com/PVOT-OSS/Veya',site:'',summary:'Privacy-oriented on-device personal assistant for Android'},
+    {name:'Yantra Commons',repo:'https://github.com/yantra-commons',site:'',summary:'Repairable, open-source hardware from Bengaluru'},
+    {name:'build-with-ai',repo:'https://github.com/PicadoLabs/build-with-ai',site:'https://www.npmjs.com/package/build-with-ai',summary:'Local-first CLI for phased AI-assisted project planning'},
+    {name:'eSim',repo:'https://github.com/fossee/esim',site:'https://esim.fossee.in',summary:'Open-source EDA tool for circuit design and simulation'},
+    {name:'kornia-rs',repo:'https://github.com/kornia/kornia-rs',site:'https://docs.rs/kornia/latest/kornia',summary:'Low-level 3D computer-vision library in Rust'},
+    {name:'pyasl-studio',repo:'https://github.com/OSIPI/pyasl-studio',site:'',summary:'GUI tool for ASL MRI data processing'}
+  ]
+};
+
 export const nicheProPrograms = [
   {id:'mlh-spring-2027',title:'MLH Fellowship (Spring 2027)',domain:'Fellowship',funding:'$1,000–$5,000 educational stipend · 12 wks (~20 hrs/wk remote)',deadline:'2027-01-04',checked:'2026-12-09',url:'https://fellowship.mlh.io/',sources:[{label:'MLH Fellowship',url:'https://fellowship.mlh.io/'},{label:'MLH GitHub',url:'https://github.com/MLH-Fellowship'}],strategy:'Apply before Jan 4, 2027 (Spring batch Jan 25 – Apr 16); prior MLH Hackathon / Global Hack Week + clean GitHub code sample recommended.'},
   {id:'outreachy-may-2027',title:'Outreachy (May – Aug 2027 Cohort Prep)',domain:'Fellowship',funding:'$7,000 USD total ($3k + $4k) · 30 hrs/wk remote',deadline:'2027-02-01',checked:'2026-12-09',url:'https://www.outreachy.org/apply/',sources:[{label:'Outreachy Apply',url:'https://www.outreachy.org/apply/'},{label:'Outreachy Communities',url:'https://www.outreachy.org/communities/'}],strategy:'Dec 2026–Mar 2027 batch is underway; May 2027 community sign-ups run Jan–Feb 2027 and initial apps typically open Feb 2027.'},
