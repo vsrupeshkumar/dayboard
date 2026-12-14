@@ -19,6 +19,7 @@ export const hackathonAliases = {
   aicd:['aicd global','ai community days'],
   climate:['climate tech incubator'],
   'foss-hack-2027':['foss hack 2027','fosshack 2027','fosshack','foss-hack-2027','foss hack','foss united'],
+  nightshift:['nightshift','night shift hackathon','wemakedevs night shift','night-shift-hackathon'],
   hackz:['hackz','hackz26'],
   zeai:['zeai','made in india hackathon'],
   shakti:['hack shaktidb','shaktidb','hack-shaktidb'],

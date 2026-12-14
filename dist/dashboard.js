@@ -9,6 +9,7 @@ import {sobData} from './sob-data.js';
 import {renderSob,sobRoute} from './sob-tracker.js';
 import {readState,writeState} from './storage.js';
 import {mountClock,startAgent,showAgent,showRepos,showAccounts,showSocial,showResearch,tickCountdowns,preciseCountdown,showBountyPlatforms} from './command-center.js';
+import {showExplore,showCalendar,showPersonal} from './hub.js';
 
 const sections = [
   ['radar','Catch-up radar','Urgent & today','⚡'],
@@ -31,7 +32,7 @@ const storageKey = 'dayboard-opportunities-local-v1';
 const defaultLocal = () => ({
   organizations:[],study:[],github:'',researchChecks:[],researchIndex:[],researchActions:[],
   twitterLinkedin:[],twitterLinkedinStatus:{},customHackathons:[],hackathonProgress:{},
-  orgStatus:{},bugBounties:[],bugStatus:{},focusIds:[],nichePro:[],nicheStatus:{},proChecks:[],
+  orgStatus:{},bugBounties:[],bugStatus:{},focusIds:[],binIds:[],nichePro:[],nicheStatus:{},proChecks:[],
   atlasCustom:[],atlasStatus:{},collabStatus:{},collabDetails:{}
 });
 let local = defaultLocal();
@@ -1379,7 +1380,19 @@ const radarUi = {mode:'actionable',q:''};
 function showRadar() {
   const panel = $('content');
   if (message) panel.append(element('p',message,'form-alert'));
-  const items = collectRadarItems();
+  // Items in the recycle bin are hidden from every view except the bin itself.
+  const allItems = collectRadarItems();
+  const binSet = new Set(local.binIds);
+  const items = allItems.filter(item => !binSet.has(item.uid));
+  const binnedItems = allItems.filter(item => binSet.has(item.uid));
+  const binButton = item => {
+    const isBinned = binSet.has(item.uid);
+    return button(isBinned ? 'Restore' : 'Move to bin',() => {
+      local.binIds = isBinned ? local.binIds.filter(id => id !== item.uid) : [...new Set([...local.binIds,item.uid])];
+      store();
+      render('radar');
+    });
+  };
   const counts = {urgent:0,soon:0,focus:0,done:0,verify:0};
   for (const item of items) {
     if (item.bucket === 'urgent') counts.urgent++;
@@ -1417,7 +1430,8 @@ function showRadar() {
     ['focus','Focus ★ (' + counts.focus + ')'],
     ['verify','Needs verify (' + counts.verify + ')'],
     ['done','Done (' + counts.done + ')'],
-    ['all','All (' + items.length + ')']
+    ['all','All (' + items.length + ')'],
+    ['bin','Recycle bin (' + binnedItems.length + ')']
   ];
   const search = element('input');
   search.type = 'search';
@@ -1465,9 +1479,10 @@ function showRadar() {
   const bucketClass = {urgent:'urgent',soon:'soon',upcoming:'upcoming',verify:'review',rolling:'',closed:'closed',done:'done'};
   function visible() {
     const q = radarUi.q.trim().toLowerCase();
-    return items.filter(item => {
+    const source = radarUi.mode === 'bin' ? binnedItems : items;
+    return source.filter(item => {
       const pinned = local.focusIds.includes(item.uid);
-      const modeOk = radarUi.mode === 'all' ? true :
+      const modeOk = radarUi.mode === 'all' || radarUi.mode === 'bin' ? true :
         radarUi.mode === 'actionable' ? !item.done && item.bucket !== 'closed' :
         radarUi.mode === 'focus' ? pinned && !item.done :
         item.bucket === radarUi.mode;
@@ -1513,6 +1528,7 @@ function showRadar() {
             render('radar');
           }),
           primaryUrl:item.url || '',
+          removeBtn:binButton(item),
           drawerOpen,
           onToggleDrawer:() => { selectedRadarUid = drawerOpen ? null : item.uid; renderRows(); },
           drawerNode:drawerOpen ? buildEvidenceDrawer('radar-ev-' + item.uid,item.title,[['Source',item.source],['Deadline',item.deadline ? displayDate(item.deadline) : 'Rolling'],['Notes',item.note]],item.sources ?? (item.url ? [{label:linkLabel(item.url),url:item.url}] : []),item.verified,item.checked) : null
@@ -1549,6 +1565,7 @@ function showRadar() {
       const actionLinks = element('div','','row-actions');
       if (item.url) actionLinks.append(link('Open ↗',item.url));
       else actionLinks.append(link('View',item.jump));
+      actionLinks.append(binButton(item));
 
       return [
         pin,
@@ -2164,7 +2181,7 @@ function showMap() {
 }
 const commandCtx = {events:() => getEvents(),collaborations:researchCollaborations};
 const commandView = show => () => show($('content'),commandCtx);
-const views = {'agent':commandView(showAgent),'repos':commandView(showRepos),'accounts':commandView(showAccounts),'social':commandView(showSocial),'research':commandView(showResearch),'radar':showRadar,'hackathons':showHackathons,'open-source':showOpen,'bug-bounty':showBug,'study':showStudy,'twitter-linkedin':showTwitterLinkedin,'niche-pro':showNichePro,'atlas':showAtlas,'map':showMap};
+const views = {'agent':commandView(showAgent),'repos':commandView(showRepos),'accounts':commandView(showAccounts),'social':commandView(showSocial),'research':commandView(showResearch),'radar':showRadar,'hackathons':showHackathons,'open-source':showOpen,'bug-bounty':showBug,'study':showStudy,'twitter-linkedin':showTwitterLinkedin,'niche-pro':showNichePro,'atlas':showAtlas,'map':showMap,'explore':() => showExplore($('content')),'calendar':(eventId,_org) => showCalendar($('content'),eventId),'personal':() => showPersonal($('content'))};
 function render(section,openId,organizationId) {
   active = Object.hasOwn(views,section) ? section : 'radar';
   $('content').replaceChildren();

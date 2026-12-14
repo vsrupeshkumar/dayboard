@@ -110,6 +110,16 @@ export const eventDetails = {
   ],
   'Build something new (Build) or improve an existing open project / partner problem statement (Contribute). Pick the track that fits, start a repo whose README says Built for **FOSS Hack 2027**, and register between 15 Jan and 15 Feb 2027.',
   ['Register on the FOSS Hack site after 15 Jan 2027 (before 15 Feb)','Pick a track and check partner problem statements by 15 Jan','Start the repo on 1 Feb with “Built for **FOSS Hack 2027**” in the README','Submit by 28 Feb 2027']),
+  nightshift:brief('$5,000 in cash prizes, plus bonus prizes',['Build AI agents that run overnight','Tirion + SonarQube and Omega'],[
+    ['1st place','$1,500 cash'],['2nd place','$1,000 cash'],['3rd place','$500 cash'],['Best Morning Report bonus','AirPods 5 for every team member'],['Star Omega draw','One Apple HomeView for a random participant who stars Omega']
+  ],[['Hacking starts','Thu 17 Dec 2026, 12:01 AM IST'],['Submissions close','Wed 23 Dec 2026, 11:59 PM IST'],['Winners announced','Early January 2027']],[
+    source('Official hackathon page','https://www.wemakedevs.org/hackathons/nightshift'),
+    source('Tirion (coding agent by Sonar)','https://fandf.co/4fYVui1'),
+    source('Omega (agent framework by Future AGI)','https://github.com/future-agi/omega'),
+    source('WeMakeDevs Discord','https://discord.gg/wemakedevs')
+  ],
+  'Eligibility: working professionals only (graduated 2026 or earlier). Students cannot enter; Winter Hacks is the student alternative. Build the project with Tirion and connect SonarQube Cloud with a passing quality gate; run your agents on Omega for at least 6 hours with a log; pass the pull-the-plug test; submit a public repo, SonarQube link and a demo video of 3 minutes or less. Score: 25 Tirion/SonarQube, 25 Omega, 20 how well they work together, 20 real-team usefulness, 10 demo.',
+  ['Confirm eligibility: working professional, not a current student','Register on the WeMakeDevs page with each team member’s account','Connect SonarQube Cloud and keep the quality gate green on main','Schedule a 6-hour unattended run and save the log in runs/','Record the pull-the-plug test and a ≤3-minute demo before 23 Dec 23:59 IST']),
   hackz:brief('₹1,83,000 across listed prizes',[
     'Women’s safety and digital security','Supply chain, logistics and authenticity','Environment and disaster response','FinTech and fraud prevention','Health, privacy and MedTech','Infrastructure, energy and grid security'
   ],[['First','₹75,000'],['Second','₹50,000'],['Third','₹25,000'],['Best women’s team','₹15,000'],['Track prize','₹3,000 per track × six']],
