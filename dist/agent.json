@@ -1,6 +1,6 @@
 {
   "about": "Dayboard: public, machine-readable state of victrvondoom’s hackathons, repositories and profiles. Private data (mail, registrations, account emails) is never published here; it stays in the owner’s browser.",
-  "generatedAt": "2026-12-13T13:29:21.065Z",
+  "generatedAt": "2026-12-14T14:07:08.560Z",
   "site": "https://to-do-list-jet-omega.vercel.app",
   "instructionsForAgents": "Act proactively: start with hackathons whose state is \"not-started\" and whose deadline is nearest, then repos with stale pushes before an open deadline. Every new hackathon repo should say “Built for <hackathon name>” in its README so it maps automatically.",
   "profiles": [
@@ -97,6 +97,16 @@
       "repos": []
     },
     {
+      "id": "zoho-dev",
+      "title": "Zoho Developer Community Hackathon 2026",
+      "platform": "Zoho Developer Community",
+      "source": "https://community.zoho.com/developer/hackathon/2026/",
+      "deadline": "2027-01-31",
+      "open": true,
+      "state": "not-started",
+      "repos": []
+    },
+    {
       "id": "hackout",
       "title": "HackOut! 2027",
       "platform": "Devpost",
@@ -112,6 +122,16 @@
       "platform": "AI Community Days",
       "source": "https://aicommunitydays.ai/hackathon",
       "deadline": "2027-02-07T23:59:00+01:00",
+      "open": true,
+      "state": "not-started",
+      "repos": []
+    },
+    {
+      "id": "foss-hack-2027",
+      "title": "FOSS Hack 2027",
+      "platform": "FOSS United",
+      "source": "https://fossunited.org/fosshack/2027",
+      "deadline": "2027-02-28",
       "open": true,
       "state": "not-started",
       "repos": []
@@ -138,7 +158,7 @@
         {
           "name": "Neo4js",
           "url": "https://github.com/victrvondoom/Neo4js",
-          "pushed": "2026-12-11T17:11:02Z",
+          "pushed": "2026-12-13T19:14:21Z",
           "evidence": "README “built for” line"
         },
         {
@@ -178,7 +198,7 @@
         {
           "name": "QNX-TWIG",
           "url": "https://github.com/victrvondoom/QNX-TWIG",
-          "pushed": "2026-12-12T05:24:28Z",
+          "pushed": "2026-12-14T13:51:24Z",
           "evidence": "repo name"
         },
         {
@@ -264,7 +284,7 @@
         {
           "name": "id-aathar",
           "url": "https://github.com/victrvondoom/id-aathar",
-          "pushed": "2026-12-12T20:32:49Z",
+          "pushed": "2026-12-14T06:51:24Z",
           "evidence": "README “built for” line"
         }
       ]
@@ -278,6 +298,12 @@
       "open": true,
       "state": "started",
       "repos": [
+        {
+          "name": "LoopVerity",
+          "url": "https://github.com/victrvondoom/LoopVerity",
+          "pushed": "2026-12-14T12:14:06Z",
+          "evidence": "README “built for” line"
+        },
         {
           "name": "Arbiter-Hacks",
           "url": "https://github.com/victrvondoom/Arbiter-Hacks",
@@ -306,6 +332,23 @@
           "url": "https://github.com/victrvondoom/CONTEXT-COURT---ATLASSIAN",
           "pushed": "2026-11-10T10:30:52Z",
           "evidence": "repo name"
+        }
+      ]
+    },
+    {
+      "id": "nightshift",
+      "title": "Night Shift: Build AI agents that work while you sleep",
+      "platform": "WeMakeDevs",
+      "source": "https://www.wemakedevs.org/hackathons/nightshift",
+      "deadline": "2026-12-23T23:59:00+05:30",
+      "open": true,
+      "state": "started",
+      "repos": [
+        {
+          "name": "Night-Shift",
+          "url": "https://github.com/victrvondoom/Night-Shift",
+          "pushed": "2026-12-12T00:32:32Z",
+          "evidence": "README / description"
         }
       ]
     },
@@ -385,13 +428,13 @@
     {
       "name": "to-do-list",
       "url": "https://github.com/victrvondoom/to-do-list",
-      "pushed": "2026-12-12T20:06:57Z",
+      "pushed": "2026-12-14T08:35:43Z",
       "builtFor": "…” line"
     },
     {
       "name": "CLINI-CASE",
       "url": "https://github.com/victrvondoom/CLINI-CASE",
-      "pushed": "2026-12-11T03:11:41Z",
+      "pushed": "2026-12-13T21:01:08Z",
       "builtFor": "OneAquaHealth IEEE Global Hackathon — Track 7: Digital Health Standards"
     },
     {
@@ -609,17 +652,17 @@
     {
       "name": "LTA",
       "url": "https://github.com/victrvondoom/LTA",
-      "pushed": "2026-12-13T12:16:32Z"
+      "pushed": "2026-12-14T13:07:15Z"
+    },
+    {
+      "name": "FOUNDEROS",
+      "url": "https://github.com/victrvondoom/FOUNDEROS",
+      "pushed": "2026-12-14T09:25:15Z"
     },
     {
       "name": "payment-canary-lab",
       "url": "https://github.com/victrvondoom/payment-canary-lab",
       "pushed": "2026-12-12T11:09:59Z"
-    },
-    {
-      "name": "Night-Shift",
-      "url": "https://github.com/victrvondoom/Night-Shift",
-      "pushed": "2026-12-12T00:32:32Z"
     },
     {
       "name": "Prompt-Expert",
@@ -893,45 +936,83 @@
     }
   ],
   "openSourceForks": [
-    "jam",
+    "Rocket.Chat",
     "OpenMetadata",
+    "glue",
+    "rs-tiled",
+    "pylhe",
+    "nammayatri",
+    "mostro-push-server",
+    "pymc",
+    "caravan",
+    "hepunits",
+    "deja",
+    "negentropy",
+    "hyperswitch-prism",
+    "sdk",
+    "pvlib-python",
+    "cdxgen",
+    "kartograf",
+    "neurolink",
+    "stable-channels",
+    "holidays",
+    "build-with-ai",
+    "DocsGPT",
+    "resample",
+    "Nest",
+    "kornia-rs",
+    "alineo",
+    "protocol",
+    "radis",
+    "glue-astronomy",
+    "stingray",
+    "PipelineRL",
+    "AgentLab",
+    "olai",
+    "elephant",
+    "PlasmaPy",
+    "hepstats",
+    "mplhep",
+    "PySNC",
+    "switch",
+    "pecan",
+    "jam",
     "shopstr",
     "jamdocs",
-    "olai",
     "kolu",
+    "Surge",
+    "pyodide",
     "hyperswitch-helm",
-    "hyperswitch-prism",
-    "switch",
     "onebusaway-application-modules",
-    "cdxgen",
     "streamgres",
     "superposition",
     "blend-design-system",
     "smithy-hs",
-    "rs-tiled",
     "Kern",
-    "stable-channels",
     "helm-charts",
-    "Rocket.Chat",
+    "Glowfin",
+    "Veya",
+    "apogee",
     "typeshed",
+    "core",
     "binance-connector-java",
     "binance-public-data",
     "mistral-common",
-    "pecan",
     "cognee",
     "mostro-cli",
-    "protocol",
+    "linkid",
     "seedsigner",
     "physics",
     "invesalius3",
     "taproot-assets",
     "cove",
+    "neural-lam",
     "TIGRE",
     "Guide",
-    "caravan",
     "OpenMS-docs",
     "kiwix-desktop",
     "BEPs",
+    "rc-cli",
     "app",
     "portal",
     "payeee-proof",
@@ -951,12 +1032,12 @@
     "fprime",
     "rippled",
     "linux",
-    "mostro-push-server",
     "liboqs",
     "go-ethereum",
     "fireform-backend",
     "ocaml",
-    "nammayatri",
+    "skillaudit",
+    "Messages",
     "kestra",
     "posthog",
     "n8n",
@@ -1012,6 +1093,9 @@
     "math",
     "contributor-playground",
     "processing4",
+    "Lightning-Soundbox",
+    "eSim",
+    "pyasl-studio",
     "blaise-developer-portal",
     "start-local",
     "blaise-spectral-library",
