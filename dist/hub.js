@@ -2,6 +2,7 @@
 // State lives in this browser's localStorage under 'dayboard-hub-v1'. Nothing is sent to a server.
 import {hackathons} from './opportunities.js';
 import {eventDetails} from './event-details.js';
+import {participationFor} from './participation.js';
 import {
   buildEvents, summarise, applyFilters, paginate, defaultFilters, hasActiveFilters, formatRemaining, isUrgent,
   toIcs, googleCalendarUrl, dueReminders, dayKey, eventsOnDay, overlappingPairs, eventColour, roleLabel, roleColour,
@@ -424,6 +425,13 @@ export function showCalendar(panel, focusId) {
     detail.replaceChildren();
     const box = el('article', '', 'hub-detail-card');
     box.append(el('h3', s.title));
+    const who = participationFor(s.id);
+    const whoBox = el('div', '', 'participation-box');
+    whoBox.append(el('h4', 'Who can join'), el('p', who.text, 'participation-text'));
+    if (who.min) whoBox.append(el('p', who.min, 'participation-min'));
+    if (who.note) whoBox.append(el('p', who.note, 'hub-note'));
+    if (who.source) { const a = el('a', 'Official rules ↗', 'hub-link'); a.href = who.source; a.target = '_blank'; a.rel = 'noopener'; whoBox.append(a); }
+    box.append(whoBox);
     const meta = el('dl', '', 'hub-meta');
     const row = (k, v) => meta.append(el('dt', k), el('dd', v));
     row('Organiser', s.platform);
