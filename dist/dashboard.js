@@ -4,7 +4,7 @@ import {featuredOrganizations, programOrganizations} from './organizations.js';
 import {mountGlobe} from './globe.js';
 import {mountMap} from './map.js';
 import {eventDetails} from './event-details.js';
-import {participationFor} from './participation.js';
+import {participationFor,roundInfo} from './participation.js';
 import {aossieResearch,cohortTiers} from './selection-research.js';
 import {sobData} from './sob-data.js';
 import {renderSob,sobRoute} from './sob-tracker.js';
@@ -398,6 +398,32 @@ function eventDrawer(event) {
   return drawer;
 }
 
+// Round-by-round table: registration, round 1, final round, prize, team size, mode and link.
+function roundsTable(events) {
+  const headers = ['Hackathon','Online or offline','Min team size','Registration deadline','Round 1 (screening)','Final round','Prize or stipend','Link'];
+  const rows = events.map(row => {
+    const info = roundInfo[row.id] ?? {};
+    const who = participationFor(row.id);
+    const team = who.text.startsWith('Not stated yet') ? 'Not stated' : who.text + (who.min ? ' · ' + who.min : '');
+    const round1 = row.submit ? displayDate(row.submit) : row.reported ? displayDate(row.reported) : 'Not stated';
+    return [
+      row.title,
+      info.mode ?? 'Not stated',
+      team,
+      row.apply ? displayDate(row.apply) : 'Not stated',
+      round1,
+      info.final ?? 'Not stated',
+      getEventDetails(row).pool || 'Not stated',
+      row.source ? link('Open',row.source) : 'Not stated'
+    ];
+  });
+  const section = element('section','','round-table');
+  section.append(element('h3','Round dates and team rules'),
+    element('p','Dates are IST. "Not stated" means the official page does not give it yet.','meta'),
+    table(headers,rows,'No hackathons to show.'));
+  return section;
+}
+
 function showHackathons(openEvent) {
   const panel = $('content');
   if (message) panel.append(element('p',message,'form-alert'));
@@ -522,7 +548,7 @@ function showHackathons(openEvent) {
       return [row.rank,row.title,row.platform,displayDate(row.action),displayDate(row.submit),row.status,local.hackathonProgress[row.id] ?? 'not-started',details.pool,
         details.tracks.join(' | '),details.awards.map(pair=>pair.join(': ')).join(' | '),details.schedule.map(pair=>pair.join(': ')).join(' | '),row.note,row.source];
     })
-  ]))),intro,explanation,filters,body);
+  ]))),roundsTable(allEvents),intro,explanation,filters,body);
   addForm(panel,'Add hackathons in plain text','Title | Platform | YYYY-MM-DD | https://... | Notes',lines => {
     const parsed = lines.map(line => line.split('|').map(value => value.trim()));
     if (!parsed.length || parsed.some(parts => !parts[0] || parts.length > 5 || !isValidIsoDate(parts[2] ?? '') || (parts[3] && !/^https?:\/\//.test(parts[3])))) {

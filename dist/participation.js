@@ -35,3 +35,13 @@ export function participationFor(id) {
   const min = entry.min ? (entry.min === 1 ? 'Solo entry allowed (minimum 1 person)' : `Minimum ${entry.min} people required`) : (entry.max ? 'Minimum not stated' : '');
   return {text:entry.text, min, note:entry.note ?? '', source:entry.source ?? ''};
 }
+
+// How each hackathon runs and when its final round happens, as stated on its page.
+// Anything not listed shows as "Not stated". Add a row only from the official page.
+export const roundInfo = {
+  'foss-hack-2027': {mode:'Hybrid', final:'Not stated'},
+  nightshift: {mode:'Online', final:'Winners announced early Jan 2027'},
+  'road-safety-2027': {mode:'Online', final:'Not stated on the listing'},
+  'sbi-ideationx-3': {mode:'Hybrid', final:'Zonal semi-finale and national grand finale: dates to be announced'},
+  hackz: {mode:'Hybrid', final:'In-person finale, 29–30 Jan 2027'}
+};
