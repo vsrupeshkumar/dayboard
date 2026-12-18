@@ -10,6 +10,11 @@ export const participation = {
     text:'Individuals or teams of 1–4', min:1, max:4,
     source:'https://fossunited.org/fosshack/2027'
   },
+  'sbi-ideationx-3': {
+    text:'Teams of 2–4 · a team is mandatory', min:2, max:4,
+    note:'Solo entries are not allowed. Form the team before 25 Dec 2026.',
+    source:'https://unstop.com/competitions/crp-ideationx-30-sbi-life-1826000'
+  },
   nightshift: {
     text:'Teams of up to 4 · working professionals only', max:4,
     note:'No minimum team size is stated, and students cannot enter.',

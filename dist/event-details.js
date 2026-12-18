@@ -110,6 +110,14 @@ export const eventDetails = {
   ],
   'Build something new (Build) or improve an existing open project / partner problem statement (Contribute). Pick the track that fits, start a repo whose README says Built for **FOSS Hack 2027**, and register between 15 Jan and 15 Feb 2027.',
   ['Register on the FOSS Hack site after 15 Jan 2027 (before 15 Feb)','Pick a track and check partner problem statements by 15 Jan','Start the repo on 1 Feb with “Built for **FOSS Hack 2027**” in the README','Submit by 28 Feb 2027']),
+  'sbi-ideationx-3':brief('₹13,00,000 total cash prize pool',['Gen Z & consumer relevance','AI & agentic AI','InsurTech & FinTech','Digital innovation','Data analytics & personalisation'],[
+    ['First','₹10,00,000'],['Second','₹2,00,000'],['Third','₹1,00,000']
+  ],[['Registration deadline','25 Dec 2026, 11:59 PM IST'],['Idea screening submission','27 Dec 2026'],['Detailed submission round','4–17 Jan 2027'],['Mentorship round','25–29 Jan 2027'],['Zonal semi-final & national final','To be announced']],[
+    source('Official registration (Unstop)','https://unstop.com/competitions/crp-ideationx-30-sbi-life-1826000'),
+    source('Event website','https://ideationx3.com/')
+  ],
+  'Pick one way to make life insurance easier for Gen Z to understand and buy. Show a feasible, practical solution with clear impact in a two-minute video or two slides.',
+  ['Form a team of 2–4 members before 25 Dec 2026','Submit the idea screening (2-minute video or 2 slides) by 27 Dec 2026','Register on Unstop; the internal interest form does not replace it']),
   nightshift:brief('$5,000 in cash prizes, plus bonus prizes',['Build AI agents that run overnight','Tirion + SonarQube and Omega'],[
     ['1st place','$1,500 cash'],['2nd place','$1,000 cash'],['3rd place','$500 cash'],['Best Morning Report bonus','AirPods 5 for every team member'],['Star Omega draw','One Apple HomeView for a random participant who stars Omega']
   ],[['Hacking starts','Thu 17 Dec 2026, 12:01 AM IST'],['Submissions close','Wed 23 Dec 2026, 11:59 PM IST'],['Winners announced','Early January 2027']],[
