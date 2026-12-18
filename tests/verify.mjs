@@ -330,7 +330,7 @@ assert.ok(rmap.newRepoUrl(fakeCatalog[1]).startsWith('https://github.com/new?nam
 const snap = await mod('repo-snapshot.js');
 assert.ok(snap.repoSnapshot.repos.length > 0 && snap.repoSnapshot.repos.every(r => r.name && 'claims' in r));
 const agentJson = JSON.parse(await fs.readFile(path.join(dist, 'agent.json'), 'utf8'));
-assert.ok(agentJson.hackathons.some(h => h.id === 'ey-techathon') && agentJson.hackathons.some(h => h.id === 'iqoo'));
+assert.ok(agentJson.hackathons.some(h => h.id === 'ey-techathon'));
 assert.ok(!JSON.stringify(agentJson).includes('@gmail.com'), 'agent.json must not contain email addresses');
 const cc = await mod('command-center.js');
 assert.equal(cc.preciseCountdown('2026-12-13T00:00:05Z', Date.parse('2026-12-12T00:00:00Z')), '1d 00:00:05 left');

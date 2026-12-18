@@ -346,8 +346,7 @@ const getEventDetails = event => eventDetails[event.id] ?? {
   pool:event.pool || 'Not specified',tracks:event.tracks ?? [],awards:event.awards ?? [],schedule:event.schedule ?? [],links:event.links ?? []
 };
 const searchAliases = {
-  neo4j:'Related to Neo4j',qnx:'QNX Buildathon',hetic:'Agents for Founders Challenge',arbiter:'ArbiterX V1',
-  codegeist:'CodeGist Atlassian',slay:'SlayX',twilio:'Twilio YC Hackathon',aicd:'ACD Global Hackathon',
+  neo4j:'Related to Neo4j',qnx:'QNX Buildathon',  slay:'SlayX',twilio:'Twilio YC Hackathon',aicd:'ACD Global Hackathon',
   hackz:'Hack KZ Anna University Unstop',aadhaar:'IDathon UIDAI',contextcon:'Context Con HackerEarth'
 };
 const eventGroup = event => event.custom ? 'custom' : event.platform === 'Devpost' ? 'devpost' : event.platform === 'HackCulture' ? 'hackculture' : 'college';

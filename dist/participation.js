@@ -15,15 +15,15 @@ export const participation = {
     note:'Solo entries are not allowed. Form the team before 25 Dec 2026.',
     source:'https://unstop.com/competitions/crp-ideationx-30-sbi-life-1826000'
   },
+  'road-safety-2027': {
+    text:'Team of 1–4 members', min:1, max:4,
+    source:'https://d8it4huxumps7.cloudfront.net/uploads/submissions_case/6b1a6a2a00aba_online_hackathon_submission_guidelines_1.pdf'
+  },
   nightshift: {
     text:'Teams of up to 4 · working professionals only', max:4,
     note:'No minimum team size is stated, and students cannot enter.',
     source:'https://www.wemakedevs.org/hackathons/nightshift'
   },
-  iqoo: {
-    text:'Teams of 1–3', min:1, max:3,
-    source:'https://iqoobuilderscup.reskilll.com/'
-  }
 };
 
 export const NOT_STATED = 'Not stated yet. Check the official rules before you form a team.';

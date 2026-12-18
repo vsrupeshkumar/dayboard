@@ -25,14 +25,6 @@ export const hubFacts = {
     note:'Round 1 proposal is submitted online; the finale is in person.',
     schedule:[{role:'pitch',start:'2027-01-29',end:'2027-01-30',label:'In-person finale'}]
   },
-  iqoo: {
-    mode:'Hybrid', location:'India', team:'Team', teamSize:'1–3', kind:'Product and developer tools',
-    schedule:[
-      {role:'submission',start:'2026-12-08',end:'2026-12-15',label:'Idea submission window'},
-      {role:'build',start:'2026-12-16',end:'2026-12-20',label:'Prototype period'},
-      {role:'pitch',start:'2026-12-26',end:'2026-12-27',label:'Offline finale'}
-    ]
-  }
 };
 
 // Roles decide colour: blue opens, green building, orange submission window, red deadline, purple evaluation or pitching, grey once finished.

@@ -8,9 +8,6 @@ export const hackathonAliases = {
   neo4j:['relate by neo4j','neo4j hackathon','relate-by-neo4j','neo4js'],
   qnx:['qnx global','qnx buildathon','qnx hack','qnx-twig','qnx twig'],
   'silicon-valley':['silicon valley buildathon','silicon-valley-buildathon'],
-  hetic:['hetic','ai agents for founders'],
-  arbiter:['arbiter hacks','arbiter-hacks'],
-  codegeist:['codegeist','context court','contextcourt'],
   slay:['slay hacks','slayy hacks'],
   'agentic-web':['open agentic web','agentic web challenge','cognizant agenticweb'],
   twilio:['twilio voice ai','twilio hackathon','twilio'],
@@ -20,6 +17,7 @@ export const hackathonAliases = {
   climate:['climate tech incubator'],
   'foss-hack-2027':['foss hack 2027','fosshack 2027','fosshack','foss-hack-2027','foss hack','foss united'],
   'sbi-ideationx-3':['sbi life ideationx','sbi life ideationx 3.0','ideationx 3.0','ideationx','sbi-life-ideationx-3','sbi ideationx'],
+  'road-safety-2027':['road safety hackathon','road safety hackathon 2027','road-safety-hackathon-2027','road safety innovation challenge'],
   nightshift:['nightshift','night shift hackathon','wemakedevs night shift','night-shift-hackathon'],
   hackz:['hackz','hackz26'],
   zeai:['zeai','made in india hackathon'],
@@ -29,7 +27,6 @@ export const hackathonAliases = {
   cyberpeace:['cyberpeace'],
   'tn-police':['tn police hackathon','tamil nadu police hackathon'],
   contextcon:['contextcon','remember everything'],
-  iqoo:['iqoo','builders cup'],
   'ey-techathon':['ey techathon','techathon 7','ai for a billion voices'],
   'zoho-dev':['zoho developer hackathon','zoho hackathon','zoho developer community hackathon','zohotshot']
 };

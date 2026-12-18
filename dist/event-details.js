@@ -28,28 +28,6 @@ export const eventDetails = {
   ],
   'Ship a fast vertical MVP with a live deployed URL and crystal-clear 90-second product pitch; open-innovation rounds reward polish and immediate user value over complex slides.',
   ['Deploy working URL with zero auth blockers','Record tight 90s demo showing core loop','Cross-submit compatible original sprint artifacts where rules allow']),
-  hetic:brief('€1,000 cash',['AI agents for founders','Critical thinking by design award'],[
-    ['Grand prize','€600'],['Runner-up','€250'],['Critical thinking by design','€150']
-  ],[['Build opens','16 Nov 2026, 9 a.m. Paris time'],['Conflicting submission times','18 Dec at 5 p.m. CET in the rules and 11 p.m. CET on the listing'],['Judging','19 Dec 2026–8 Jan 2027'],['Results','Week of 11 Jan 2027']],[
-    source('Rules with earlier cutoff','https://ai-agents-founders-hetic-26.devpost.com/rules')
-  ],
-  'Notice higher-education 2–4 student team cap and earlier rules cutoff (Dec 18 5 p.m. CET); emphasize human-in-the-loop critical thinking & verifiable decision traces for the HETIC special prize.',
-  ['Submit before the earlier 5 p.m. CET rules cutoff','Verify 2–4 higher-ed student team compliance','Highlight founder decision verification / critical thinking UX']),
-  arbiter:brief('US$7,800 advertised value, including credits',['General','Rethinking Waste'],[
-    ['First per track','US$100 cash + US$2,000 in credits'],['Second per track','US$50 cash + US$1,500 in credits'],
-    ['Participation award','Listed at US$500. Verify the terms on Devpost.']
-  ],[['Submission window','20 Oct–20 Dec 2026 (Pacific)'],['Judging','20–30 Dec 2026 (Pacific)'],['Results','31 Dec 2026, 9 a.m. PST']],[source('Prize breakdown','https://arbiter-hacks-v1.devpost.com/')],
-  'Students-only round: pick the narrower "Rethinking Waste" track to beat competition density, quantify measurable waste/efficiency savings, and verify credit terms.',
-  ['Verify student enrollment ID','Enter Rethinking Waste for lower saturation','Quantify waste reduction metrics in README']),
-  codegeist:brief('US$120,000 cash, plus listed tickets and items',['Apps for software teams','Apps for business teams','Apps for service teams'],[
-    ['First per category','US$15,000 + 2 Team 2027 tickets, travel excluded'],['Second per category','US$8,000'],['Third per category','US$5,000'],
-    ['Rovo agents','6 × US$1,500'],['Atlassian MCP','6 × US$1,500'],['Teamwork Graph','6 × US$1,500'],['Marketplace apps','6 × US$1,500'],
-    ['Participation','Swag packs for the first 300 eligible participants, subject to the rules']
-  ],[['Registration and submissions','27 Oct–22 Dec 2026 (Pacific)'],['Judging','5 Jan–3 Feb 2027 (Pacific)'],['Results','15 Feb 2027, 9 a.m. PST']],[
-    source('Official categories and prizes','https://codegeist2026.devpost.com/rules')
-  ],
-  'Highest ROI strategy: build on Atlassian Forge and stack multiple bonus modules in one cohesive app — `rovo:agent`, `rovo:mcp` (Atlassian MCP), and `/graphql/twg` (Teamwork Graph) — so your single submission competes for both main category awards and 4 × $1,500 bonus tracks.',
-  ['Deploy working Forge app (Jira/Confluence/JSM)','Expose `rovo:agent` + `rovo:mcp` + `/graphql/twg`','Submit cleanly before Dec 22 to catch top-300 swag cutoff']),
   slay:brief('US$4,500 in listed cash awards, plus perks',['Open AI event','Beginner award'],[
     ['Grand prize','US$2,000'],['Runner-up','US$1,200'],['Third','US$800'],['Best beginner project','US$500'],['Sponsor and participation awards','Credits and certificates per the official listing']
   ],[['Build opens','7 Nov 2026'],['Conflicting deadlines','Rules say 7 Dec. Devpost schedule shows 25 Dec 2026, 5 p.m. EST.'],['Judging shown on Devpost','26–30 Dec 2026 (Eastern)'],['Results shown on Devpost','31 Dec 2026, 6 p.m. EST']],[
@@ -118,6 +96,13 @@ export const eventDetails = {
   ],
   'Pick one way to make life insurance easier for Gen Z to understand and buy. Show a feasible, practical solution with clear impact in a two-minute video or two slides.',
   ['Form a team of 2–4 members before 25 Dec 2026','Submit the idea screening (2-minute video or 2 slides) by 27 Dec 2026','Register on Unstop; the internal interest form does not replace it']),
+  'road-safety-2027':brief('₹6,00,000 total prize pool (₹2,00,000 for each of 3 themes)',['Safer speeds on rural roads and highways','Two further themes (see the brief)'],[
+    ['1st prize per theme','₹1,00,000'],['2nd prize per theme','₹60,000'],['3rd prize per theme','₹40,000']
+  ],[['Submission window','9 Dec 2026, 1:00 PM IST → 20 Dec 2026, 11:59 PM IST'],['Results','Not stated on the listing']],[
+    source('Submission guidelines (PDF)','https://d8it4huxumps7.cloudfront.net/uploads/submissions_case/6b1a6a2a00aba_online_hackathon_submission_guidelines_1.pdf')
+  ],
+  'Choose the theme your idea addresses most directly, define the exact problem within it, then build the solution. Prize counts per theme can vary with the quality of entries.',
+  ['Upload the idea document (PDF or PPT)','Zip the full project with a README and share the Drive folder with view access','Share a 2-minute demo video on Drive with view access','Upload a pitch deck of 10 slides or fewer (PDF or PPT, max 50 MB)']),
   nightshift:brief('$5,000 in cash prizes, plus bonus prizes',['Build AI agents that run overnight','Tirion + SonarQube and Omega'],[
     ['1st place','$1,500 cash'],['2nd place','$1,000 cash'],['3rd place','$500 cash'],['Best Morning Report bonus','AirPods 5 for every team member'],['Star Omega draw','One Apple HomeView for a random participant who stars Omega']
   ],[['Hacking starts','Thu 17 Dec 2026, 12:01 AM IST'],['Submissions close','Wed 23 Dec 2026, 11:59 PM IST'],['Winners announced','Early January 2027']],[
@@ -181,15 +166,6 @@ export const eventDetails = {
   [['Build opens','7 Nov 2026'],['Submission cutoff','17 Jan 2027, 11:59 p.m. PST'],['Judging','18–24 Jan 2027'],['Final demo day','To be announced']],[],
   'Built around YugabyteDB + Meko long-term context memory: solve the "retrieval quality paradox" with multi-session episodic/semantic memory across Coding Agents or Fraud Detection, targeting both Grand Prize ($4k) and Best Shared Memory ($1k).',
   ['Integrate Meko shared memory persistence end-to-end','Show before/after retrieval accuracy over long multi-session chats','Benchmark memory recall across agents before Jan 17']),
-  iqoo:brief('₹30 lakh prize pool',['Mobility','Community apps','Smart living','Productivity','Developer tools','Open innovation'],[
-    ['Total pool','₹30 lakh'],['Team size','1–3 builders'],['Mode','Offline finale']
-  ],[['Registration closes','15 Dec 2026'],['Idea submission','8–15 Dec 2026'],['Prototype build','16–20 Dec 2026'],['Finale','26–27 Dec 2026 (offline)']],[
-    source('Official site & registration','https://iqoobuilderscup.reskilll.com/'),
-    source('CIT internal interest form','https://forms.gle/yEkvZDgZZNPRvjGv5'),
-    source('CIT competition dashboard','https://docs.google.com/spreadsheets/d/19s4dN-0-rjACV0q8JIdloiMI2ErUpGo85hsNhKLkUqo/edit?usp=sharing')
-  ],
-  'Build a phone-first product that only makes sense on the iQOO 16: pick Productivity or Developer Tools, lean on on-device AI and performance, and show a working prototype in the Dec 16–20 window rather than a slide deck.',
-  ['Register on Reskilll before Dec 15 and fill the CIT internal form','Submit a one-page idea with the iQOO 16 hook by Dec 15','Have an installable APK or PWA demo ready for the Dec 26–27 finale']),
   'ey-techathon':brief('₹5,00,000 cash pool',['Voice AI & multilingual AI','Agentic AI','Public services','MSME automation'],[
     ['First prize','₹3,00,000'],['Second prize','₹2,00,000'],['National finalists','Possible EY pre-placement interviews']
   ],[['Hackathon opens','9 Dec 2026'],['Registration deadline','15 Jan 2027'],['Project submission','17 Jan 2027, 11:59 p.m. IST'],['Later rounds','Shortlisted teams present to EY']],[

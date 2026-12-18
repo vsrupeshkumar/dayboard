@@ -92,7 +92,7 @@ test('combined filters are ANDed across groups and ORed within a group', () => {
   const ids = applyFilters(summaries, f, NOW).map(s => s.id);
   assert.deepEqual(ids, ['nightshift']);
   const hybrid = applyFilters(summaries, {...defaultFilters(), mode:['Hybrid']}, NOW).map(s => s.id).sort();
-  assert.ok(hybrid.includes('foss-hack-2027') && hybrid.includes('iqoo') && hybrid.includes('hackz'));
+  assert.ok(hybrid.includes('foss-hack-2027') && hybrid.includes('hackz'));
   assert.ok(!hybrid.includes('nightshift'));
 });
 
