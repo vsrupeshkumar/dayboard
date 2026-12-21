@@ -635,8 +635,21 @@ export function showAccounts(panel,ctx) {
     showAccounts(panel,ctx);
   });
 
+  const vaultCard = el('div','','cc-vault-card');
+  const vaultRow = el('div','','cc-vault-row');
+  const vaultInfo = el('div');
+  vaultInfo.append(
+    el('strong','🔒 Private Mail ID list (locked)'),
+    el('p','Keep your personal mail ID list behind a lock key, encrypted in this browser (AES-GCM). Nothing inside the lock is committed to the public GitHub repository.','meta')
+  );
+  const vaultLink = el('a','Open locked Mail ID list →','cc-vault-link');
+  vaultLink.href = './vault.html#mail';
+  vaultRow.append(vaultInfo,vaultLink);
+  vaultCard.append(vaultRow);
+
   panel.append(
     head('Accounts & Google'),
+    vaultCard,
     el('p','Add every Gmail and college address you use. Each one gets one-click inbox searches that open in your already signed-in Google session, with nothing to set up. Mark what you find and the agent queue updates.'),
     form,
     report,
@@ -648,7 +661,8 @@ export function showAccounts(panel,ctx) {
     ...platformBlocks,
     el('h3','Optional: automatic Gmail checks'),
     el('p','The search links above need no setup. To have Dayboard read Gmail and mark registrations for you, paste an OAuth client ID once (Google Cloud Console → Credentials → OAuth client ID → Web application, origin ' + SITE + '). It asks each account for read-only access, the token stays in this tab only, and nothing is stored on a server.','meta'),
-    clientId
+    clientId,
+    createDeployCard()
   );
 }
 
@@ -839,3 +853,151 @@ export function showBountyPlatforms(panel) {
   paint();
   panel.append(box);
 }
+
+// ---------- Deploy & Redeploy controls (secrets stay in localStorage only) ----------
+const DEPLOY_KEY = 'dayboard-deploy-v1';
+const GH_PAGES_WORKFLOW_URL = 'https://github.com/vsrupeshkumar/dayboard/actions/workflows/pages.yml';
+const GH_PAGES_DISPATCH_URL = 'https://api.github.com/repos/vsrupeshkumar/dayboard/actions/workflows/pages.yml/dispatches';
+const GH_PAGES_SITE = 'https://vsrupeshkumar.github.io/dayboard/';
+
+function loadDeploy() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(DEPLOY_KEY) || '{}');
+    return {
+      vercelHook: typeof raw.vercelHook === 'string' ? raw.vercelHook : '',
+      ghToken: typeof raw.ghToken === 'string' ? raw.ghToken : '',
+      lastRun: typeof raw.lastRun === 'string' ? raw.lastRun : ''
+    };
+  } catch { return {vercelHook:'',ghToken:'',lastRun:''}; }
+}
+function saveDeploy(cfg) {
+  try { localStorage.setItem(DEPLOY_KEY,JSON.stringify(cfg)); } catch { /* ignore */ }
+}
+
+function buildDeployBody() {
+  const wrap = el('div','','redeploy-body');
+  const cfg = loadDeploy();
+  const status = el('p',cfg.lastRun ? 'Last triggered: ' + cfg.lastRun : 'Ready to redeploy.','cc-deploy-status');
+  const setStatus = (text,kind = '') => {
+    status.textContent = text;
+    status.className = 'cc-deploy-status' + (kind ? ' ' + kind : '');
+  };
+
+  const links = el('div','','redeploy-links');
+  links.append(
+    a('Vercel live site ↗',SITE),
+    a('GitHub Pages site ↗',GH_PAGES_SITE),
+    a('GitHub Pages workflow ↗',GH_PAGES_WORKFLOW_URL)
+  );
+
+  const actions = el('div','','cc-actions');
+  const triggerVercel = btn('Redeploy Vercel',async () => {
+    const current = loadDeploy();
+    if (!current.vercelHook) {
+      setStatus('Paste your Vercel Deploy Hook URL below first (saved only in this browser).','err');
+      return;
+    }
+    if (!/^https:\/\/api\.vercel\.com\/v1\/integrations\/deploy\//.test(current.vercelHook)) {
+      setStatus('That does not look like a Vercel Deploy Hook URL.','err');
+      return;
+    }
+    triggerVercel.disabled = true;
+    setStatus('Triggering Vercel redeploy…');
+    try {
+      const res = await fetch(current.vercelHook,{method:'POST'});
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const stamp = new Date().toLocaleString() + ' (Vercel)';
+      saveDeploy({...current,lastRun:stamp});
+      setStatus('Vercel redeploy triggered at ' + stamp,'ok');
+    } catch (err) {
+      setStatus('Vercel redeploy failed: ' + err.message,'err');
+    } finally { triggerVercel.disabled = false; }
+  },'primary');
+
+  const triggerPages = btn('Redeploy GitHub Pages',async () => {
+    const current = loadDeploy();
+    if (!current.ghToken) {
+      setStatus('Opening GitHub Pages workflow — click “Run workflow” there, or save a fine-grained token (actions:write) below.','');
+      if (typeof window !== 'undefined' && typeof window.open === 'function') {
+        window.open(GH_PAGES_WORKFLOW_URL,'_blank','noopener,noreferrer');
+      }
+      return;
+    }
+    triggerPages.disabled = true;
+    setStatus('Triggering GitHub Pages deploy workflow…');
+    try {
+      const res = await fetch(GH_PAGES_DISPATCH_URL,{
+        method:'POST',
+        headers:{
+          'Accept':'application/vnd.github+json',
+          'Authorization':'Bearer ' + current.ghToken,
+          'Content-Type':'application/json'
+        },
+        body:JSON.stringify({ref:'main'})
+      });
+      if (!res.ok) throw new Error('GitHub returned HTTP ' + res.status);
+      const stamp = new Date().toLocaleString() + ' (GitHub Pages)';
+      saveDeploy({...current,lastRun:stamp});
+      setStatus('GitHub Pages workflow dispatched at ' + stamp,'ok');
+    } catch (err) {
+      setStatus('GitHub Pages dispatch failed: ' + err.message,'err');
+    } finally { triggerPages.disabled = false; }
+  });
+
+  actions.append(triggerVercel,triggerPages);
+
+  const settings = el('details','','cc-group');
+  settings.append(el('summary','Configure deploy hook / token (browser only)'));
+  const hookLabel = el('label');
+  hookLabel.append(el('span','Vercel Deploy Hook URL (optional)'));
+  const hookInput = input('https://api.vercel.com/v1/integrations/deploy/...',cfg.vercelHook,'url');
+  hookInput.addEventListener('change',() => {
+    const next = {...loadDeploy(),vercelHook:hookInput.value.trim()};
+    saveDeploy(next);
+    setStatus(next.vercelHook ? 'Saved Vercel Deploy Hook URL in this browser.' : 'Cleared Vercel Deploy Hook URL.');
+  });
+  hookLabel.append(hookInput);
+
+  const tokLabel = el('label');
+  tokLabel.append(el('span','GitHub fine-grained token with actions:write (optional)'));
+  const tokInput = input('github_pat_… (never committed)',cfg.ghToken,'password');
+  tokInput.addEventListener('change',() => {
+    const next = {...loadDeploy(),ghToken:tokInput.value.trim()};
+    saveDeploy(next);
+    setStatus(next.ghToken ? 'Saved GitHub token in this browser only.' : 'Cleared GitHub token.');
+  });
+  tokLabel.append(tokInput);
+
+  settings.append(
+    el('p','These values stay in this browser’s localStorage only and are never committed to GitHub or included in Export JSON.','meta'),
+    hookLabel,
+    tokLabel
+  );
+
+  wrap.append(
+    el('p','Trigger a fresh deployment of Dayboard right from this page. Pushes to main already redeploy automatically.','meta'),
+    links,
+    actions,
+    status,
+    settings
+  );
+  return wrap;
+}
+
+function createDeployCard() {
+  const card = el('div','','cc-deploy-card');
+  card.append(el('h3','Deploy & Redeploy'),buildDeployBody());
+  return card;
+}
+
+export function mountRedeploy(dialog,triggerBtn) {
+  if (!dialog || !triggerBtn) return;
+  const host = dialog.querySelector('#redeploy-content');
+  const cancel = dialog.querySelector('#redeploy-cancel');
+  triggerBtn.addEventListener('click',() => {
+    if (host) host.replaceChildren(buildDeployBody());
+    dialog.showModal();
+  });
+  if (cancel) cancel.addEventListener('click',() => dialog.close());
+}
+

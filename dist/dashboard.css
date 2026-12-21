@@ -842,4 +842,16 @@ dialog p{color:var(--muted)}
 .cc-check{font-size:.86rem;display:inline-flex;align-items:center;gap:4px}
 .cc-net{display:inline-flex;gap:6px;align-items:center;padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface-soft)}
 .cc-net.done{background:#e7f5ed;border-color:#bfe3cc}
+.cc-vault-card,.cc-deploy-card{margin:12px 0;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);display:grid;gap:8px}
+.cc-vault-card{border-left:4px solid var(--cobalt)}
+.cc-deploy-card{border-left:4px solid #2b8a57}
+.cc-vault-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cc-vault-link{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:var(--cobalt);color:#fff!important;text-decoration:none;font-weight:650;font-size:.88rem}
+.cc-vault-link:hover{background:var(--cobalt-dark)}
+.cc-deploy-status{font-family:var(--mono);font-size:.82rem;color:var(--muted);min-height:1.2em}
+.cc-deploy-status.ok{color:#1d6b41}
+.cc-deploy-status.err{color:#b42336}
+.redeploy-body{display:grid;gap:10px}
+.redeploy-body label{font-size:.88rem}
+.redeploy-links{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.86rem}
 @media(max-width:1050px){.live-clock{display:none}}

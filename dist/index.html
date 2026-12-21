@@ -33,10 +33,11 @@
     <a data-section="accounts" href="#accounts">Accounts</a>
     <a data-section="social" href="#social">Social</a>
     <a data-section="research" href="#research">Research</a>
-    <a href="./vault.html" rel="noopener" aria-label="Locked notes" title="Locked notes">🔒</a>
+    <a href="./vault.html#mail" rel="noopener" aria-label="Locked mail ID list &amp; notes" title="Locked mail ID list &amp; notes">🔒</a>
   </nav>
   <div class="live-clock" id="live-clock" role="timer" aria-live="off"></div>
   <div class="topbar-actions">
+    <button id="redeploy-open" type="button">Redeploy</button>
     <button id="github-open" type="button">GitHub</button>
     <button id="export-json" class="cta" type="button">Export JSON</button>
   </div>
@@ -75,6 +76,13 @@
 <label>GitHub username <input name="username" autocomplete="off" maxlength="39" pattern="[A-Za-z0-9][A-Za-z0-9-]{0,38}"></label>
 <div class="modal-actions"><a href="https://chatgpt.com/#settings/Connectors" rel="noopener noreferrer" target="_blank">ChatGPT app settings</a><button type="button" id="github-cancel">Close</button><button class="primary" type="submit">Save profile</button></div>
 </form>
+</dialog>
+<dialog id="redeploy" aria-labelledby="redeploy-title">
+<div class="redeploy-body">
+<h2 id="redeploy-title">Redeploy Dayboard</h2>
+<div id="redeploy-content"></div>
+<div class="modal-actions"><button type="button" id="redeploy-cancel">Close</button></div>
+</div>
 </dialog>
 </body>
 </html>

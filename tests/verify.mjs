@@ -448,14 +448,25 @@ for (const htmlFile of ['index.html', 'map.html']) {
   assert.deepEqual((await vc.unlockVault('correct horse', updated)).data, {notes: []});
   const tampered = {...record, blob: {...record.blob, ct: record.blob.ct.replace(/.$/, c => c === 'A' ? 'B' : 'A')}};
   await assert.rejects(vc.unlockVault('correct horse', tampered), 'tampered ciphertext must fail');
-  for (const f of ['vault.js', 'vault-crypto.js', 'vault.html']) {
+  for (const f of ['vault.js', 'vault-crypto.js', 'vault.html', 'command-center.js', 'index.html', 'dashboard.js']) {
     const src = await fs.readFile(path.join(dist, f), 'utf8');
     assert.ok(!/\b4142\b/.test(src), `${f} must not contain the secret key`);
+    for (const m of src.matchAll(/[A-Za-z0-9._%+-]+@gmail\.com/gi)) {
+      assert.ok(/^(you|name|first|second|third)@gmail\.com$/i.test(m[0]), `${f} must not contain real Gmail address ${m[0]}`);
+    }
   }
+  const vaultHtml = await fs.readFile(path.join(dist, 'vault.html'), 'utf8');
+  assert.ok(vaultHtml.includes('id="mail-view"') && vaultHtml.includes('id="target-mail"') && vaultHtml.includes('id="mail-bulk-form"'), 'vault.html must include Mail ID list controls');
+  assert.ok(vaultHtml.includes("connect-src 'none'"), 'vault.html CSP must keep connect-src none');
+  assert.ok(indexHtml.includes('id="redeploy-open"') && indexHtml.includes('id="redeploy"'), 'index.html must include Redeploy button and dialog');
 }
 for (const htmlFile of ['vault.html']) {
   const html = await fs.readFile(path.join(dist, htmlFile), 'utf8');
-  for (const m of html.matchAll(/(?:src|href)="\.?\/?([^"#?]+)"/g)) await fs.stat(path.join(dist, m[1]));
+  for (const m of html.matchAll(/(?:src|href)="\.?\/?([^"#?]+)"/g)) {
+    const target = m[1];
+    if (/^https?:/.test(target) || target === '' || target === './') continue;
+    await fs.stat(path.join(dist, target));
+  }
 }
 
 console.log('REPO VERIFICATION PASSED:', {

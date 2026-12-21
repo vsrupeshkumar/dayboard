@@ -9,7 +9,7 @@ import {aossieResearch,cohortTiers} from './selection-research.js';
 import {sobData} from './sob-data.js';
 import {renderSob,sobRoute} from './sob-tracker.js';
 import {readState,writeState} from './storage.js';
-import {mountClock,startAgent,showAgent,showRepos,showAccounts,showSocial,showResearch,tickCountdowns,preciseCountdown,showBountyPlatforms} from './command-center.js';
+import {mountClock,startAgent,showAgent,showRepos,showAccounts,showSocial,showResearch,tickCountdowns,preciseCountdown,showBountyPlatforms,mountRedeploy} from './command-center.js';
 import {showExplore,showCalendar,showPersonal} from './hub.js';
 
 const sections = [
@@ -2361,6 +2361,7 @@ githubForm.addEventListener('submit',event => {
   github.close();
   render(active);
 });
+mountRedeploy($('redeploy'),$('redeploy-open'));
 route();
 
 mountGlobe($('region-globe'));
