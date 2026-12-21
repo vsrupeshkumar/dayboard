@@ -6,24 +6,35 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<title>Locked · Mail ID list &amp; notes</title>
+<title>Dayboard · Locked Mail ID List &amp; Notes</title>
 <link rel="stylesheet" href="vault.css">
 <script type="module" src="vault.js"></script>
 </head>
 <body>
 <main id="lock" class="lock">
-  <form id="lock-form" autocomplete="off">
+  <form id="lock-form" class="lock-card" autocomplete="off">
+    <div class="lock-badge"><span>◇ Dayboard</span> · <span>Private Lock</span></div>
     <div class="glyph" aria-hidden="true">🔒</div>
-    <h1 id="lock-title">Locked</h1>
+    <h1 id="lock-title">Locked Workspace</h1>
+    <p class="lock-sub">Choose what to open, then enter your lock code.</p>
     <div class="lock-targets" role="tablist" aria-label="Section to open">
-      <button type="button" id="target-mail" class="pill" role="tab" aria-selected="true">Mail ID list</button>
-      <button type="button" id="target-notes" class="pill" role="tab" aria-selected="false">Notes</button>
+      <button type="button" id="target-mail" class="target-card" role="tab" aria-selected="true">
+        <strong>✉ Mail ID list</strong>
+        <small>Personal tracking &amp; linked websites</small>
+      </button>
+      <button type="button" id="target-notes" class="target-card" role="tab" aria-selected="false">
+        <strong>📝 Private Notes</strong>
+        <small>Logins, 2FA &amp; recovery notes</small>
+      </button>
     </div>
-    <p id="lock-hint" class="muted">Enter the secret key to open your Mail ID list.</p>
-    <input id="key" type="password" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Secret key" placeholder="Secret key" required>
-    <input id="key2" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Repeat secret key" placeholder="Repeat secret key" hidden>
-    <button class="primary" id="lock-submit" type="submit">Open lock</button>
+    <p id="lock-hint" class="muted">Enter the lock code to open your Mail ID list.</p>
+    <div class="lock-input-row">
+      <input id="key" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Lock code" placeholder="Enter lock code" required>
+      <input id="key2" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Repeat lock code" placeholder="Repeat lock code" hidden>
+      <button class="primary" id="lock-submit" type="submit">Open lock</button>
+    </div>
     <p id="lock-error" class="error" role="alert"></p>
+    <button id="lock-reset-seed" type="button" class="secondary-quiet" hidden>Load pre-seeded Mail ID list instead</button>
     <div class="lock-links">
       <a href="./index.html">← Back to Dayboard</a>
       <a href="https://github.com/vsrupeshkumar/dayboard/actions/workflows/pages.yml" target="_blank" rel="noopener noreferrer">Redeploy ↗</a>
@@ -33,25 +44,38 @@
 
 <div id="app" class="app" hidden>
   <header class="bar">
-    <strong>🔒 Locked</strong>
+    <a class="brand" href="./index.html"><span aria-hidden="true">◇</span> Dayboard <span>🔒</span></a>
     <nav class="tabs" role="tablist" aria-label="Vault sections">
-      <button type="button" id="tab-mail" class="tab" role="tab" aria-selected="true">Mail ID list <span id="mail-count" class="badge">0</span></button>
-      <button type="button" id="tab-notes" class="tab" role="tab" aria-selected="false">Notes <span id="notes-count" class="badge">0</span></button>
+      <button type="button" id="tab-mail" class="tab" role="tab" aria-selected="true">✉ Mail ID list <span id="mail-count" class="badge">0</span></button>
+      <button type="button" id="tab-notes" class="tab" role="tab" aria-selected="false">📝 Notes <span id="notes-count" class="badge">0</span></button>
     </nav>
-    <input id="search" type="search" placeholder="Search mail IDs…" aria-label="Search">
-    <button id="menu-btn" type="button" aria-label="More options">⋯</button>
-    <button id="lock-now" type="button">Lock</button>
+    <input id="search" type="search" placeholder="Search mail IDs, labels, linked sites…" aria-label="Search">
+    <div class="bar-actions">
+      <a class="bar-btn" href="https://github.com/vsrupeshkumar/dayboard/actions/workflows/pages.yml" target="_blank" rel="noopener noreferrer">Redeploy ↗</a>
+      <button id="menu-btn" class="bar-btn" type="button" aria-label="More options">⋯</button>
+      <button id="lock-now" class="bar-btn lock-btn" type="button">🔒 Lock</button>
+    </div>
   </header>
+
   <div id="menu" class="menu" hidden>
     <button id="export" type="button">Download encrypted backup</button>
     <label class="filebtn">Restore backup<input id="import" type="file" accept=".json,application/json" hidden></label>
-    <button id="change-key" type="button">Change secret key</button>
-    <a class="menulink" href="./index.html#accounts">Redeploy controls on Dayboard →</a>
-    <a class="menulink" href="https://github.com/vsrupeshkumar/dayboard/actions/workflows/pages.yml" target="_blank" rel="noopener noreferrer">Open GitHub Pages Deploy ↗</a>
-    <button id="wipe" type="button" class="danger">Erase everything</button>
+    <button id="restore-seed" type="button">Merge pre-seeded Mail IDs</button>
+    <button id="change-key" type="button">Change lock code</button>
+    <a class="menulink" href="./index.html#accounts">Redeploy &amp; Accounts on Dayboard →</a>
+    <button id="wipe" type="button" class="danger">Erase local browser vault</button>
   </div>
 
   <section id="mail-view" class="mail-view" role="tabpanel" aria-labelledby="tab-mail">
+    <div class="mail-hero">
+      <div>
+        <p class="eyebrow">PRIVATE TRACKING LEDGER · AES-GCM ENCRYPTED</p>
+        <h2>Mail ID List &amp; Linked Websites</h2>
+        <p class="muted">Track which mail ID is linked to each website, hackathon, bug bounty, or personal account. Edits auto-save encrypted in your browser.</p>
+      </div>
+      <div id="mail-cats" class="cat-pills" aria-label="Filter by category"></div>
+    </div>
+
     <div class="mail-toolbar">
       <div class="row">
         <button id="mail-toggle-add" class="primary" type="button">＋ Add mail ID</button>
@@ -60,13 +84,13 @@
         <button id="mail-copy-all" type="button">Copy all</button>
         <button id="mail-mask" type="button" aria-pressed="false">Hide addresses</button>
       </div>
-      <span id="mail-status" class="muted" role="status"></span>
+      <span id="mail-status" class="status-pill" role="status"></span>
     </div>
 
     <form id="mail-add-form" class="mail-drawer" hidden autocomplete="off">
       <div class="drawer-grid">
         <input id="mail-input" type="email" placeholder="you@gmail.com" aria-label="Email address" required>
-        <input id="mail-label" type="text" placeholder="Label (e.g. personal, team, OSS)" aria-label="Label" maxlength="60">
+        <input id="mail-label" type="text" placeholder="Label (e.g. primary, team, store)" aria-label="Label" maxlength="60">
         <select id="mail-category" aria-label="Category">
           <option value="personal">Personal</option>
           <option value="hackathon">Hackathons</option>
@@ -77,7 +101,7 @@
           <option value="family">Family</option>
           <option value="other">Other</option>
         </select>
-        <input id="mail-note" type="text" placeholder="Linked sites / tracking note (e.g. Devpost, GitHub, Unstop)" aria-label="Linked websites or note" maxlength="240">
+        <input id="mail-note" type="text" placeholder="Linked websites / tracking note (e.g. Devpost, GitHub, Unstop)" aria-label="Linked websites or note" maxlength="240">
       </div>
       <div class="row">
         <button class="primary" type="submit">Save mail ID</button>
@@ -86,17 +110,34 @@
     </form>
 
     <form id="mail-bulk-form" class="mail-drawer" hidden autocomplete="off">
-      <label for="mail-bulk-text" class="muted">Paste mail IDs (numbered list like <code>1. name@gmail.com</code>, one per line, or comma-separated). Duplicates are skipped automatically. Everything stays encrypted in this browser.</label>
-      <textarea id="mail-bulk-text" rows="6" placeholder="1. first@gmail.com&#10;2. second@gmail.com&#10;3. third@gmail.com"></textarea>
+      <label for="mail-bulk-text" class="muted">Paste mail IDs (numbered list like <code>1. name@gmail.com</code>, one per line, or comma-separated). Duplicates are skipped automatically.</label>
+      <textarea id="mail-bulk-text" rows="5" placeholder="1. first@gmail.com&#10;2. second@gmail.com&#10;3. third@gmail.com"></textarea>
       <div class="row">
         <button class="primary" type="submit">Import mail IDs</button>
         <button type="button" id="mail-bulk-cancel">Cancel</button>
       </div>
     </form>
 
-    <ol id="mail-list" class="mail-list" aria-label="Saved mail IDs"></ol>
-    <p id="mail-empty" class="muted pad">No mail IDs saved yet. Click “＋ Add mail ID” or “Bulk paste list” to add yours.</p>
-    <p class="muted pad small-note">Addresses are stored encrypted with AES-GCM (PBKDF2-SHA256) and are never shown in plaintext without unlocking. Changes you make stay in this browser’s local storage; use “Download encrypted backup” in ⋯ to move edits to another device.</p>
+    <div class="table-card">
+      <div class="table-wrap">
+        <table class="mail-table" aria-label="Saved mail IDs">
+          <thead>
+            <tr>
+              <th scope="col" class="col-num">#</th>
+              <th scope="col" class="col-mail">Mail ID</th>
+              <th scope="col" class="col-label">Label</th>
+              <th scope="col" class="col-cat">Category</th>
+              <th scope="col" class="col-note">Linked Websites / Tracking</th>
+              <th scope="col" class="col-actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="mail-list"></tbody>
+        </table>
+      </div>
+      <p id="mail-empty" class="muted pad" hidden>No mail IDs match this filter. Click “＋ Add mail ID” or clear your search.</p>
+    </div>
+
+    <p class="muted small-note">Addresses are stored encrypted with AES-GCM (PBKDF2-SHA256) and are never shown in plaintext without unlocking. Changes you make stay in this browser’s local storage; use “Download encrypted backup” in ⋯ to move edits to another device.</p>
   </section>
 
   <div id="notes-view" class="split" role="tabpanel" aria-labelledby="tab-notes" hidden>

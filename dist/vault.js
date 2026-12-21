@@ -1,4 +1,5 @@
 import {createVault, unlockVault, saveVault} from './vault-crypto.js';
+import {SEEDED_VAULT} from './mail-seed.js';
 
 const STORE = 'dayboard.vault.v1';      // encrypted record, this browser only
 const FAILS = 'dayboard.vault.fails';   // soft brute-force slowdown
@@ -22,12 +23,19 @@ let key = null;
 let data = null;
 let current = null;
 let activeTab = location.hash === '#notes' ? 'notes' : 'mail';
+let activeCategory = 'all';
 let maskAddresses = false;
 let idleTimer = null;
 let saveTimer = null;
 let clipTimer = null;
 
-const load = () => { try { return JSON.parse(localStorage.getItem(STORE)); } catch { return null; } };
+const load = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE));
+    if (saved && saved.v === 1) return saved;
+  } catch { /* fall back to pre-seeded vault */ }
+  return SEEDED_VAULT ? structuredClone(SEEDED_VAULT) : null;
+};
 const persist = () => localStorage.setItem(STORE, JSON.stringify(record));
 const say = (el, msg) => { $(el).textContent = msg; };
 
@@ -70,18 +78,20 @@ function updateLockTargetUI() {
   $('target-notes').setAttribute('aria-selected', String(!isMail));
   const first = !record;
   $('lock-hint').textContent = first
-    ? 'Set the secret key for this browser to protect your ' + (isMail ? 'Mail ID list' : 'Notes') + '. It is never stored or committed.'
-    : 'Enter the secret key to open your ' + (isMail ? 'Mail ID list' : 'Notes') + '.';
+    ? 'Set a lock code for this browser to protect your ' + (isMail ? 'Mail ID list' : 'Notes') + '.'
+    : 'Enter the lock code to open your ' + (isMail ? 'Mail ID list' : 'Notes') + '.';
 }
 
 function showLock() {
   record = load();
   const first = !record;
-  $('lock-title').textContent = first ? 'Set your secret key' : 'Locked';
+  $('lock-title').textContent = first ? 'Set your lock code' : 'Locked Workspace';
   $('key2').hidden = !first;
   $('key2').required = first;
   $('lock-submit').textContent = first ? 'Create lock & open' : 'Open lock';
   $('key').value = $('key2').value = '';
+  $('lock-reset-seed').hidden = true;
+  say('lock-error', '');
   $('lock').hidden = false;
   $('app').hidden = true;
   updateLockTargetUI();
@@ -117,22 +127,47 @@ function setTab(tab) {
   $('tab-notes').setAttribute('aria-selected', String(!isMail));
   $('mail-view').hidden = !isMail;
   $('notes-view').hidden = isMail;
-  $('search').placeholder = isMail ? 'Search mail IDs…' : 'Search notes…';
+  $('search').placeholder = isMail ? 'Search mail IDs, labels, linked sites…' : 'Search notes…';
   if (location.hash !== '#' + activeTab) history.replaceState(null, '', '#' + activeTab);
   if (isMail) renderMailList();
   else renderList();
 }
 
+async function mergeSeededMailIds(secret) {
+  if (!SEEDED_VAULT) return 0;
+  try {
+    const seeded = await unlockVault(secret, SEEDED_VAULT);
+    const seedMails = normalizeData(seeded.data).mailIds;
+    const existing = new Set(data.mailIds.map(m => m.email.toLowerCase()));
+    let added = 0;
+    for (const item of seedMails) {
+      const email = String(item.email || '').trim().toLowerCase();
+      if (!email || existing.has(email)) continue;
+      existing.add(email);
+      data.mailIds.push({...item, id: crypto.randomUUID()});
+      added++;
+    }
+    if (added) {
+      record = await saveVault(record, key, data);
+      persist();
+    }
+    return added;
+  } catch {
+    return -1;
+  }
+}
+
 async function submitLock(e) {
   e.preventDefault();
   say('lock-error', '');
+  $('lock-reset-seed').hidden = true;
   const secret = $('key').value;
   const btn = $('lock-submit');
   btn.disabled = true;
   try {
     if (!record) {
       if (secret.length < 4) return say('lock-error', 'Use at least 4 characters.');
-      if (secret !== $('key2').value) return say('lock-error', 'The two keys do not match.');
+      if (secret !== $('key2').value) return say('lock-error', 'The two codes do not match.');
       const initial = {notes: [], mailIds: []};
       const made = await createVault(secret, initial);
       record = made.record; key = made.key; data = initial;
@@ -145,23 +180,23 @@ async function submitLock(e) {
         const unlocked = await unlockVault(secret, record);
         data = normalizeData(unlocked.data);
         key = unlocked.key;
-        const hasLocal = Boolean(localStorage.getItem(STORE));
-        if (hasLocal && !data.mailIds.length && SEEDED_VAULT) {
-          try {
-            const seeded = await unlockVault(secret, SEEDED_VAULT);
-            const seedMails = normalizeData(seeded.data).mailIds;
-            if (seedMails.length) {
-              data.mailIds = seedMails;
-              record = await saveVault(record, key, data);
-              persist();
-            }
-          } catch { /* existing local vault uses a different key; leave untouched */ }
+        if (localStorage.getItem(STORE) && !data.mailIds.length) {
+          await mergeSeededMailIds(secret);
         }
         localStorage.removeItem(FAILS); localStorage.removeItem(FAILS + '.at');
       } catch {
+        // If this browser had a different local vault key earlier, check if the entered code unlocks the pre-seeded list.
+        let matchesSeed = false;
+        if (localStorage.getItem(STORE) && SEEDED_VAULT) {
+          try { await unlockVault(secret, SEEDED_VAULT); matchesSeed = true; } catch { /* not seed key */ }
+        }
+        if (matchesSeed) {
+          $('lock-reset-seed').hidden = false;
+          return say('lock-error', 'This browser has an older local vault with a different key. Click below to load the pre-seeded Mail ID list.');
+        }
         localStorage.setItem(FAILS, String(Number(localStorage.getItem(FAILS) || 0) + 1));
         localStorage.setItem(FAILS + '.at', String(Date.now()));
-        return say('lock-error', 'Wrong key.');
+        return say('lock-error', 'Wrong lock code.');
       }
     }
     $('key').value = $('key2').value = '';
@@ -197,25 +232,54 @@ async function copyText(text, statusEl, message) {
   }
 }
 
+function renderCategoryPills() {
+  const counts = {all: data.mailIds.length};
+  for (const item of data.mailIds) {
+    const cat = CATEGORIES.some(([v]) => v === item.category) ? item.category : 'personal';
+    counts[cat] = (counts[cat] || 0) + 1;
+  }
+  const entries = [['all', 'All'], ...CATEGORIES.filter(([v]) => counts[v] > 0)];
+  $('mail-cats').replaceChildren(...entries.map(([val, label]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cat-pill';
+    b.textContent = `${label} (${counts[val] || 0})`;
+    b.setAttribute('aria-pressed', String(activeCategory === val));
+    b.onclick = () => {
+      activeCategory = val;
+      renderMailList();
+    };
+    return b;
+  }));
+}
+
 function renderMailList() {
+  renderCategoryPills();
   const q = $('search').value.trim().toLowerCase();
-  const list = data.mailIds.filter(item =>
-    !q || [item.email, item.label, item.category, item.note].join('\n').toLowerCase().includes(q)
-  );
+  const list = data.mailIds.filter(item => {
+    const cat = CATEGORIES.some(([v]) => v === item.category) ? item.category : 'personal';
+    if (activeCategory !== 'all' && cat !== activeCategory) return false;
+    return !q || [item.email, item.label, cat, item.note].join('\n').toLowerCase().includes(q);
+  });
+
   $('mail-list').replaceChildren(...list.map((item, idx) => {
-    const li = document.createElement('li');
-    li.className = 'mail-card';
+    const tr = document.createElement('tr');
 
-    const num = document.createElement('span');
-    num.className = 'mail-index';
-    num.textContent = String(idx + 1);
+    const numTd = document.createElement('td');
+    numTd.className = 'mail-index';
+    numTd.textContent = String(idx + 1);
 
-    const addr = document.createElement('span');
-    addr.className = 'mail-address' + (maskAddresses ? ' masked' : '');
-    addr.textContent = item.email;
+    const addrTd = document.createElement('td');
+    const addrBtn = document.createElement('button');
+    addrBtn.type = 'button';
+    addrBtn.className = 'mail-address-btn' + (maskAddresses ? ' masked' : '');
+    addrBtn.textContent = item.email;
+    addrBtn.title = 'Click to copy ' + item.email;
+    addrBtn.onclick = () => copyText(item.email, 'mail-status', `Copied ${item.email}. Clears in 30s.`);
+    addrTd.append(addrBtn);
 
+    const labelTd = document.createElement('td');
     const label = document.createElement('input');
-    label.className = 'mail-field-label';
     label.type = 'text';
     label.value = item.label || '';
     label.placeholder = 'Label…';
@@ -225,9 +289,10 @@ function renderMailList() {
       item.updated = Date.now();
       queuePersist('mail-status');
     });
+    labelTd.append(label);
 
+    const catTd = document.createElement('td');
     const cat = document.createElement('select');
-    cat.className = 'mail-field-cat';
     cat.setAttribute('aria-label', 'Category for ' + item.email);
     for (const [val, text] of CATEGORIES) {
       const opt = document.createElement('option');
@@ -238,21 +303,26 @@ function renderMailList() {
     cat.addEventListener('change', () => {
       item.category = cat.value;
       item.updated = Date.now();
+      renderCategoryPills();
       queuePersist('mail-status');
     });
+    catTd.append(cat);
 
+    const noteTd = document.createElement('td');
     const note = document.createElement('input');
-    note.className = 'mail-field-note';
     note.type = 'text';
     note.value = item.note || '';
     note.placeholder = 'Linked sites / tracking note…';
-    note.setAttribute('aria-label', 'Notes for ' + item.email);
+    note.setAttribute('aria-label', 'Linked websites for ' + item.email);
     note.addEventListener('input', () => {
       item.note = note.value;
       item.updated = Date.now();
       queuePersist('mail-status');
     });
+    noteTd.append(note);
 
+    const actTd = document.createElement('td');
+    actTd.className = 'col-actions';
     const actions = document.createElement('div');
     actions.className = 'mail-actions';
 
@@ -282,10 +352,12 @@ function renderMailList() {
     };
 
     actions.append(copyBtn, inboxLink, delBtn);
-    li.append(num, addr, label, cat, note, actions);
-    return li;
+    actTd.append(actions);
+    tr.append(numTd, addrTd, labelTd, catTd, noteTd, actTd);
+    return tr;
   }));
-  $('mail-empty').hidden = data.mailIds.length > 0;
+
+  $('mail-empty').hidden = list.length > 0;
   updateCounts();
 }
 
@@ -312,6 +384,7 @@ async function addMailItem(e) {
   $('mail-label').value = '';
   $('mail-note').value = '';
   $('mail-add-form').hidden = true;
+  activeCategory = 'all';
   renderMailList();
   say('mail-status', 'Saved & encrypted.');
 }
@@ -340,6 +413,7 @@ async function importBulkMail(e) {
   persist();
   $('mail-bulk-text').value = '';
   $('mail-bulk-form').hidden = true;
+  activeCategory = 'all';
   renderMailList();
   say('mail-status', `Imported ${added} mail ID${added === 1 ? '' : 's'}${skipped ? ` (${skipped} duplicate${skipped === 1 ? '' : 's'} skipped)` : ''}.`);
 }
@@ -435,26 +509,26 @@ function exportBackup() {
 async function importBackup(file) {
   try {
     const incoming = JSON.parse(await file.text());
-    const secret = await askSecret('Secret key for this backup');
+    const secret = await askSecret('Lock code for this backup');
     if (!secret) return;
-    await unlockVault(secret, incoming);   // proves the key matches before replacing anything
+    await unlockVault(secret, incoming);
     if (!confirm('Replace the mail IDs and notes in this browser with the backup?')) return;
     localStorage.setItem(STORE, JSON.stringify(incoming));
     lockNow();
-  } catch { alert('That file is not a valid backup, or the key is wrong.'); }
+  } catch { alert('That file is not a valid backup, or the lock code is wrong.'); }
 }
 
 async function changeKey() {
-  const next = await askSecret('New secret key (at least 4 characters)');
+  const next = await askSecret('New lock code (at least 4 characters)');
   if (!next || next.length < 4) return;
-  if (await askSecret('Repeat the new key') !== next) return alert('Keys did not match.');
+  if (await askSecret('Repeat the new lock code') !== next) return alert('Codes did not match.');
   ({record, key} = await createVault(next, data));
   persist();
-  alert('Secret key changed.');
+  alert('Lock code changed.');
 }
 
 function wipe() {
-  if (!confirm('Erase ALL locked mail IDs and notes from this browser? This cannot be undone.')) return;
+  if (!confirm('Reset this browser’s local vault back to the pre-seeded Mail ID list?')) return;
   localStorage.removeItem(STORE); localStorage.removeItem(FAILS); localStorage.removeItem(FAILS + '.at');
   lockNow();
 }
@@ -462,6 +536,26 @@ function wipe() {
 $('target-mail').onclick = () => { activeTab = 'mail'; updateLockTargetUI(); $('key').focus(); };
 $('target-notes').onclick = () => { activeTab = 'notes'; updateLockTargetUI(); $('key').focus(); };
 $('lock-form').addEventListener('submit', submitLock);
+$('lock-reset-seed').onclick = async () => {
+  const secret = $('key').value;
+  if (!secret || !SEEDED_VAULT) return;
+  try {
+    const unlocked = await unlockVault(secret, SEEDED_VAULT);
+    record = structuredClone(SEEDED_VAULT);
+    data = normalizeData(unlocked.data);
+    key = unlocked.key;
+    persist();
+    localStorage.removeItem(FAILS); localStorage.removeItem(FAILS + '.at');
+    $('key').value = $('key2').value = '';
+    $('lock').hidden = true;
+    $('app').hidden = false;
+    updateCounts();
+    setTab(activeTab);
+    bumpIdle();
+  } catch {
+    say('lock-error', 'Wrong lock code.');
+  }
+};
 $('tab-mail').onclick = () => setTab('mail');
 $('tab-notes').onclick = () => setTab('notes');
 $('lock-now').onclick = lockNow;
@@ -494,6 +588,16 @@ $('mail-mask').onclick = e => {
   e.target.textContent = maskAddresses ? 'Show addresses' : 'Hide addresses';
   e.target.setAttribute('aria-pressed', String(maskAddresses));
   renderMailList();
+};
+
+$('restore-seed').onclick = async () => {
+  $('menu').hidden = true;
+  const secret = await askSecret('Enter the pre-seeded lock code');
+  if (!secret) return;
+  const added = await mergeSeededMailIds(secret);
+  if (added < 0) return alert('That lock code did not match the pre-seeded list.');
+  renderMailList();
+  say('mail-status', added ? `Merged ${added} pre-seeded mail IDs.` : 'All 18 pre-seeded mail IDs are already present.');
 };
 
 $('new').onclick = newNote;
