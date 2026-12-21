@@ -3,6 +3,7 @@
 import {GITHUB_OWNER, extractClaims, mapReposToHackathons, newRepoUrl, readmeStarter} from './repo-map.js';
 import {repoSnapshot} from './repo-snapshot.js';
 import {profiles} from './profiles.js';
+import {solveOptimalSchedule} from './scheduler.js';
 
 const key = 'dayboard-command-v1';
 const SITE = 'https://to-do-list-jet-omega.vercel.app';
@@ -11,7 +12,8 @@ const X_HANDLE = 'VICTRV0ND00M';
 const defaults = () => ({
   accounts:[], platforms:{}, registrations:{}, repoScan:null, posts:[], papers:[],
   notify:false, notified:{}, googleClientId:'', place:null,
-  bountyAccounts:[], removedSeeds:[]
+  bountyAccounts:[], removedSeeds:[],
+  hoursPerDay:4, customTasks:[]
 });
 // Public accounts the owner gave us; added once, and stay removed if the owner removes them.
 const bountySeeds = [
@@ -380,9 +382,90 @@ export function startAgent(ctx) {
   }
 }
 
+function readMapPersonalTasks() {
+  try {
+    const raw = JSON.parse(localStorage.getItem('dayboard-opportunity-map-v1') || '{}');
+    const tasks = Array.isArray(raw.tasks) ? raw.tasks : [];
+    const refs = raw.refs && typeof raw.refs === 'object' ? raw.refs : {};
+    const edges = [];
+    for (const [fromId, list] of Object.entries(refs)) {
+      if (!Array.isArray(list)) continue;
+      for (const r of list) {
+        if (r?.kind === 'after' && r?.target) edges.push({from:r.target,to:fromId});
+      }
+    }
+    return {
+      tasks:tasks.filter(t => t && t.id && !t.done).map(t => ({
+        id:'map:' + t.id,
+        rawId:t.id,
+        title:t.title || 'Untitled map task',
+        deadline:t.due || null,
+        effortHours:2,
+        priority:3,
+        verified:Boolean(t.due),
+        href:'#map',
+        hrefLabel:'Node map',
+        source:'map'
+      })),
+      edges
+    };
+  } catch { return {tasks:[],edges:[]}; }
+}
+
+export function buildSchedulePlan(ctx,now = Date.now()) {
+  const {items} = buildBrief(ctx,now);
+  const scanAt = state.repoScan?.at || Date.parse(repoSnapshot.generatedAt) || now;
+  const briefTasks = items.map(it => {
+    const effortHours = it.id.startsWith('start:') ? 6
+      : it.id.startsWith('stale:') ? 3
+      : it.id.startsWith('paper:') ? 5
+      : 0.5;
+    return {
+      id:it.id,
+      title:it.title,
+      deadline:it.deadline || null,
+      effortHours,
+      priority:Math.min(5,it.priority + 1),
+      verified:it.id.startsWith('paper:') ? true : undefined,
+      lastCheckedAt:it.id.startsWith('start:') || it.id.startsWith('stale:') ? scanAt : null,
+      href:it.href,
+      hrefLabel:it.hrefLabel,
+      source:'brief'
+    };
+  });
+
+  const personalTasks = (state.customTasks || []).filter(t => !t.done).map(t => ({
+    id:t.id,
+    title:t.title,
+    deadline:t.deadline || null,
+    effortHours:Number(t.effortHours) || 2,
+    priority:Number(t.priority) || 3,
+    verified:Boolean(t.deadline),
+    href:'#agent',
+    hrefLabel:'Personal',
+    source:'personal'
+  }));
+
+  const edges = [];
+  for (const t of state.customTasks || []) {
+    if (!t.done && t.prereqId) edges.push({from:t.prereqId,to:t.id});
+  }
+  const mapData = readMapPersonalTasks();
+  for (const e of mapData.edges) edges.push({from:'map:' + e.from,to:'map:' + e.to});
+
+  const allItems = [...personalTasks,...briefTasks,...mapData.tasks];
+  return solveOptimalSchedule(allItems,{
+    now,
+    hoursPerDay:state.hoursPerDay || 4,
+    horizonDays:14,
+    edges
+  });
+}
+
 // ---------- views ----------
 export function showAgent(panel,ctx) {
   const {items} = buildBrief(ctx);
+  const plan = buildSchedulePlan(ctx);
   const notifyBtn = btn(state.notify ? '🔔 Reminders on' : '🔕 Turn on reminders',async () => {
     if (typeof Notification === 'undefined') { status.textContent = 'This browser does not support notifications.'; return; }
     if (!state.notify) {
@@ -394,6 +477,129 @@ export function showAgent(panel,ctx) {
     notifyBtn.textContent = state.notify ? '🔔 Reminders on' : '🔕 Turn on reminders';
   });
   const status = el('p','','meta');
+
+  // Personal task & capacity-aware execution planner
+  const capacitySel = select('Daily focus budget',[['2','2h / day'],['3','3h / day'],['4','4h / day'],['6','6h / day'],['8','8h / day'],['10','10h / day'],['12','12h / day']],String(state.hoursPerDay || 4),value => {
+    state.hoursPerDay = Number(value) || 4;
+    save();
+    panel.replaceChildren();
+    showAgent(panel,ctx);
+  });
+
+  const taskForm = el('form','','cc-inline');
+  const tTitle = input('Add personal task or tracking item…');
+  tTitle.required = true;
+  const tEffort = input('Hours','2','number');
+  tEffort.min = '0.25'; tEffort.max = '80'; tEffort.step = '0.25';
+  tEffort.style.maxWidth = '92px';
+  const tDue = input('Deadline','','date');
+  tDue.style.maxWidth = '155px';
+  const tPri = select('Priority',[['5','P5 · Critical'],['4','P4 · High'],['3','P3 · Normal'],['2','P2 · Low'],['1','P1 · Optional']],'3',() => {});
+  const prereqOpts = [['','No prerequisite'],...plan.scheduled.concat(plan.deferred).slice(0,25).map(x => [x.id,'After: ' + x.title.slice(0,36)])];
+  const tPrereq = select('Prerequisite',prereqOpts,'',() => {});
+  const tAdd = el('button','+ Add task','primary');
+  tAdd.type = 'submit';
+  taskForm.append(tTitle,tEffort,tDue,tPri,tPrereq,tAdd);
+  taskForm.addEventListener('submit',event => {
+    event.preventDefault();
+    const title = tTitle.value.trim();
+    if (!title) return;
+    state.customTasks.push({
+      id:'task:' + uid(),
+      title,
+      effortHours:Math.max(0.25,Number(tEffort.value) || 2),
+      deadline:tDue.value || '',
+      priority:Number(tPri.value) || 3,
+      prereqId:tPrereq.value || '',
+      done:false,
+      createdAt:Date.now()
+    });
+    save();
+    panel.replaceChildren();
+    showAgent(panel,ctx);
+  });
+
+  const diag = el('div','','cc-diag');
+  const s = plan.summary;
+  diag.append(
+    el('span',`On-time: ${s.onTimeCount} / ${s.totalTasks}`,'cc-pill ok'),
+    el('span',`Scheduled: ${s.scheduledHours}h / ${s.horizonFocusHours}h capacity`,'cc-pill'),
+    el('span',`Critical (<2h slack): ${s.criticalCount}`,'cc-pill' + (s.criticalCount ? ' warn' : '')),
+    el('span',`Deferred: ${s.deferredCount}`,'cc-pill' + (s.deferredCount ? ' bad' : '')),
+    el('span',`Solver: ${plan.method}`,'cc-pill')
+  );
+
+  const cycleWarn = plan.cycles.length
+    ? el('p','Dependency cycle detected (' + plan.cycles.map(c => c.join(' → ')).join('; ') + '). Break the loop to restore strict topological order.','cc-deploy-status err')
+    : null;
+
+  const planRows = plan.scheduled.slice(0,25).map((item,idx) => {
+    const cert = el('span',item.certainty,'cc-cert ' + item.certainty.toLowerCase());
+    const slackText = Number.isFinite(item.slackHours) ? (item.slackHours >= 0 ? '+' + item.slackHours + 'h' : item.slackHours + 'h') : 'Open';
+    const stat = el('span',item.status.replace('_',' '),'cc-stat ' + item.status.toLowerCase());
+    const acts = el('div','','cc-buttons');
+    if (item.source === 'personal') {
+      acts.append(btn('Done',() => {
+        const found = state.customTasks.find(t => t.id === item.id);
+        if (found) found.done = true;
+        save();
+        panel.replaceChildren();
+        showAgent(panel,ctx);
+      }));
+      acts.append(btn('Remove',() => {
+        state.customTasks = state.customTasks.filter(t => t.id !== item.id);
+        save();
+        panel.replaceChildren();
+        showAgent(panel,ctx);
+      },'danger-quiet'));
+    } else if (item.href) {
+      acts.append(a(item.hrefLabel || 'Open',item.href));
+    }
+    const titleNode = el('div');
+    titleNode.append(el('strong',item.title));
+    if (item.unlocks > 0) titleNode.append(el('span',`Unblocks ${item.unlocks} downstream`,'meta'));
+    return [
+      String(idx + 1),
+      titleNode,
+      cert,
+      item.effortHours + 'h',
+      item.startHour + '–' + item.finishHour + 'h',
+      slackText,
+      stat,
+      acts
+    ];
+  });
+
+  const deferredNodes = [];
+  if (plan.deferred.length) {
+    const defList = el('ul','','cc-defer-list');
+    for (const d of plan.deferred.slice(0,8)) {
+      const li = el('li');
+      li.append(el('strong',d.title + ` (${d.effortHours}h)`),el('span',` · ${d.status} · ${d.certainty}`,'meta'));
+      if (d.source === 'personal') {
+        li.append(' ',btn('Remove',() => {
+          state.customTasks = state.customTasks.filter(t => t.id !== d.id);
+          save();
+          panel.replaceChildren();
+          showAgent(panel,ctx);
+        },'danger-quiet'));
+      }
+      defList.append(li);
+    }
+    deferredNodes.push(el('h4','Deferred to protect higher-value deadlines'),defList);
+  }
+
+  const plannerCard = card('Optimal execution plan (capacity & dependency aware)',
+    el('div','','cc-vault-row',),
+    el('p','Combines your personal tasks, Node Map dependencies, and hackathon/paper deadlines using Tarjan cycle detection, certainty scoring, and Branch-and-Bound capacity optimization.','meta'),
+    capacitySel,
+    diag,
+    ...(cycleWarn ? [cycleWarn] : []),
+    taskForm,
+    table(['#','Task','Certainty','Effort','Window','Slack','Status','Action'],planRows,'No pending tasks — add one above.'),
+    ...deferredNodes
+  );
+
   const list = el('ol','','cc-queue');
   for (const item of items.slice(0,25)) {
     const li = el('li','','cc-item p' + item.priority);
@@ -439,6 +645,8 @@ export function showAgent(panel,ctx) {
     head('Proactive agent',notifyBtn),
     el('p','Your queue, rebuilt every time you open Dayboard from your repos, deadlines, registrations, posts and papers. Countdowns tick every second.'),
     status,
+    plannerCard,
+    el('h3','Raw urgency queue'),
     list,
     card('Hand it to the AI you already pay for',
       el('p','One click sends this brief to ChatGPT/Codex, Claude, Grok or Perplexity in your logged-in browser. No API keys. For Cursor, Antigravity, Copilot or Codex CLI, open this repo: AGENTS.md tells them how to act.','meta'),
