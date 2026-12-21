@@ -173,9 +173,7 @@ async function submitLock(e) {
       record = made.record; key = made.key; data = initial;
       persist();
     } else {
-      const wait = Math.min(60, 2 ** Math.max(0, Number(localStorage.getItem(FAILS) || 0) - 2)) * 1000;
-      const until = Number(localStorage.getItem(FAILS + '.at') || 0) + wait;
-      if (Date.now() < until) return say('lock-error', `Too many wrong tries. Wait ${Math.ceil((until - Date.now()) / 1000)}s.`);
+      localStorage.removeItem(FAILS); localStorage.removeItem(FAILS + '.at');
       try {
         const unlocked = await unlockVault(secret, record);
         data = normalizeData(unlocked.data);
@@ -183,7 +181,6 @@ async function submitLock(e) {
         if (localStorage.getItem(STORE) && !data.mailIds.length) {
           await mergeSeededMailIds(secret);
         }
-        localStorage.removeItem(FAILS); localStorage.removeItem(FAILS + '.at');
       } catch {
         // If this browser had an older local vault with a different key, back it up and open the pre-seeded list directly.
         if (localStorage.getItem(STORE) && SEEDED_VAULT) {
@@ -194,7 +191,6 @@ async function submitLock(e) {
             data = normalizeData(seeded.data);
             key = seeded.key;
             persist();
-            localStorage.removeItem(FAILS); localStorage.removeItem(FAILS + '.at');
             $('key').value = $('key2').value = '';
             $('lock').hidden = true;
             $('app').hidden = false;
@@ -204,8 +200,6 @@ async function submitLock(e) {
             return;
           } catch { /* not seed key */ }
         }
-        localStorage.setItem(FAILS, String(Number(localStorage.getItem(FAILS) || 0) + 1));
-        localStorage.setItem(FAILS + '.at', String(Date.now()));
         return say('lock-error', 'Wrong lock code.');
       }
     }
