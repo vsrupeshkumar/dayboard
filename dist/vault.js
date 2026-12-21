@@ -145,6 +145,18 @@ async function submitLock(e) {
         const unlocked = await unlockVault(secret, record);
         data = normalizeData(unlocked.data);
         key = unlocked.key;
+        const hasLocal = Boolean(localStorage.getItem(STORE));
+        if (hasLocal && !data.mailIds.length && SEEDED_VAULT) {
+          try {
+            const seeded = await unlockVault(secret, SEEDED_VAULT);
+            const seedMails = normalizeData(seeded.data).mailIds;
+            if (seedMails.length) {
+              data.mailIds = seedMails;
+              record = await saveVault(record, key, data);
+              persist();
+            }
+          } catch { /* existing local vault uses a different key; leave untouched */ }
+        }
         localStorage.removeItem(FAILS); localStorage.removeItem(FAILS + '.at');
       } catch {
         localStorage.setItem(FAILS, String(Number(localStorage.getItem(FAILS) || 0) + 1));

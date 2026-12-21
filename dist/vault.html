@@ -96,7 +96,7 @@
 
     <ol id="mail-list" class="mail-list" aria-label="Saved mail IDs"></ol>
     <p id="mail-empty" class="muted pad">No mail IDs saved yet. Click “＋ Add mail ID” or “Bulk paste list” to add yours.</p>
-    <p class="muted pad small-note">Private by design: addresses are encrypted with AES-GCM inside this browser and are never committed to the public GitHub repository. Use “Download encrypted backup” in ⋯ to move them to another device.</p>
+    <p class="muted pad small-note">Addresses are stored encrypted with AES-GCM (PBKDF2-SHA256) and are never shown in plaintext without unlocking. Changes you make stay in this browser’s local storage; use “Download encrypted backup” in ⋯ to move edits to another device.</p>
   </section>
 
   <div id="notes-view" class="split" role="tabpanel" aria-labelledby="tab-notes" hidden>

@@ -640,7 +640,7 @@ export function showAccounts(panel,ctx) {
   const vaultInfo = el('div');
   vaultInfo.append(
     el('strong','🔒 Private Mail ID list (locked)'),
-    el('p','Keep your personal mail ID list behind a lock key, encrypted in this browser (AES-GCM). Nothing inside the lock is committed to the public GitHub repository.','meta')
+    el('p','Keep your personal mail ID list behind a lock key, encrypted with AES-GCM (PBKDF2-SHA256). Unlocks only in your browser when you enter the key.','meta')
   );
   const vaultLink = el('a','Open locked Mail ID list →','cc-vault-link');
   vaultLink.href = './vault.html#mail';
