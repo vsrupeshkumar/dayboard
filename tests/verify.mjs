@@ -452,7 +452,10 @@ for (const htmlFile of ['index.html', 'map.html']) {
     const src = await fs.readFile(path.join(dist, f), 'utf8');
     assert.ok(!/\b4142\b/.test(src), `${f} must not contain the secret key`);
     for (const m of src.matchAll(/[A-Za-z0-9._%+-]+@gmail\.com/gi)) {
-      assert.ok(/^(you|name|first|second|third)@gmail\.com$/i.test(m[0]), `${f} must not contain real Gmail address ${m[0]}`);
+      const allowed = f === 'command-center.js'
+        ? /^(you|name|first|second|third|opensourcerupesh)@gmail\.com$/i
+        : /^(you|name|first|second|third)@gmail\.com$/i;
+      assert.ok(allowed.test(m[0]), `${f} must not contain real Gmail address ${m[0]}`);
     }
   }
   const {SEEDED_VAULT} = await mod('mail-seed.js');

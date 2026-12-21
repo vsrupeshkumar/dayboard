@@ -500,11 +500,12 @@ const platformCatalog = [
   ['Hackathons',['Devpost','Unstop','Devfolio','HackerEarth','HackCulture','Reskilll','lablab.ai','Apart Research','Kaggle','MLH']],
   ['Bug bounty',['HackerOne','Bugcrowd','Intigriti','YesWeHack','Immunefi','Cantina','Sherlock','Code4rena','CodeHawks','Google Bug Hunters','HackenProof']],
   ['Research',['Google Scholar','ORCID','arXiv','Semantic Scholar','OpenReview','ResearchGate']],
-  ['Code',['GitHub','GitLab','LeetCode','Codeforces','Hugging Face']],
+  ['Code',['GitHub','GitHub (opensourcerupesh)','GitLab','LeetCode','Codeforces','Hugging Face']],
   ['Social',['X (Twitter)','LinkedIn','Instagram','TikTok','YouTube','Reddit','Threads','Bluesky']],
   ['AI subscriptions',['ChatGPT / Codex','Claude','Gemini','Antigravity','Grok','Cursor','GitHub Copilot','Perplexity']]
 ];
-const prefilled = {'GitHub':'github.com/' + GITHUB_OWNER,'X (Twitter)':'@' + X_HANDLE,'YesWeHack':'https://yeswehack.com/hunters/victrvondoom','HackenProof':'https://hackenproof.com/hackers/victrvondoom'};
+const prefilled = {'GitHub':'github.com/' + GITHUB_OWNER,'GitHub (opensourcerupesh)':'https://github.com/opensourcerupesh','X (Twitter)':'@' + X_HANDLE,'YesWeHack':'https://yeswehack.com/hunters/victrvondoom','HackenProof':'https://hackenproof.com/hackers/victrvondoom'};
+const prefilledEmails = {'GitHub (opensourcerupesh)':'opensourcerupesh@gmail.com'};
 
 let googleToken = null;
 async function loadGis() {
@@ -609,7 +610,7 @@ export function showAccounts(panel,ctx) {
         state.platforms[name] = {...(state.platforms[name] ?? {}),handle:handle.value.trim()};
         save();
       });
-      const mail = select('Email used for ' + name,[['','Email?'],...state.accounts.map(acc => [acc.email,acc.email])],info.email ?? '',value => {
+      const mail = select('Email used for ' + name,[['','Email?'],...state.accounts.map(acc => [acc.email,acc.email])],info.email ?? prefilledEmails[name] ?? '',value => {
         state.platforms[name] = {...(state.platforms[name] ?? {}),email:value};
         save();
       });
