@@ -185,14 +185,24 @@ async function submitLock(e) {
         }
         localStorage.removeItem(FAILS); localStorage.removeItem(FAILS + '.at');
       } catch {
-        // If this browser had a different local vault key earlier, check if the entered code unlocks the pre-seeded list.
-        let matchesSeed = false;
+        // If this browser had an older local vault with a different key, back it up and open the pre-seeded list directly.
         if (localStorage.getItem(STORE) && SEEDED_VAULT) {
-          try { await unlockVault(secret, SEEDED_VAULT); matchesSeed = true; } catch { /* not seed key */ }
-        }
-        if (matchesSeed) {
-          $('lock-reset-seed').hidden = false;
-          return say('lock-error', 'This browser has an older local vault with a different key. Click below to load the pre-seeded Mail ID list.');
+          try {
+            const seeded = await unlockVault(secret, SEEDED_VAULT);
+            localStorage.setItem(STORE + '.backup', localStorage.getItem(STORE));
+            record = structuredClone(SEEDED_VAULT);
+            data = normalizeData(seeded.data);
+            key = seeded.key;
+            persist();
+            localStorage.removeItem(FAILS); localStorage.removeItem(FAILS + '.at');
+            $('key').value = $('key2').value = '';
+            $('lock').hidden = true;
+            $('app').hidden = false;
+            updateCounts();
+            setTab(activeTab);
+            bumpIdle();
+            return;
+          } catch { /* not seed key */ }
         }
         localStorage.setItem(FAILS, String(Number(localStorage.getItem(FAILS) || 0) + 1));
         localStorage.setItem(FAILS + '.at', String(Date.now()));
