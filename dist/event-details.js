@@ -267,15 +267,47 @@ export const eventDetails = {
   [['Build opens','7 Nov 2026'],['Submission cutoff','17 Jan 2027, 11:59 p.m. PST'],['Judging','18–24 Jan 2027'],['Final demo day','To be announced']],[],
   'Built around YugabyteDB + Meko long-term context memory: solve the "retrieval quality paradox" with multi-session episodic/semantic memory across Coding Agents or Fraud Detection, targeting both Grand Prize ($4k) and Best Shared Memory ($1k).',
   ['Integrate Meko shared memory persistence end-to-end','Show before/after retrieval accuracy over long multi-session chats','Benchmark memory recall across agents before Jan 17']),
-  'ey-techathon':brief('₹5,00,000 cash pool',['Voice AI & multilingual AI','Agentic AI','Public services','MSME automation'],[
-    ['First prize','₹3,00,000'],['Second prize','₹2,00,000'],['National finalists','Possible EY pre-placement interviews']
-  ],[['Hackathon opens','9 Dec 2026'],['Registration deadline','15 Jan 2027'],['Project submission','17 Jan 2027, 11:59 p.m. IST'],['Later rounds','Shortlisted teams present to EY']],[
-    source('Official event page','https://www.ey.com/en_in/techathon-7'),
+  'ey-techathon':brief('₹5,00,000 cash pool + PPIs + People’s Choice Award',['Mission 1: AI for every citizen','Mission 2: AI for every worker','Mission 3: AI for every business'],[
+    ['First prize','₹3,00,000'],['Second prize','₹2,00,000'],['National finalists','Possible EY pre-placement interviews + People’s Choice vote']
+  ],[
+    ['Round 1 · Idea Submission (PPT/PDF/Wireframes)','8 Dec 2026, 6:00 PM IST – 17 Jan 2027, 11:59 PM IST'],
+    ['Round 2 · Solution Development','26 Jan 2027, 12:00 PM IST – 28 Feb 2027, 11:59 PM IST'],
+    ['Round 3 · In-Person Grand Finale','15 Mar 2027, 10:00 AM – 8:00 PM IST']
+  ],[
     source('Unstop registration','https://unstop.com/competitions/ey-techathon-70-ey-1839992'),
+    source('Problem statements brief (ZIP)','https://d8it4huxumps7.cloudfront.net/uploads/submissions_case/6b16757cd8832_ey_techathon_7_0_problem_statements.zip'),
+    source('Official event page','https://www.ey.com/en_in/techathon-7'),
     source('CIT internal interest form','https://forms.gle/jDSeKWaFVwpQ3cWh9')
   ],
-  'Reuse your voice-agent work (AwaazGriha, Night-Shift, Redeem on Bolna) for a multilingual Indian-language voice agent that completes a real public-service or MSME task end to end, with human approval before any action.',
-  ['Register on Unstop before Jan 15 and fill the CIT internal form','Pick one official problem statement and record a Tamil/Hindi voice demo','Submit by Jan 17, 11:59 p.m. IST with repo, deck and video']),
+  'Registered on 13 Dec 2026 (1/5). Reuse your voice-agent work (AwaazGriha, Night-Shift, Redeem on Bolna) for a multilingual Indian-language voice agent across one of the 3 EY missions, backed by original market research.',
+  ['Download the Problem Statements ZIP and pick one of the 3 missions','Submit original Round 1 idea deck/wireframes/PDF before 17 Jan 2027, 11:59 PM IST','Build full working solution for Round 2 (26 Jan – 28 Feb 2027)']),
+  'nest-3':brief('₹10,00,000 total prize pool + PPIs + Hyderabad Grand Finale trip',['PS-01 Safety case data quality AI','PS-02 Baseline screening data dashboard','PS-03 AI study build from digital protocol','PS-04 Clinical trial supply demand forecasting'],[
+    ['Total Prize Pool','₹10,00,000 across National Finalists on assessment & merit'],['Finalists (Top 9–15)','Novartis Hyderabad trip (travel & stay covered) + PPIs + Novartis specialist mentorship'],['Build stage (Top 150)','Participation certificates for submissions by 14 Mar']
+  ],[
+    ['Stage 1 · Registration & 5-Slide Abstract (PDF/PPTX)','15 Dec 2026 – 24 Jan 2027, 11:59 PM IST'],
+    ['Stage 2 · Build Sprint (Top 150, 3 scored attempts)','15 Feb – 14 Mar 2027 (Finalists named 29 Mar)'],
+    ['Stage 3 · Mentorship & Pitch Prep','5–18 Apr 2027'],
+    ['Stage 4 · Grand Finale (Novartis Hyderabad)','19–21 May 2027 (Tentative)']
+  ],[
+    source('NEST 3.0 official page (Hack2skill)','https://hack2skill.com/event/nest3/'),
+    source('Registration portal','https://hack2skill.com/event/nest3/registration')
+  ],
+  'Pick one or more of the 4 Novartis drug-development problem statements and submit a separate 5-slide abstract deck (approach, model choice, training/eval, results, challenges) by 24 Jan 2027. Note: a faculty mentor is required from the Build stage onward.',
+  ['Register a 1–4 student team (pre-final/final year) before 24 Jan 2027, 23:59 IST','Submit a crisp 5-slide PDF/PPTX abstract for each chosen problem statement','Line up a faculty mentor for Stage 2 Build (15 Feb – 14 Mar 2027)']),
+  'opencode-2026':brief('₹80,000 total prize pool (₹60k cash + ₹20k merch)',['Web (React/Node/Spring)','App (Flutter/Kotlin)','Design (Figma)','AI/ML (PyTorch/LLaMA)','Cybersecurity','Game Dev (Unity)','Blockchain'],[
+    ['OpenCode Leaderboard (Dec 2w + Jan 3w)','₹30,000 cash (₹10k Dec + ₹20k Jan) + Certificate'],['Sub-Events (Script Wars, CC Wing, Brand Rebrand, Data Blitz, Zokei Jam)','₹30,000 cash + Certificate'],['Merchandise','₹20,000 worth T-shirts, sticker sheets + Participation Certificate']
+  ],[
+    ['December 2-Week Winners cutoff','27 Dec 2026, 11:00 AM IST'],
+    ['Registration Deadline (Unstop + GeekHaven Portal)','16 Jan 2027, 11:00 PM IST'],
+    ['January 3-Week Winners cutoff','17 Jan 2027, 11:00 AM IST']
+  ],[
+    source('Official listing (Unstop)','https://unstop.com/college-fests/opencode-indian-institute-of-information-technology-iiit-allahabad-547145'),
+    source('OpenCode Leaderboard Portal','https://events.geekhaven.in/'),
+    source('Official Discord Server','https://discord.gg/ACV3bKvXqj'),
+    source('Participant Rulebook (PDF)','https://d8it4huxumps7.cloudfront.net/uploads/attachements/files/5d6de291-9eaa-4882-acfc-08a1a94fd315.pdf')
+  ],
+  'Already registered on 16 Dec 2026 (individual participation only). Make sure you are also registered on events.geekhaven.in and in the Discord so your GitHub PRs count toward the Dec 27 (₹10k) and Jan 17 (₹20k) leaderboard cutoffs.',
+  ['Verify registration on events.geekhaven.in and join the official Discord','Claim issues and submit clean GitHub PRs before Dec 27, 11 AM IST (Dec cutoff)','Continue PRs and sub-events (Script Wars, Data Blitz) through Jan 17, 11 AM IST']),
   'zoho-dev':brief('US$1,000 prizes + merchandise',[
     'Extensions','SalesIQ Zobot','Cliq','Catalyst','CRM Developer','IoT','Creator','Vertical Studio (new)','Zia Agents (new)'
   ],[

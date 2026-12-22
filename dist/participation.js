@@ -35,6 +35,21 @@ export const participation = {
     note:'Open to UG/PG students across Engineering, Management, Arts/Science, Law, and Medical.',
     source:'https://unstop.com/hackathons/hackastra10-ellusion-the-technical-society-1870235'
   },
+  'nest-3': {
+    text:'Teams of 1–4 · pre-final & final-year students (+ faculty mentor in Build)', min:1, max:4,
+    note:'Faculty mentor is required from Stage 2 Build onward (max 5 including mentor).',
+    source:'https://hack2skill.com/event/nest3/'
+  },
+  'opencode-2026': {
+    text:'Individual participation only · no teams', min:1, max:1,
+    note:'Already registered on 16 Dec 2026. Register on events.geekhaven.in + Discord too.',
+    source:'https://unstop.com/college-fests/opencode-indian-institute-of-information-technology-iiit-allahabad-547145'
+  },
+  'ey-techathon': {
+    text:'Individuals or teams of 1–5 · UG & PG (full-time or part-time)', min:1, max:5,
+    note:'Registered on 13 Dec 2026 (1/5). Open to any discipline in any India-based college.',
+    source:'https://unstop.com/competitions/ey-techathon-70-ey-1839992'
+  },
   'road-safety-2027': {
     text:'Team of 1–4 members', min:1, max:4,
     source:'https://d8it4huxumps7.cloudfront.net/uploads/submissions_case/6b1a6a2a00aba_online_hackathon_submission_guidelines_1.pdf'
