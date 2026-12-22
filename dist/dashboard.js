@@ -11,10 +11,12 @@ import {renderSob,sobRoute} from './sob-tracker.js';
 import {readState,writeState} from './storage.js';
 import {mountClock,startAgent,showAgent,showRepos,showAccounts,showSocial,showResearch,tickCountdowns,preciseCountdown,showBountyPlatforms,mountRedeploy} from './command-center.js';
 import {showExplore,showCalendar,showPersonal} from './hub.js';
+import {hiringTrackerMeta,hiringCategories,hiringHackathons} from './hiring-hackathons.js';
 
 const sections = [
   ['radar','Catch-up radar','Urgent & today','⚡'],
   ['hackathons','Hackathons','Deadline queue','◷'],
+  ['hiring','Hiring hackathons','72 yearly India programs','💼'],
   ['open-source','Open source contributions','Programs & organizations','◇'],
   ['bug-bounty','Bug bounty','Disclosure programs','◈'],
   ['study','DSA & college academics','Study notes & due dates','▤'],
@@ -34,7 +36,8 @@ const defaultLocal = () => ({
   organizations:[],study:[],github:'',researchChecks:[],researchIndex:[],researchActions:[],
   twitterLinkedin:[],twitterLinkedinStatus:{},customHackathons:[],hackathonProgress:{},
   orgStatus:{},bugBounties:[],bugStatus:{},focusIds:[],binIds:[],futureIds:[],nichePro:[],nicheStatus:{},proChecks:[],
-  atlasCustom:[],atlasStatus:{},collabStatus:{},collabDetails:{}
+  atlasCustom:[],atlasStatus:{},collabStatus:{},collabDetails:{},
+  hiringStatus:{},hiringNotes:{},hiringCustom:[]
 });
 let local = defaultLocal();
 function loadLocal() {
@@ -589,6 +592,218 @@ function showHackathons(openEvent) {
     })));
   },() => render('hackathons'));
   if (selected) requestAnimationFrame(()=>document.getElementById('event-toggle-' + selected)?.scrollIntoView({block:'center'}));
+}
+function showHiringHackathons() {
+  const panel = $('content');
+  if (message) panel.append(element('p',message,'form-alert'));
+  const allRows = [...hiringHackathons,...(local.hiringCustom ?? [])].filter(row => !local.binIds.includes('hiring:' + row.id));
+  const oppCount = allRows.filter(r => r.group === 'opportunity').length;
+  const genCount = allRows.filter(r => r.group === 'general').length;
+  const womenCount = allRows.filter(r => r.womenOnly).length;
+  const trackedCount = allRows.filter(r => {
+    const st = local.hiringStatus?.[r.id] ?? 'watching';
+    return st !== 'watching' && st !== 'skipped';
+  }).length;
+
+  const intro = element('p',hiringTrackerMeta.subtitle);
+
+  const guide = document.createElement('details');
+  guide.className = 'card';
+  const summary = element('summary','About this tracker · Last updated ' + hiringTrackerMeta.lastUpdated + ' · Curated by Nayan Jindal');
+  guide.append(summary);
+  const guideBody = element('div');
+  const howList = element('ul');
+  for (const tip of hiringTrackerMeta.howToUse) howList.append(element('li',tip));
+  const credit = element('p','Curated by ' + hiringTrackerMeta.curator + ' · Last Updated: ' + hiringTrackerMeta.lastUpdated,'meta');
+  const linkRow = element('div','','row-actions');
+  for (const item of hiringTrackerMeta.links) linkRow.append(link(item.label,item.url));
+  guideBody.append(howList,credit,linkRow);
+  guide.append(guideBody);
+
+  const stats = element('div','','toolbar');
+  stats.append(
+    element('span',allRows.length + ' total','pill'),
+    element('span',oppCount + ' Opportunity (Internship / PPO / FTE)','pill upcoming'),
+    element('span',genCount + ' General (Resume / Skills / Network)','pill'),
+    element('span',womenCount + ' Women-focused','pill review'),
+    element('span',trackedCount + ' active','pill')
+  );
+
+  const filters = element('div','','toolbar');
+  const search = element('input');
+  search.type = 'search';
+  search.value = savedUi.hiringQ ?? '';
+  search.placeholder = 'Search 72 programs, companies, categories…';
+  search.setAttribute('aria-label','Search hiring hackathons');
+
+  const groupSel = document.createElement('select');
+  groupSel.setAttribute('aria-label','Filter by opportunity or general');
+  for (const [v,l] of [
+    ['all','All types (' + allRows.length + ')'],
+    ['opportunity','Opportunity — Internship / PPO / FTE (' + oppCount + ')'],
+    ['general','General — Resume / Skills / Network (' + genCount + ')']
+  ]) {
+    const o = element('option',l); o.value = v; groupSel.append(o);
+  }
+  if (savedUi.hiringGroup && ['all','opportunity','general'].includes(savedUi.hiringGroup)) groupSel.value = savedUi.hiringGroup;
+
+  const catSel = document.createElement('select');
+  catSel.setAttribute('aria-label','Filter by category');
+  for (const [v,l] of [['all','All categories'],...hiringCategories.map(c => [c,c])]) {
+    const o = element('option',l); o.value = v; catSel.append(o);
+  }
+  if (savedUi.hiringCat && ['all',...hiringCategories].includes(savedUi.hiringCat)) catSel.value = savedUi.hiringCat;
+
+  const domainSel = document.createElement('select');
+  domainSel.setAttribute('aria-label','Filter by domain');
+  for (const [v,l] of [['all','All domains'],['Tech','Tech'],['Non-Tech','Non-Tech / Case'],['Core','Core']]) {
+    const o = element('option',l); o.value = v; domainSel.append(o);
+  }
+  if (savedUi.hiringDomain && ['all','Tech','Non-Tech','Core'].includes(savedUi.hiringDomain)) domainSel.value = savedUi.hiringDomain;
+
+  const statusSel = document.createElement('select');
+  statusSel.setAttribute('aria-label','Filter by tracking status');
+  const statusChoices = [
+    ['all','All statuses'],['watching','Watching'],['preparing','Preparing'],
+    ['applied','Applied'],['shortlisted','Shortlisted / Interview'],['completed','Completed'],['skipped','Skipped']
+  ];
+  for (const [v,l] of statusChoices) {
+    const o = element('option',l); o.value = v; statusSel.append(o);
+  }
+  if (savedUi.hiringStatusFilter && statusChoices.some(([v]) => v === savedUi.hiringStatusFilter)) statusSel.value = savedUi.hiringStatusFilter;
+
+  let womenOnly = Boolean(savedUi.hiringWomen);
+  const womenBtn = button('Women-only (' + womenCount + ')',() => {
+    womenOnly = !womenOnly;
+    womenBtn.setAttribute('aria-pressed',String(womenOnly));
+    saveUi({hiringWomen:womenOnly});
+    renderRows();
+  });
+  womenBtn.className = 'chip';
+  womenBtn.setAttribute('aria-pressed',String(womenOnly));
+
+  const count = element('span','','meta');
+  filters.append(search,groupSel,catSel,domainSel,statusSel,womenBtn,count);
+
+  const body = element('div');
+  function visible() {
+    const q = search.value.toLowerCase().trim();
+    return allRows.filter(row => {
+      if (groupSel.value !== 'all' && row.group !== groupSel.value) return false;
+      if (catSel.value !== 'all' && row.category !== catSel.value) return false;
+      if (domainSel.value !== 'all' && row.domain !== domainSel.value) return false;
+      if (womenOnly && !row.womenOnly) return false;
+      const st = local.hiringStatus?.[row.id] ?? 'watching';
+      if (statusSel.value !== 'all' && st !== statusSel.value) return false;
+      const note = local.hiringNotes?.[row.id] ?? '';
+      return !q || [row.title,row.category,row.domain,...(row.oppTypes ?? []),note,String(row.num)].join(' ').toLowerCase().includes(q);
+    });
+  }
+
+  function renderRows() {
+    const rows = visible();
+    count.textContent = rows.length + ' of ' + allRows.length + ' programs';
+    const grid = table(['#','Program','Category','Track & Outcome','Status','Notes','Actions'],rows.map(row => {
+      const titleBox = element('div');
+      titleBox.append(element('strong',row.title));
+      const tags = element('div','','row-actions');
+      if (row.womenOnly) tags.append(element('span','Women','pill review'));
+      if (row.custom) tags.append(element('span','Custom','pill'));
+      if (tags.children.length) titleBox.append(tags);
+
+      const trackBox = element('div');
+      trackBox.append(
+        element('span',row.group === 'opportunity' ? 'Opportunity' : 'General','pill ' + (row.group === 'opportunity' ? 'upcoming' : '')),
+        element('span',' ' + row.domain + ' · ' + (row.oppTypes ?? []).join(', '),'meta')
+      );
+
+      const st = statusSelect('Status for ' + row.title,[
+        ['watching','Watching'],['preparing','Preparing'],['applied','Applied'],
+        ['shortlisted','Shortlisted / Interview'],['completed','Completed'],['skipped','Skipped']
+      ],local.hiringStatus?.[row.id] ?? 'watching',value => {
+        if (!local.hiringStatus) local.hiringStatus = {};
+        local.hiringStatus[row.id] = value;
+      });
+
+      const noteInput = element('input');
+      noteInput.type = 'text';
+      noteInput.value = local.hiringNotes?.[row.id] ?? '';
+      noteInput.placeholder = 'Batch, round, link…';
+      noteInput.setAttribute('aria-label','Notes for ' + row.title);
+      noteInput.addEventListener('change',() => {
+        if (!local.hiringNotes) local.hiringNotes = {};
+        local.hiringNotes[row.id] = noteInput.value.trim();
+        store();
+      });
+
+      const actions = element('div','','row-actions');
+      actions.append(link('Verify ↗','https://www.google.com/search?q=' + encodeURIComponent(row.title + ' official hackathon registration India')));
+      const binBtn = button('Move to bin',() => {
+        const uid = 'hiring:' + row.id;
+        local.binIds = [...new Set([...local.binIds,uid])];
+        store();
+        preserveScroll(() => render('hiring'));
+      },'quiet');
+      binBtn.setAttribute('aria-label','Move ' + row.title + ' to bin');
+      actions.append(binBtn);
+      if (row.custom) {
+        actions.append(removeButton('Remove ' + row.title,() => {
+          local.hiringCustom = (local.hiringCustom ?? []).filter(item => item.id !== row.id);
+          delete local.hiringStatus?.[row.id];
+          delete local.hiringNotes?.[row.id];
+          preserveScroll(() => render('hiring'));
+        }));
+      }
+
+      return [String(row.num),titleBox,row.category,trackBox,st,noteInput,actions];
+    }),'No programs match these filters.');
+    body.replaceChildren(grid);
+  }
+
+  search.addEventListener('input',() => { saveUi({hiringQ:search.value}); renderRows(); });
+  groupSel.addEventListener('change',() => { saveUi({hiringGroup:groupSel.value}); renderRows(); });
+  catSel.addEventListener('change',() => { saveUi({hiringCat:catSel.value}); renderRows(); });
+  domainSel.addEventListener('change',() => { saveUi({hiringDomain:domainSel.value}); renderRows(); });
+  statusSel.addEventListener('change',() => { saveUi({hiringStatusFilter:statusSel.value}); renderRows(); });
+  renderRows();
+
+  panel.append(
+    sectionHead('Yearly hiring hackathons & programs',button('Download CSV',() => csv('dayboard-hiring-hackathons.csv',[
+      ['#','Program','Category','Group','Domain','Outcome Types','Women Only','Status','Notes'],
+      ...visible().map(row => [
+        row.num,row.title,row.category,row.group,row.domain,(row.oppTypes ?? []).join(' / '),
+        row.womenOnly ? 'Yes' : 'No',local.hiringStatus?.[row.id] ?? 'watching',local.hiringNotes?.[row.id] ?? ''
+      ])
+    ]))),
+    intro,
+    guide,
+    stats,
+    filters,
+    body
+  );
+
+  addForm(panel,'Add yearly hiring hackathon or program','Program Name | Category | Opportunity or General | Tech, Core, or Non-Tech',lines => {
+    const parsed = lines.map(line => line.split('|').map(v => v.trim()));
+    if (!parsed.length || parsed.some(parts => !parts[0] || parts.length > 4)) {
+      return 'Use: Program Name | Category | Opportunity or General | Tech, Core, or Non-Tech.';
+    }
+    if (!local.hiringCustom) local.hiringCustom = [];
+    const baseNum = hiringHackathons.length + local.hiringCustom.length;
+    local.hiringCustom.push(...parsed.map(([title,category = 'Big Tech',grp = 'opportunity',domain = 'Tech'],idx) => {
+      const group = grp.toLowerCase().startsWith('gen') ? 'general' : 'opportunity';
+      return {
+        id:'hiring-custom-' + crypto.randomUUID(),
+        num:baseNum + idx + 1,
+        title,
+        category:category || 'Big Tech',
+        group,
+        domain:domain || 'Tech',
+        oppTypes:group === 'general' ? ['General'] : ['Internship','PPO','Interview'],
+        womenOnly:/\(women\)/i.test(title),
+        custom:true
+      };
+    }));
+  },() => preserveScroll(() => render('hiring')));
 }
 function addForm(parent,label,placeholder,save,onSaved = () => render(active,parent.id)) {
   const form = element('form');
@@ -2268,7 +2483,7 @@ function showMap() {
 }
 const commandCtx = {events:() => getEvents(),collaborations:researchCollaborations};
 const commandView = show => () => show($('content'),commandCtx);
-const views = {'agent':commandView(showAgent),'repos':commandView(showRepos),'accounts':commandView(showAccounts),'social':commandView(showSocial),'research':commandView(showResearch),'radar':showRadar,'hackathons':showHackathons,'open-source':showOpen,'bug-bounty':showBug,'study':showStudy,'twitter-linkedin':showTwitterLinkedin,'niche-pro':showNichePro,'atlas':showAtlas,'map':showMap,'explore':() => showExplore($('content')),'calendar':(eventId,_org) => showCalendar($('content'),eventId),'personal':() => showPersonal($('content'))};
+const views = {'agent':commandView(showAgent),'repos':commandView(showRepos),'accounts':commandView(showAccounts),'social':commandView(showSocial),'research':commandView(showResearch),'radar':showRadar,'hackathons':showHackathons,'hiring':showHiringHackathons,'open-source':showOpen,'bug-bounty':showBug,'study':showStudy,'twitter-linkedin':showTwitterLinkedin,'niche-pro':showNichePro,'atlas':showAtlas,'map':showMap,'explore':() => showExplore($('content')),'calendar':(eventId,_org) => showCalendar($('content'),eventId),'personal':() => showPersonal($('content'))};
 function render(section,openId,organizationId) {
   active = Object.hasOwn(views,section) ? section : 'radar';
   $('content').replaceChildren();
@@ -2320,6 +2535,7 @@ function updateOverview() {
   const captions = {
     'radar':urgentCount + ' urgent · ' + (focusCount ? focusCount + ' focus ★' : actionableUpcoming + ' upcoming'),
     'hackathons':upcomingCount + ' upcoming · ' + currentEvents.length + ' total',
+    'hiring':(hiringHackathons.length + (local.hiringCustom?.length ?? 0)) + ' yearly programs · 53 hiring',
     'open-source':totalOrgs + ' orgs · ' + programs.length + ' programs',
     'bug-bounty':totalBugs + (totalBugs === 1 ? ' program' : ' programs'),
     'study':openStudy + ' active · ' + totalStudyItems + ' items',
