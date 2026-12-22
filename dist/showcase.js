@@ -77,5 +77,5 @@ export function mountShowcase() {
     row.append(a);
   }
   const content = document.getElementById('content');
-  content?.parentNode?.insertBefore(row, content);
+  if (content) content.prepend(row);
 }
