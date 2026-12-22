@@ -449,6 +449,14 @@ assert.ok(JSON.parse(localStorage.getItem('dayboard-opportunities-local-v1')).tw
   for (const fn of winListeners.get('hashchange') ?? []) fn();
   const hiringText = textOf(idMap.get('content'));
   assert.ok(hiringText.includes('Amazon HackOn') && hiringText.includes('N.Ex.T') && hiringText.includes('ZS Campus Beats Tech Challenge') && hiringText.includes('Nayan Jindal'), '#hiring must render all programs and tracker guide');
+
+  const wsMod = await mod('workspace.js');
+  assert.equal(wsMod.detectSpace('Submit GSoC PR to repo'), 'open-source');
+  assert.equal(wsMod.detectSpace('Prepare interview for PPO'), 'hiring');
+  assert.ok(wsMod.toMarkdown([{title:'Test item', space:'ideas', priority:'P1', status:'inbox'}]).includes('Test item'));
+  globalThis.location.hash = '#workspace';
+  for (const fn of winListeners.get('hashchange') ?? []) fn();
+  assert.ok(textOf(idMap.get('content')).includes('Workspaces & Messy Work Inbox'), '#workspace must render');
 }
 
 idMap.clear();

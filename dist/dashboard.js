@@ -12,9 +12,11 @@ import {readState,writeState} from './storage.js';
 import {mountClock,startAgent,showAgent,showRepos,showAccounts,showSocial,showResearch,tickCountdowns,preciseCountdown,showBountyPlatforms,mountRedeploy} from './command-center.js';
 import {showExplore,showCalendar,showPersonal} from './hub.js';
 import {hiringTrackerMeta,hiringCategories,hiringHackathons} from './hiring-hackathons.js';
+import {showWorkspace} from './workspace.js';
 
 const sections = [
   ['radar','Catch-up radar','Urgent & today','⚡'],
+  ['workspace','Workspaces & messy inbox','Auto-triage into niche spaces','🗂'],
   ['hackathons','Hackathons','Deadline queue','◷'],
   ['hiring','Hiring hackathons','84 yearly India programs','💼'],
   ['open-source','Open source contributions','Programs & organizations','◇'],
@@ -2483,7 +2485,7 @@ function showMap() {
 }
 const commandCtx = {events:() => getEvents(),collaborations:researchCollaborations};
 const commandView = show => () => show($('content'),commandCtx);
-const views = {'agent':commandView(showAgent),'repos':commandView(showRepos),'accounts':commandView(showAccounts),'social':commandView(showSocial),'research':commandView(showResearch),'radar':showRadar,'hackathons':showHackathons,'hiring':showHiringHackathons,'open-source':showOpen,'bug-bounty':showBug,'study':showStudy,'twitter-linkedin':showTwitterLinkedin,'niche-pro':showNichePro,'atlas':showAtlas,'map':showMap,'explore':() => showExplore($('content')),'calendar':(eventId,_org) => showCalendar($('content'),eventId),'personal':() => showPersonal($('content'))};
+const views = {'agent':commandView(showAgent),'repos':commandView(showRepos),'accounts':commandView(showAccounts),'social':commandView(showSocial),'research':commandView(showResearch),'radar':showRadar,'workspace':() => showWorkspace($('content')),'hackathons':showHackathons,'hiring':showHiringHackathons,'open-source':showOpen,'bug-bounty':showBug,'study':showStudy,'twitter-linkedin':showTwitterLinkedin,'niche-pro':showNichePro,'atlas':showAtlas,'map':showMap,'explore':() => showExplore($('content')),'calendar':(eventId,_org) => showCalendar($('content'),eventId),'personal':() => showPersonal($('content'))};
 function render(section,openId,organizationId) {
   active = Object.hasOwn(views,section) ? section : 'radar';
   $('content').replaceChildren();
