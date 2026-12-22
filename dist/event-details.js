@@ -349,5 +349,21 @@ export const eventDetails = {
     source('Questions','mailto:zdc@zohocorp.com')
   ],
   'Pick one category you can finish and build it only inside the Zoho One test account (work done elsewhere is not evaluated). Judges score problem fit, compulsory sample data, a recorded demo, a product flow diagram, UI/UX and completion, so ship a working MVP with all of those rather than extra features. Zia Agents and Vertical Studio are new this year, so fewer entries are likely there.',
-  ['Register before 3 Jan (individual or team of up to 3; teams cannot change later)','Build only in the Zoho One test account from 4 Jan and keep a copy of the work, because the account is deleted after the deadline','Submit by 31 Jan with sample data, demo video and flow diagram; late submissions are not accepted'])
+  ['Register before 3 Jan (individual or team of up to 3; teams cannot change later)','Build only in the Zoho One test account from 4 Jan and keep a copy of the work, because the account is deleted after the deadline','Submit by 31 Jan with sample data, demo video and flow diagram; late submissions are not accepted']),
+  'greenscape-geoai':brief('US$3,000 cash + compute support',['GeoAI / LULC Vegetation Segmentation','RGB Drone Imagery → Vectorized Polygons'],[
+    ['First Place','US$2,000'],['Second Place','US$600'],['Third Place','US$400'],['Compute Support','Allocated upon request after selection']
+  ],[
+    ['Applications open','15 Dec 2026'],
+    ['Application deadline','25 Dec 2026'],
+    ['Notification of selected participants','28 Dec 2026'],
+    ['Onboarding & 1st Technical Mentorship','29 Dec 2026'],
+    ['Model development period','29 Dec 2026 – 15 Jan 2027'],
+    ['2nd Technical Mentorship','11 Jan 2027'],
+    ['Model submission deadline','15 Jan 2027']
+  ],[
+    source('Challenge page','https://data-science-nigeria.github.io/DSN-GeoAI-Challenge/'),
+    source('Apply here','https://bit.ly/DSNGEOAIChallange')
+  ],
+  'Evaluated on mIoU (Mean Jaccard), per-class IoU (tall vegetation & grassland), F1/Dice, polygon metrics (fAIr: precision, recall, F1, avg vertices), location adaptability, Tesla EC2 GPU deployability, and latency. Host model, weights, training scripts, and docs in a private Hugging Face repo with organizer access.',
+  ['Apply before 25 Dec 2026 (solo or team of up to 5)','Use Python + pretrained models on free-licensed RGB drone datasets with vectorized polygon output','Ensure deployment works cleanly on Tesla EC2 GPU','Submit private Hugging Face repo link + technical docs by 15 Jan 2027'])
 };
