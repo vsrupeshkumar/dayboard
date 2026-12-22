@@ -381,5 +381,17 @@ export const eventDetails = {
     source('API reference','https://support.callin.io/api-reference/introduction')
   ],
   'Judged on reliability on real calls (30%), technical quality & use of Callin.io API/MCP/SDKs (25%), usefulness (20%), demo completeness (15%), originality (10%). Agent must state it is an AI and only place test calls to consenting numbers.',
-  ['Register before 7 Jan 2027, 23:59 CET (solo or up to 4 members)','Read Callin.io docs & github.com/Callin-io/callin-agents before kick-off','Ship repo + ≤3 min demo video + 1-page summary + testable phone number by 10 Jan, 18:00 CET'])
+  ['Register before 7 Jan 2027, 23:59 CET (solo or up to 4 members)','Read Callin.io docs & github.com/Callin-io/callin-agents before kick-off','Ship repo + ≤3 min demo video + 1-page summary + testable phone number by 10 Jan, 18:00 CET']),
+  'mdc-speaking-fast-slow':brief('US$10,000 cash',['Speech Rate Conversion (~1.7x slower)','Speaker Identity & Natural Prosody'],[
+    ['1st Place','$5,000'],['2nd Place','$3,000'],['3rd Place','$2,000']
+  ],[
+    ['Competition End Date','19 Jan 2027, 23:59 UTC (select final submission before deadline)']
+  ],[
+    source('Competition home','https://competitions.mozilladatacollective.com/competitions/6/speaking-fast-and-slow/page/17/'),
+    source('Problem description','https://competitions.mozilladatacollective.com/competitions/6/speaking-fast-and-slow/page/18/'),
+    source('Official rules','https://competitions.mozilladatacollective.com/competitions/6/speaking-fast-and-slow/rules/'),
+    source('Leaderboard','https://competitions.mozilladatacollective.com/competitions/6/speaking-fast-and-slow/leaderboard/')
+  ],
+  'Leaderboard ranks by speaker similarity + naturalness; finalists are judged by listening on naturalness, clarity, voice match, and suitability for language learners. Only publicly available weights run locally are allowed (no third-party hosted APIs); any external dataset must be published on MDC before Jan 19.',
+  ['Click Compete! and download the 1,000-sentence dev/test data','Build a local-only speech rate conversion pipeline (~1.7x duration)','Ensure any external dataset used is uploaded/published on MDC','Select final submission checkbox before 19 Jan 2027, 23:59 UTC'])
 };
