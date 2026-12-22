@@ -44,7 +44,8 @@ export const hackathonAliases = {
   'callin-io-jan-2027':['callin','callin.io','callin hackathon','callin-io','callin agents'],
   'mdc-speaking-fast-slow':['speaking fast and slow','mozilla data collective','mdc speech','speaking-fast-and-slow'],
   'frontieror-2027':['frontieror','frontieror challenge','agentic operations research','frontieror-2027'],
-  'clickhouse-goodwork-2027':['data for good work','clickhouse hackathon','goodwork hackathon','clickhouse aws langfuse','globalhackathon clickhouse']
+  'clickhouse-goodwork-2027':['data for good work','clickhouse hackathon','goodwork hackathon','clickhouse aws langfuse','globalhackathon clickhouse'],
+  'retro-open-s1':['retro open','the retro open','retrotrading','retro season 1','retro-open']
 };
 
 export const normalizeText = value => String(value ?? '')

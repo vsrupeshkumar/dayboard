@@ -427,5 +427,17 @@ export const eventDetails = {
     source('Apply on Cerebral Valley','https://cerebralvalley.ai/events/~/e/goodwork-hackathon')
   ],
   'Every project must use ClickHouse + AWS + Langfuse (+ any LLM) for real non-tech end users (dev tools, coding assistants, and generic chatbots are out of scope). India competes in APAC. Need a current ClickHouse, AWS, or Langfuse account ID to apply.',
-  ['Apply on Cerebral Valley with your AWS/ClickHouse/Langfuse account ID before Jan 4','Claim AWS credits upon approval (<72h)','Pick a concrete non-tech user problem and optionally stack Postgres/LibreChat/ClickStack bonus tracks','Submit public repo, demo video, write-up, and feedback form by 5 Feb 2027'])
+  ['Apply on Cerebral Valley with your AWS/ClickHouse/Langfuse account ID before Jan 4','Claim AWS credits upon approval (<72h)','Pick a concrete non-tech user problem and optionally stack Postgres/LibreChat/ClickStack bonus tracks','Submit public repo, demo video, write-up, and feedback form by 5 Feb 2027']),
+  'retro-open-s1':brief('US$9,500 cash + Top 10 sponsorship package',['Live Algorithmic Paper Trading (Python)','Stocks, ETFs, Options & Crypto ($100k Alpaca paper)'],[
+    ['1st Place','$5,000 cash'],['2nd Place','$3,000 cash'],['3rd Place','$1,500 cash'],['Top 10','Sponsorship package (Susquehanna, Alpaca, Jane Street)']
+  ],[
+    ['Waitlist open','Now (Dec 2026)'],
+    ['Live trading Season 1','1 Feb – 1 Mar 2027']
+  ],[
+    source('The Retro Open','https://retrotrading.app/'),
+    source('Retro docs','https://retrotrading.app/docs'),
+    source('Full rules','https://retrotrading.app/open/rules/')
+  ],
+  'One Python file hosted by Retro and executed at the bell in one Alpaca paper account ($100k starting balance, no manual trades). Biggest gain by Mar 1 wins, subject to the consistency rule: no single day can account for >50% of total profit.',
+  ['Join the waitlist on retrotrading.app and read the docs','Backtest and dry-run Python trading algorithm before Feb 1, 2027','Monitor daily drawdown/profit share so no single day exceeds 50% of profit'])
 };
