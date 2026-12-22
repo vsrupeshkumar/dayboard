@@ -108,6 +108,21 @@ export const eventDetails = {
   ],
   'FedEx Buildathon by E-Cell IIT Madras × IITM FedEx SMART Center. Clear the Round 1 online quiz by 3 Jan 2027, submit a sharp 3-slide Problem Breakdown (excluding cover/appendix) by 14 Jan, then build a working prototype + 7–8 slide deck by 26 Jan for the in-person IIT Madras finale (5–7 Feb).',
   ['Register on Unstop and complete Round 1 Quiz before 3 Jan 2027, 6:00 PM IST','Keep Round 2 strictly to 3 slides (cover + appendix excluded) with hyperlinks in the appendix','Build a functional logistics/supply-chain prototype for Round 3 (7–8 slides) by 26 Jan 2027']),
+  'hero-campus-11':brief('Prizes worth ₹20,00,000 + Pre-Placement Interviews (PPIs)',['Hero MotoCorp E-Track (Engineering)','Strategy & scenario planning','Quizzes & AI Connect'],[
+    ['Winners','₹2,50,000 + VIDA VX2 or Xtreme 160R each + PPI'],['1st Runners-Up','₹1,50,000 + VIDA VX2 or Xtreme 160R each + PPI'],['2nd Runners-Up','₹1,00,000 + PPI'],['National Finalists','PPI + goodies + discount up to ₹6,000 + Industry Immersion']
+  ],[
+    ['Registration deadline','26 Jan 2027, 11:59 PM IST'],
+    ['Round 1 · Online Assessment (20 Qs, all members)','17 Dec 2026, 12:00 PM IST – 27 Jan 2027, 6:00 AM IST'],
+    ['Think Like a Hero (social bonus)','17 Dec 2026, 12:45 PM IST – 27 Jan 2027, 12:00 PM IST'],
+    ['Round 2 · AI Connect (leader, 1 attempt)','To be announced'],
+    ['Round 3 · Semi Finale (≤10-slide PPT, 20 MB)','To be announced (10m pitch + 5m Q&A)'],
+    ['Round 4 · Grand Finale (Delhi/NCR)','4 Mar 2027, 9:00 AM IST – 5 Mar 2027, 6:00 PM IST']
+  ],[
+    source('Official E-Track page (Unstop)','https://unstop.com/competitions/crp-hero-campus-challenge-season-11-e-track-hero-campus-challenge-season-11-hero-motocorp-limited-1847518'),
+    source('Hero Campus Challenge hub (Unstop)','https://unstop.com/college-fests/hero-campus-challenge-season-11-hero-motocorp-limited-578765')
+  ],
+  'Every member of your 1–3 person same-institute team MUST individually complete the 20-question Online Assessment (timed per question, no backtracking) before 27 Jan 6 AM IST or the team score is void. Prepare a feasible, data-backed Hero MotoCorp mobility/tech scenario for Round 2 AI Connect (leader gets 1 attempt) and Semi-Final (≤10 slides).',
+  ['Register a 1–3 member same-institute E-School team before 26 Jan 2027, 11:59 PM IST','Ensure ALL team members complete the Round 1 Online Assessment before 27 Jan 2027, 6:00 AM IST','Attempt Round 2 AI Connect early (only 1 attempt for team leader) and keep Semi-Final deck ≤10 slides / 20 MB']),
   'road-safety-2027':brief('₹6,00,000 total prize pool (₹2,00,000 for each of 3 themes)',['Safer speeds on rural roads and highways','Two further themes (see the brief)'],[
     ['1st prize per theme','₹1,00,000'],['2nd prize per theme','₹60,000'],['3rd prize per theme','₹40,000']
   ],[['Submission window','9 Dec 2026, 1:00 PM IST → 20 Dec 2026, 11:59 PM IST'],['Results','Not stated on the listing']],[

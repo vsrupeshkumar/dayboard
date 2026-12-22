@@ -20,6 +20,11 @@ export const participation = {
     note:'Offline finale at IIT Madras Campus, Chennai (5–7 Feb 2027).',
     source:'https://unstop.com/competitions/the-next-mile-challenge-e-cell-iit-madras-x-iitm-fedex-smart-center-1868699'
   },
+  'hero-campus-11': {
+    text:'Teams of 1–3 · same institute · B.Tech/B.E./M.E./M.Tech & dual-degree', min:1, max:3,
+    note:'All team members must be from the same institute and all must attempt the Online Assessment.',
+    source:'https://unstop.com/competitions/crp-hero-campus-challenge-season-11-e-track-hero-campus-challenge-season-11-hero-motocorp-limited-1847518'
+  },
   'road-safety-2027': {
     text:'Team of 1–4 members', min:1, max:4,
     source:'https://d8it4huxumps7.cloudfront.net/uploads/submissions_case/6b1a6a2a00aba_online_hackathon_submission_guidelines_1.pdf'
