@@ -11,8 +11,8 @@ export const participation = {
     source:'https://fossunited.org/fosshack/2027'
   },
   'sbi-ideationx-3': {
-    text:'Teams of 2–4 · a team is mandatory', min:2, max:4,
-    note:'Solo entries are not allowed. Form the team before 25 Dec 2026.',
+    text:'Teams of 2–4 · cross-college & cross-year allowed', min:2, max:4,
+    note:'Solo entries not allowed. Students whose parents work at SBI Life Insurance cannot enter. Registered as Autominds (2/4).',
     source:'https://unstop.com/competitions/crp-ideationx-30-sbi-life-1826000'
   },
   'next-mile-challenge': {

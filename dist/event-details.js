@@ -88,14 +88,16 @@ export const eventDetails = {
   ],
   'Build something new (Build) or improve an existing open project / partner problem statement (Contribute). Pick the track that fits, start a repo whose README says Built for **FOSS Hack 2027**, and register between 15 Jan and 15 Feb 2027.',
   ['Register on the FOSS Hack site after 15 Jan 2027 (before 15 Feb)','Pick a track and check partner problem statements by 15 Jan','Start the repo on 1 Feb with “Built for **FOSS Hack 2027**” in the README','Submit by 28 Feb 2027']),
-  'sbi-ideationx-3':brief('₹13,00,000 total cash prize pool',['Gen Z & consumer relevance','AI & agentic AI','InsurTech & FinTech','Digital innovation','Data analytics & personalisation'],[
-    ['First','₹10,00,000'],['Second','₹2,00,000'],['Third','₹1,00,000']
-  ],[['Registration deadline','25 Dec 2026, 11:59 PM IST'],['Idea screening submission','27 Dec 2026'],['Detailed submission round','4–17 Jan 2027'],['Mentorship round','25–29 Jan 2027'],['Zonal semi-final & national final','To be announced']],[
+  'sbi-ideationx-3':brief('₹13,00,000 total cash prize pool + goodies & trophies',['Gen Z & consumer relevance','AI & agentic AI','InsurTech & FinTech','Digital innovation','Data analytics & personalisation'],[
+    ['First','₹10,00,000 + goodies & trophy'],['Second','₹2,00,000 + goodies & trophy'],['Third','₹1,00,000 + goodies & trophy'],['Semi-Finalists','Exclusive goodies & certificates']
+  ],[['Registration deadline','25 Dec 2026, 11:59 PM IST'],['Round 1 · Idea Screening (2m video / 2-slide PPT)','2 Dec – 27 Dec 2026, 11:59 PM IST'],['Round 2 · Detailed Summary (8–10 slides + 2m video)','4 Jan 2027, 12:00 PM IST – 17 Jan 2027, 11:59 PM IST'],['Mentorship round','25–29 Jan 2027'],['Round 3 & 4 · Offline Zonal Semi-Final & Grand Finale','To be announced (in-person)']],[
     source('Official registration (Unstop)','https://unstop.com/competitions/crp-ideationx-30-sbi-life-1826000'),
-    source('Event website','https://ideationx3.com/')
+    source('Event website','https://ideationx3.com/'),
+    source('Guidebook AV (YouTube)','https://youtu.be/1jAAf0a0PyQ'),
+    source('CIT internal tracking form','https://forms.gle/jDSeKWaFVwpQ3cWh9')
   ],
-  'Pick one way to make life insurance easier for Gen Z to understand and buy. Show a feasible, practical solution with clear impact in a two-minute video or two slides.',
-  ['Form a team of 2–4 members before 25 Dec 2026','Submit the idea screening (2-minute video or 2 slides) by 27 Dec 2026','Register on Unstop; the internal interest form does not replace it']),
+  'Registered as team Autominds (2/4) on 17 Dec 2026. Target Life Insurance specifically (General Insurance solutions are rejected). Submit a 2-minute video pitch or 2-slide deck by 27 Dec 2026, 11:59 PM IST showing a practical Gen Z protection/AI experience.',
+  ['Submit Round 1 (2-minute video pitch or 2-slide PPT) on Unstop before 27 Dec 2026, 11:59 PM IST','Fill the CIT internal tracking Google Form in addition to Unstop','Prepare 8–10 slide deck + 2-min video for Round 2 (4–17 Jan 2027)']),
   'next-mile-challenge':brief('₹1,00,000 cash prize pool + certificates',['Logistics & supply chain innovation','Quizzes & problem-solving','Functional prototypes & scalable systems'],[
     ['1st Position','₹50,000 cash + Certificate'],['2nd Position','₹30,000 cash + Certificate'],['3rd Position','₹20,000 cash + Certificate'],['Round 3 qualifiers','Participation / Appreciation Certificate']
   ],[
@@ -155,6 +157,20 @@ export const eventDetails = {
   ],
   'Form a 2–4 member team, pick a problem statement from the Round 1 Drive PDF, and submit a clear PPT on Unstop before 7 Feb 2027 (4:15 PM IST). Also complete the Growth Loop registration to unlock participant AI credits and swags.',
   ['Form a team of 2–4 members and review the Round 1 Problem Statements PDF','Complete Growth Loop registration for AI credits & swags','Submit Round 1 PPT on Unstop before 7 Feb 2027, 4:15 PM IST']),
+  'bhasha-nirman':brief('₹1 Crore total prize pool',['Bhojpuri (Text & Speech)','Braj (Text & Speech)','Bundelkhandi (Text & Speech)','Awadhi (Text & Speech)'],[
+    ['Total Prize Pool','₹1,00,00,000 (₹1 Crore) across Bhojpuri, Braj, Bundelkhandi & Awadhi AI solutions']
+  ],[
+    ['Registration & Proposal Submission','17 Dec – 27 Dec 2026'],
+    ['Stage 1 · Preliminary Screening & Shortlisting','28–31 Dec 2026'],
+    ['Stage 2 · Benchmarking (ASR, TTS, MT, OCR)','4–15 Jan 2027'],
+    ['Stage 3 · Data Curation & Validation','18 Jan – 5 Feb 2027'],
+    ['Stage 4 · Model Training & Testing','8–18 Feb 2027'],
+    ['Final Evaluation & Results','19–22 Feb 2027']
+  ],[
+    source('Bhasha Nirman Hackathon (BHASHINI)','https://uat-bhashini.bhashini.co.in/sahyogi/hackathon/bhasha-nirman-hackathon')
+  ],
+  'State-level language model & dataset challenge by UPDESCO (Govt of UP) and Digital India BHASHINI. Propose a concrete linguistic data-collection plan, consent/metadata pipeline, and ASR/TTS/MT/OCR fine-tuning roadmap for Bhojpuri, Braj, Bundelkhandi, or Awadhi focused on governance & public service delivery.',
+  ['Submit registration & technical proposal before 27 Dec 2026','Include dataset licensing, native-speaker validation, and ASR/TTS/MT/OCR baseline plan','Prepare monolingual & parallel corpora curation pipeline for Stage 3']),
   'road-safety-2027':brief('₹6,00,000 total prize pool (₹2,00,000 for each of 3 themes)',['Safer speeds on rural roads and highways','Two further themes (see the brief)'],[
     ['1st prize per theme','₹1,00,000'],['2nd prize per theme','₹60,000'],['3rd prize per theme','₹40,000']
   ],[['Submission window','9 Dec 2026, 1:00 PM IST → 20 Dec 2026, 11:59 PM IST'],['Results','Not stated on the listing']],[
