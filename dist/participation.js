@@ -55,6 +55,11 @@ export const participation = {
     note:'Hosted by Great Lakes Institute of Management on HackerEarth.',
     source:'https://www.hackerearth.com/challenges/hackathon/'
   },
+  'sarvam-year-end': {
+    text:'Solo or teams of up to 4 · open to all', min:1, max:4,
+    note:'Online 5-day sprint (25–30 Dec 2026). Register on Luma.',
+    source:'https://www.sarvam.ai/year-end-hackathon'
+  },
   'road-safety-2027': {
     text:'Team of 1–4 members', min:1, max:4,
     source:'https://d8it4huxumps7.cloudfront.net/uploads/submissions_case/6b1a6a2a00aba_online_hackathon_submission_guidelines_1.pdf'

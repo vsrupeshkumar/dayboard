@@ -282,6 +282,19 @@ export const eventDetails = {
   ],
   'Every track requires real Sarvam AI usage (STT/LLM/TTS/Translation or Sarvam Vision Document AI) plus measured cost per unit/call/document, latency, and ROI unit economics. Round 1 weights Technical Feasibility (35%) + Impact (30%); Round 2 weights Working Prototype (30%) + Sarvam AI (20%).',
   ['Pick Track 1 (Voice Support) or Track 5 (Cost-aware Agents) to reuse existing voice/agent pipelines','Include compute/latency/cost-per-unit estimates & pricing model in Phase 1 before 29 Jan 2027','Ship live prototype + 3–5m demo video + GitHub repo + unit-economics brief by 14 Feb 2027']),
+  'sarvam-year-end':brief('8 track winners · 8 mystery rewards',['7 New Year resolution tracks (fitness to family)','Beta Testers track (Bulbul v4 Pro early access)'],[
+    ['Track winners (8 total)','1 winner per track · Mystery reward (no 1st/2nd/3rd split)']
+  ],[
+    ['Registration','Open now on Luma (leaderboard starts 25 Dec)'],
+    ['Build Sprint','25–30 Dec 2026 (5-day online sprint)'],
+    ['Submissions close','30 Dec 2026'],
+    ['Winners announced','After 30 Dec on Discord & email']
+  ],[
+    source('Live leaderboard & tracks (Sarvam AI)','https://www.sarvam.ai/year-end-hackathon'),
+    source('Register on Luma','https://luma.com/b6qvpfh5')
+  ],
+  'Leaderboard is 10% (90% judges). Max out all 100 leaderboard points fast: use 3 Sarvam products (Sarvam 105B, Saaras, Bulbul v4 Pro / Mayura / Document AI) in a public GitHub repo (30 pts), commit every day Dec 25–30 (15 pts), ship with live link + README (25 pts), and post 2 build updates tagging @SarvamAI & @SarvamForDevs (20 pts).',
+  ['Register on Luma (luma.com/b6qvpfh5), join Discord & grab your Sarvam API key before Dec 25','Use 3 Sarvam products in a public repo and commit daily Dec 25–30','Post 2 progress updates on X/LinkedIn tagging @SarvamAI & @SarvamForDevs and submit leaderboard updates']),
   'ey-techathon':brief('₹5,00,000 cash pool + PPIs + People’s Choice Award',['Mission 1: AI for every citizen','Mission 2: AI for every worker','Mission 3: AI for every business'],[
     ['First prize','₹3,00,000'],['Second prize','₹2,00,000'],['National finalists','Possible EY pre-placement interviews + People’s Choice vote']
   ],[
