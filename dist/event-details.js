@@ -439,5 +439,23 @@ export const eventDetails = {
     source('Full rules','https://retrotrading.app/open/rules/')
   ],
   'One Python file hosted by Retro and executed at the bell in one Alpaca paper account ($100k starting balance, no manual trades). Biggest gain by Mar 1 wins, subject to the consistency rule: no single day can account for >50% of total profit.',
-  ['Join the waitlist on retrotrading.app and read the docs','Backtest and dry-run Python trading algorithm before Feb 1, 2027','Monitor daily drawdown/profit share so no single day exceeds 50% of profit'])
+  ['Join the waitlist on retrotrading.app and read the docs','Backtest and dry-run Python trading algorithm before Feb 1, 2027','Monitor daily drawdown/profit share so no single day exceeds 50% of profit']),
+  'future-agi-hacks':brief('US$5,000 cash prize pool',[
+    '01 Real business problems','02 Engineering at enterprise scale','03 Hiring and people',
+    '04 Customer support & experience','05 Research & knowledge work','06 Open innovation'
+  ],[
+    ['Total Cash Prize Pool','$5,000 cash']
+  ],[
+    ['Registrations','14–31 Dec 2026, 11:59 PM IST'],
+    ['Build & project submission','15 Dec 2026 – 7 Jan 2027, 11:59 PM IST'],
+    ['Round 1 · Mentoring & elimination','9–10 Jan 2027'],
+    ['Final round · Judging & winners','16 Jan 2027']
+  ],[
+    source('Future AGI Hacks (Spaces)','https://spaces.geekroom.co.in/hackathons/future-agi-hacks'),
+    source('Participant Guide (PDF)','https://spaces.geekroom.co.in/images/programs/future-agi-hacks/participant-guide.pdf'),
+    source('Future AGI Docs','https://docs.futureagi.com/'),
+    source('Future AGI GitHub','https://github.com/future-agi/future-agi')
+  ],
+  'Must use Future AGI (Simulate, Evaluate, Guard, Observe, Optimize) to measurably reduce agent hallucinations and prove reliability. Pick one of the 6 enterprise/agent problem statements and show before/after eval scores.',
+  ['Register on Geek Room Spaces before 31 Dec 2026, 11:59 PM IST (solo or up to 4)','Read the participant guide PDF & instrument your agent with Future AGI evals/guards','Submit project before 7 Jan 2027, 11:59 PM IST for Round 1 mentoring (9–10 Jan)'])
 };
