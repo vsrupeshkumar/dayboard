@@ -26,6 +26,7 @@ export const hackathonAliases = {
   'bhashini-railway-safety':['safety innovation challenge','south coast railway','non-interlocked level crossing','railway safety bhashini'],
   'nest-3':['nest 3.0','nest-3','novartis nest','nest3'],
   'opencode-2026':['opencode','opencode 2026','opencode-2026','geekhaven opencode','iiita opencode'],
+  'frontier-security-2027':['frontier security hackathon','frontier security hackathon 2027','december labs','frontier-security-hackathon'],
   'road-safety-2027':['road safety hackathon','road safety hackathon 2027','road-safety-hackathon-2027','road safety innovation challenge'],
   nightshift:['nightshift','night shift hackathon','wemakedevs night shift','night-shift-hackathon'],
   hackz:['hackz','hackz26'],

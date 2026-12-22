@@ -10,6 +10,11 @@ export const participation = {
     text:'Individuals or teams of 1–4', min:1, max:4,
     source:'https://fossunited.org/fosshack/2027'
   },
+  'frontier-security-2027': {
+    text:'Teams of 1–4 · 18+ · open worldwide', min:1, max:4,
+    note:'Solo entries allowed. Build during the 48 hours; existing projects not eligible. Team matching on Discord.',
+    source:'https://luma.com/december-labs?k=c'
+  },
   'sbi-ideationx-3': {
     text:'Teams of 2–4 · cross-college & cross-year allowed', min:2, max:4,
     note:'Solo entries not allowed. Students whose parents work at SBI Life Insurance cannot enter. Registered as Autominds (2/4).',
@@ -86,6 +91,7 @@ export function participationFor(id) {
 export const roundInfo = {
   'foss-hack-2027': {mode:'Hybrid', final:'Not stated'},
   nightshift: {mode:'Online', final:'Winners announced early Jan 2027'},
+  'frontier-security-2027': {mode:'Online', final:'Judging online on Sun 17 Jan 2027, 16:00–18:00 CET; winners announced the following week'},
   'road-safety-2027': {mode:'Online', final:'Not stated on the listing'},
   'sbi-ideationx-3': {mode:'Hybrid', final:'Zonal semi-finale and national grand finale: dates to be announced'},
   hackz: {mode:'Hybrid', final:'In-person finale, 29–30 Jan 2027'}

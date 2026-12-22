@@ -197,6 +197,11 @@ export const eventDetails = {
   ],
   'Build an auditable decision-support layer for ~3,000 non-interlocked railway level crossings: combine BHASHINI ASR + noisy voice-logger speaker diarisation (Station Master vs Gate Keeper) + a deterministic rule engine extracting LC Gate No., Train No., UP/DN direction, and Master/Gate PNs with timestamped audio links (never auto-flagging low-confidence transcripts).',
   ['Submit registration & architecture/security proposal before 27 Dec 2026','Design SM/GK speaker diarisation + Gate–Train–Direction deterministic PN correlation engine','Keep every exception linked to timestamped audio evidence and confidence thresholds']),
+  'frontier-security-2027':brief('$3,000+ total (grows with sponsors): grand prize $1,000, track winners $400 each, Best Break $400',['Break (red-team AI agents)','Defend (protect AI agents)','Agents for security','Agent supply chain (featured)'],[
+    ['Grand prize','$1,000'],['Track winners','$400 each'],['Best Break','$400'],['Participation','Certificate for every submitted project']
+  ],[['Kickoff','Fri 15 Jan 2027, 18:00 CET'],['Submissions close','Sun 17 Jan 2027, 12:00 CET'],['Break window','Sun 17 Jan, 12:00–16:00 CET'],['Judging','Sun 17 Jan, 16:00–18:00 CET; winners the following week']],[
+    source('Luma event page','https://luma.com/december-labs?k=c')
+  ],'Pick one primary track. Judging: impact 40%, technical depth 30%, code quality and docs 20%, originality 10%.',['Public GitHub repo (MIT or Apache-2.0)','README','Demo video up to 3 min','Team of 1–4, 18+']),
   'road-safety-2027':brief('₹6,00,000 total prize pool (₹2,00,000 for each of 3 themes)',['Safer speeds on rural roads and highways','Two further themes (see the brief)'],[
     ['1st prize per theme','₹1,00,000'],['2nd prize per theme','₹60,000'],['3rd prize per theme','₹40,000']
   ],[['Submission window','9 Dec 2026, 1:00 PM IST → 20 Dec 2026, 11:59 PM IST'],['Results','Not stated on the listing']],[

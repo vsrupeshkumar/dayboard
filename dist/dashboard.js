@@ -13,6 +13,7 @@ import {mountClock,startAgent,showAgent,showRepos,showAccounts,showSocial,showRe
 import {showExplore,showCalendar,showPersonal} from './hub.js';
 import {hiringTrackerMeta,hiringCategories,hiringHackathons} from './hiring-hackathons.js';
 import {showWorkspace} from './workspace.js';
+import {mountDailyReminder} from './daily-reminder.js';
 
 const sections = [
   ['radar','Catch-up radar','Urgent & today','⚡'],
@@ -2577,6 +2578,7 @@ function route() {
 window.addEventListener('hashchange',()=>{
   route();
 });
+mountDailyReminder();
 window.addEventListener('storage',event => {
   if (event.key !== storageKey && event.key !== null) return;
   loadLocal();
