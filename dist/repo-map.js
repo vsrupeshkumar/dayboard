@@ -20,6 +20,7 @@ export const hackathonAliases = {
   'next-mile-challenge':['the next mile challenge','next mile challenge','next-mile-challenge','fedex buildathon','iitm fedex','fedex smart center'],
   'hero-campus-11':['hero campus challenge','hero campus challenge season 11','hccs11','hero motocorp','hero e-track'],
   'csic-2':['csic 2.0','csic-2','cyber security innovation challenge','dsci csic','isea csic'],
+  'hackastra-1':['hackastra','hackastra 1.0','hackastra1.0','hackastra-1','ellusion'],
   'road-safety-2027':['road safety hackathon','road safety hackathon 2027','road-safety-hackathon-2027','road safety innovation challenge'],
   nightshift:['nightshift','night shift hackathon','wemakedevs night shift','night-shift-hackathon'],
   hackz:['hackz','hackz26'],

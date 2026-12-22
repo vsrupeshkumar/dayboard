@@ -143,6 +143,18 @@ export const eventDetails = {
   ],
   'Pick a high-leverage problem statement from PS-01/PS-03/PS-05/PS-10 (Systems, Network, Futuristic Tech, or Fintech Security) where you can ship a deployable, BFSI/telecom/healthcare-ready prototype. Top 50 Stage 3 teams get ₹30,000 seed money each plus IP/patent support for top 3.',
   ['Register your 1–3 member team on the IVP Portal (ivp.isea.app)','Select 1 problem statement from the 10 DSCI PDFs and read the Rule Book','Submit Stage 1 Idea and build toward Stage 2 MVP & Stage 3 Beta']),
+  'hackastra-1':brief('Prizes worth ₹92,10,000 (₹60,000 cash + software licences + AI credits)',['5 innovation tracks','Software development'],[
+    ['Top 3 teams (cash)','₹60,000 cash + Certificate'],['Top 3 teams (licences)','₹16,00,000 worth software licences'],['Participants','₹75,50,000 worth AI credits, swags & goodies + Certificate']
+  ],[
+    ['Round 1 · PPT Submission (Unstop)','1 Jan 2027 – 7 Feb 2027, 4:15 PM IST'],
+    ['Round 2 · 24-Hour Grand Finale','26–27 Feb 2027 (Tentative)']
+  ],[
+    source('Official hackathon page (Unstop)','https://unstop.com/hackathons/hackastra10-ellusion-the-technical-society-1870235'),
+    source('Round 1 Problem Statements (Drive)','https://drive.google.com/file/d/1-oAgUlhZ3ZhkL8EyRVhybNgBD5od406T/view?usp=drive_link'),
+    source('Growth Loop (swags registration)','https://www.growth-loop.in/?page=events&ev=7d47718e-df97-49ad-8047-ccc7aee54cfa&ref=secretory-a70e2b')
+  ],
+  'Form a 2–4 member team, pick a problem statement from the Round 1 Drive PDF, and submit a clear PPT on Unstop before 7 Feb 2027 (4:15 PM IST). Also complete the Growth Loop registration to unlock participant AI credits and swags.',
+  ['Form a team of 2–4 members and review the Round 1 Problem Statements PDF','Complete Growth Loop registration for AI credits & swags','Submit Round 1 PPT on Unstop before 7 Feb 2027, 4:15 PM IST']),
   'road-safety-2027':brief('₹6,00,000 total prize pool (₹2,00,000 for each of 3 themes)',['Safer speeds on rural roads and highways','Two further themes (see the brief)'],[
     ['1st prize per theme','₹1,00,000'],['2nd prize per theme','₹60,000'],['3rd prize per theme','₹40,000']
   ],[['Submission window','9 Dec 2026, 1:00 PM IST → 20 Dec 2026, 11:59 PM IST'],['Results','Not stated on the listing']],[

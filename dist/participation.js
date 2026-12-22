@@ -30,6 +30,11 @@ export const participation = {
     note:'Students in a recognized college/university or early-stage cybersecurity startups.',
     source:'https://www.dsci.in/content/cyber-security-innovation-challenge-2.0'
   },
+  'hackastra-1': {
+    text:'Teams of 2–4 · a team is mandatory', min:2, max:4,
+    note:'Open to UG/PG students across Engineering, Management, Arts/Science, Law, and Medical.',
+    source:'https://unstop.com/hackathons/hackastra10-ellusion-the-technical-society-1870235'
+  },
   'road-safety-2027': {
     text:'Team of 1–4 members', min:1, max:4,
     source:'https://d8it4huxumps7.cloudfront.net/uploads/submissions_case/6b1a6a2a00aba_online_hackathon_submission_guidelines_1.pdf'
