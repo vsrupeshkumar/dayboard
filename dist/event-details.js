@@ -365,5 +365,21 @@ export const eventDetails = {
     source('Apply here','https://bit.ly/DSNGEOAIChallange')
   ],
   'Evaluated on mIoU (Mean Jaccard), per-class IoU (tall vegetation & grassland), F1/Dice, polygon metrics (fAIr: precision, recall, F1, avg vertices), location adaptability, Tesla EC2 GPU deployability, and latency. Host model, weights, training scripts, and docs in a private Hugging Face repo with organizer access.',
-  ['Apply before 25 Dec 2026 (solo or team of up to 5)','Use Python + pretrained models on free-licensed RGB drone datasets with vectorized polygon output','Ensure deployment works cleanly on Tesla EC2 GPU','Submit private Hugging Face repo link + technical docs by 15 Jan 2027'])
+  ['Apply before 25 Dec 2026 (solo or team of up to 5)','Use Python + pretrained models on free-licensed RGB drone datasets with vectorized polygon output','Ensure deployment works cleanly on Tesla EC2 GPU','Submit private Hugging Face repo link + technical docs by 15 Jan 2027']),
+  'callin-io-jan-2027':brief('US$1,000 cash + US$1,500+ Callin.io credits + hiring interview chance',['Testing and simulation','Natural conversation','Safe actions','Handoff to a person','Open track'],[
+    ['1st Place','$1,000 cash + Callin.io credits + gadgets + hiring interview chance'],['2nd Place','$1,000 in Callin.io credits'],['3rd Place','$500 in Callin.io credits']
+  ],[
+    ['Registration closes','7 Jan 2027, 23:59 CET (Rome time)'],
+    ['Kick-off & API keys','8 Jan 2027, 18:00 CET'],
+    ['Optional mentor check-in','9 Jan 2027, 17:00 CET'],
+    ['Project submission','10 Jan 2027, 18:00 CET'],
+    ['Demos & Awards','10 Jan 2027, 18:30–20:00 CET']
+  ],[
+    source('Callin.io Hackathon page','https://callin.io/hackathon'),
+    source('Developer docs','https://callin.io/developers'),
+    source('Examples on GitHub','https://github.com/Callin-io/callin-agents'),
+    source('API reference','https://support.callin.io/api-reference/introduction')
+  ],
+  'Judged on reliability on real calls (30%), technical quality & use of Callin.io API/MCP/SDKs (25%), usefulness (20%), demo completeness (15%), originality (10%). Agent must state it is an AI and only place test calls to consenting numbers.',
+  ['Register before 7 Jan 2027, 23:59 CET (solo or up to 4 members)','Read Callin.io docs & github.com/Callin-io/callin-agents before kick-off','Ship repo + ≤3 min demo video + 1-page summary + testable phone number by 10 Jan, 18:00 CET'])
 };
