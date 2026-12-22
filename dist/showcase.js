@@ -14,17 +14,18 @@ const TILES = [
 ];
 
 const STYLE = `
-.showcase{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:16px 0 22px;perspective:900px}
-.showcase-tile{position:relative;display:block;border-radius:18px;padding:18px 16px 16px;min-height:118px;color:#fff;text-decoration:none;
+.showcase{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0 22px;perspective:900px}
+.showcase-tile{position:relative;display:block;border-radius:18px;padding:20px 20px 18px;min-height:118px;color:#fff;text-decoration:none;
   background:linear-gradient(135deg,var(--from),var(--to));box-shadow:0 14px 30px -12px rgba(0,0,0,.45);
   transform-style:preserve-3d;transition:transform .18s ease,box-shadow .18s ease;will-change:transform}
 .showcase-tile:hover{box-shadow:0 22px 40px -14px rgba(0,0,0,.55)}
 .showcase-tile::after{content:"";position:absolute;inset:0;border-radius:18px;background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),rgba(255,255,255,.35),transparent 55%);pointer-events:none;opacity:0;transition:opacity .2s}
 .showcase-tile:hover::after{opacity:1}
-.showcase-icon{font-size:26px;display:block;transform:translateZ(30px);filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
-.showcase-title{display:block;margin-top:10px;font-weight:800;font-size:16px;transform:translateZ(22px)}
-.showcase-kicker{display:block;margin-top:4px;font-size:12px;opacity:.9;transform:translateZ(14px)}
+.showcase-icon{font-size:26px;display:block;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
+.showcase-title{display:block;margin-top:10px;font-weight:800;font-size:16px;}
+.showcase-kicker{display:block;margin-top:4px;font-size:12px;opacity:.9;}
 .showcase-tile:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (max-width:900px){.showcase{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion: reduce){.showcase-tile{transition:none}}
 `;
 
