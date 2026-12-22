@@ -406,6 +406,42 @@ for (const fn of quickForm.listeners.get('submit') ?? []) fn({preventDefault() {
 assert.ok(JSON.parse(localStorage.getItem('dayboard-opportunities-local-v1')).twitterLinkedin.some(x => x.title === 'Verify new opportunity'));
 
 // 6. Execute standalone map.js mount
+// 9. Recycle bin isolation across views & non-refreshing vault link
+{
+  const navHtml = await fs.readFile(path.join(dist, 'index.html'), 'utf8');
+  assert.ok(/href="\.\/vault\.html#mail"[^>]*target="_blank"|target="_blank"[^>]*href="\.\/vault\.html#mail"/.test(navHtml), 'vault.html#mail nav link must open in a new tab');
+  const textOf = n => !n ? '' : typeof n === 'string' ? n : (n.textContent || '') + (n.children || []).map(textOf).join(' ');
+  const firstHack = opp.hackathons[0];
+  assert.ok(firstHack, 'need at least one hackathon');
+  const binUid = 'hack:' + firstHack.id;
+  localStorage.setItem('dayboard-opportunities-local-v1', JSON.stringify({binIds: [binUid]}));
+  for (const fn of winListeners.get('storage') ?? []) fn({key: 'dayboard-opportunities-local-v1'});
+
+  globalThis.location.hash = '#hackathons';
+  for (const fn of winListeners.get('hashchange') ?? []) fn();
+  const hackText = textOf(idMap.get('content'));
+  assert.ok(!hackText.includes(firstHack.title), 'binned hackathon must be hidden from #hackathons');
+
+  const cc = await mod('command-center.js');
+  const briefCtx = {hackathons: opp.hackathons, profiles: (await mod('profiles.js')).profiles, local: {binIds: [binUid]}, events: () => opp.hackathons};
+  const brief = cc.buildBrief(briefCtx);
+  assert.ok(!brief.items.some(it => it.title.includes(firstHack.title)), 'binned hackathon must be hidden from command-center brief');
+
+  globalThis.location.hash = '#radar';
+  for (const fn of winListeners.get('hashchange') ?? []) fn();
+  const findClickable = n => !n || typeof n === 'string' ? [] : [
+    ...(n.listeners?.get('click')?.length ? [n] : []),
+    ...(n.children || []).flatMap(findClickable)
+  ];
+  const binChip = findClickable(idMap.get('content')).find(b => textOf(b).includes('Recycle bin'));
+  assert.ok(binChip, 'Recycle bin chip must exist on #radar');
+  binChip.listeners.get('click')[0]();
+  assert.ok(textOf(idMap.get('content')).includes(firstHack.title), 'binned hackathon must appear in #radar Recycle bin');
+
+  localStorage.setItem('dayboard-opportunities-local-v1', '{}');
+  for (const fn of winListeners.get('storage') ?? []) fn({key: 'dayboard-opportunities-local-v1'});
+}
+
 idMap.clear();
 winListeners.clear();
 rootDoc.children = [];

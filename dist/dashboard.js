@@ -53,6 +53,20 @@ function loadLocal() {
   catch { /* The public dashboard still works when local storage is unavailable. */ }
 }
 loadLocal();
+const uiStorageKey = 'dayboard-ui-v1';
+function loadUi() {
+  try {
+    const p = JSON.parse(localStorage.getItem(uiStorageKey) ?? '{}');
+    return p && typeof p === 'object' ? p : {};
+  } catch { return {}; }
+}
+const savedUi = loadUi();
+function saveUi(patch) {
+  try {
+    const cur = {...loadUi(),...patch};
+    localStorage.setItem(uiStorageKey,JSON.stringify(cur));
+  } catch { /* ignore */ }
+}
 let active = '';
 let message = '';
 
@@ -71,7 +85,7 @@ function button(text,action) {
 function link(text,href) {
   const node = element('a',text);
   node.href = href;
-  if (/^https:\/\//.test(href)) { node.target = '_blank'; node.rel = 'noopener noreferrer'; }
+  if (/^https?:\/\//.test(href)) { node.target = '_blank'; node.rel = 'noopener noreferrer'; }
   return node;
 }
 function image(src,className = 'brand-icon') {
@@ -427,7 +441,7 @@ function roundsTable(events) {
 function showHackathons(openEvent) {
   const panel = $('content');
   if (message) panel.append(element('p',message,'form-alert'));
-  const allEvents = getEvents();
+  const allEvents = getEvents().filter(row => !local.binIds.includes('hack:' + row.id));
   const groupCounts = {devpost:0,hackculture:0,college:0,custom:0};
   for (const row of allEvents) groupCounts[eventGroup(row)]++;
   const intro = element('p',
@@ -438,6 +452,7 @@ function showHackathons(openEvent) {
   const filters = element('div','','toolbar');
   const search = element('input');
   search.type = 'search';
+  search.value = savedUi.hackQ ?? '';
   search.placeholder = 'Find a hackathon…';
   search.setAttribute('aria-label','Find a hackathon');
   const select = document.createElement('select');
@@ -447,6 +462,7 @@ function showHackathons(openEvent) {
     option.value = value;
     select.append(option);
   }
+  if (savedUi.hackStatus && ['all','upcoming','review','closed'].includes(savedUi.hackStatus)) select.value = savedUi.hackStatus;
   const group = document.createElement('select');
   group.setAttribute('aria-label','Filter by source group');
   const sourceChoices = [
@@ -461,6 +477,7 @@ function showHackathons(openEvent) {
     option.value = value;
     group.append(option);
   }
+  if (savedUi.hackGroup && sourceChoices.some(([v]) => v === savedUi.hackGroup)) group.value = savedUi.hackGroup;
   let selected = allEvents.some(row=>row.id===openEvent) ? openEvent : null;
   const count = element('span','','meta');
   const devpost = link('Browse Devpost','https://devpost.com/hackathons');
@@ -508,6 +525,18 @@ function showHackathons(openEvent) {
       });
       const actions = element('div','','row-actions');
       actions.append(row.source ? link(row.sourceLabel ?? 'Event page',row.source) : document.createTextNode('—'));
+      const binBtn = button('Move to bin',() => {
+        const uid = 'hack:' + row.id;
+        local.binIds = [...new Set([...local.binIds,uid])];
+        local.futureIds = (local.futureIds ?? []).filter(id => id !== uid);
+        store();
+        const x = typeof window !== 'undefined' ? window.scrollX : 0;
+        const y = typeof window !== 'undefined' ? window.scrollY : 0;
+        render('hackathons');
+        if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') window.scrollTo(x,y);
+      },'quiet');
+      binBtn.setAttribute('aria-label','Move ' + row.title + ' to bin');
+      actions.append(binBtn);
       if (row.custom) {
         actions.append(removeButton('Remove ' + row.title,() => {
           local.customHackathons = local.customHackathons.filter(item => item.id !== row.id);
@@ -537,9 +566,9 @@ function showHackathons(openEvent) {
     }
     body.replaceChildren(grid);
   }
-  search.addEventListener('input',renderRows);
-  select.addEventListener('change',renderRows);
-  group.addEventListener('change',renderRows);
+  search.addEventListener('input',() => { saveUi({hackQ:search.value}); renderRows(); });
+  select.addEventListener('change',() => { saveUi({hackStatus:select.value}); renderRows(); });
+  group.addEventListener('change',() => { saveUi({hackGroup:group.value}); renderRows(); });
   renderRows();
   panel.append(sectionHead('Hackathons',button('Download CSV',() => csv('dayboard-hackathons.csv',[
     ['Priority','Hackathon','Platform','Next cutoff (IST)','Submission (IST)','Status','Progress','Prize pool','Tracks','Awards','Schedule','Notes','Source'],
@@ -1409,7 +1438,13 @@ function collectRadarItems(now = Date.now()) {
   );
   return items;
 }
-const radarUi = {mode:'actionable',q:''};
+const radarUi = {mode:savedUi.radarMode || 'actionable',q:savedUi.radarQ || ''};
+function preserveScroll(fn) {
+  const x = typeof window !== 'undefined' ? window.scrollX : 0;
+  const y = typeof window !== 'undefined' ? window.scrollY : 0;
+  fn();
+  if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') window.scrollTo(x,y);
+}
 function showRadar() {
   const panel = $('content');
   if (message) panel.append(element('p',message,'form-alert'));
@@ -1429,7 +1464,7 @@ function showRadar() {
     local[key] = isParked ? local[key].filter(id => id !== item.uid) : [...new Set([...local[key],item.uid])];
     local[otherKey] = (local[otherKey] ?? []).filter(id => id !== item.uid);
     store();
-    render('radar');
+    preserveScroll(() => render('radar'));
   };
   const binButton = item => {
     const isBinned = binSet.has(item.uid);
@@ -1630,12 +1665,12 @@ function showRadar() {
     }),'Nothing matches this filter. Switch chips above to view all items.'));
   }
   for (const [key,label] of chipDefs) {
-    const chip = button(label,() => { radarUi.mode = key; renderRows(); });
+    const chip = button(label,() => { radarUi.mode = key; saveUi({radarMode:key}); renderRows(); });
     chip.className = 'chip';
     chip.dataset.mode = key;
     chipBar.append(chip);
   }
-  search.addEventListener('input',() => { radarUi.q = search.value; renderRows(); });
+  search.addEventListener('input',() => { radarUi.q = search.value; saveUi({radarQ:search.value}); renderRows(); });
   const headActions = element('div','','panel-actions');
   headActions.append(viewSwitch(() => render('radar')),button('Download CSV',() => csv('dayboard-catchup-radar.csv',[
     ['Focus','Urgency','Item','Source','Deadline','Status','Link','Notes'],
@@ -2323,16 +2358,11 @@ function route() {
 }
 window.addEventListener('hashchange',()=>{
   route();
-  const [section,detail,organization,trackerPage] = location.hash.slice(1).split('/');
-  const trackerRoute = section==='open-source' && organization==='history';
-  if (!detail || (section==='open-source' && !trackerPage) || (trackerRoute && !$('content').querySelector('.event-expansion'))) {
-    requestAnimationFrame(()=>$('content').scrollIntoView({block:'start'}));
-  }
 });
 window.addEventListener('storage',event => {
   if (event.key !== storageKey && event.key !== null) return;
   loadLocal();
-  render(active);
+  preserveScroll(() => render(active));
 });
 setInterval(() => {
   if (document.hidden) return;

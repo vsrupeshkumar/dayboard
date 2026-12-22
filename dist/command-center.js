@@ -321,13 +321,30 @@ const SEARCHES = [
   ['AI subscriptions','(openai OR anthropic OR "google one" OR cursor OR grok OR "github copilot") (receipt OR invoice OR subscription)']
 ];
 
+function readBinnedIds() {
+  try {
+    const raw = JSON.parse(localStorage.getItem('dayboard-opportunities-local-v1') ?? '{}');
+    return new Set(Array.isArray(raw.binIds) ? raw.binIds : []);
+  } catch { return new Set(); }
+}
+
+function preserveScroll(fn) {
+  const x = typeof window !== 'undefined' ? window.scrollX || 0 : 0;
+  const y = typeof window !== 'undefined' ? window.scrollY || 0 : 0;
+  fn();
+  if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+    window.scrollTo(x,y);
+  }
+}
+
 // Builds the proactive queue the agent tab, notifications and the AI hand-off all share.
 export function buildBrief(ctx,now = Date.now()) {
   const map = hackMap(ctx);
+  const binned = readBinnedIds();
   const items = [];
   const day = 86400000;
   for (const row of map.rows) {
-    if (!row.open) continue;
+    if (!row.open || binned.has('hack:' + row.id)) continue;
     const reg = state.registrations[row.id]?.status ?? 'unknown';
     if (reg === 'skipping' || reg === 'submitted') continue;
     const left = row.ts - now;
@@ -508,8 +525,7 @@ export function showAgent(panel,ctx) {
   const capacitySel = select('Daily focus budget',[['2','2h / day'],['3','3h / day'],['4','4h / day'],['6','6h / day'],['8','8h / day'],['10','10h / day'],['12','12h / day']],String(state.hoursPerDay || 4),value => {
     state.hoursPerDay = Number(value) || 4;
     save();
-    panel.replaceChildren();
-    showAgent(panel,ctx);
+    preserveScroll(() => { panel.replaceChildren(); showAgent(panel,ctx); });
   });
 
   const taskForm = el('form','','cc-inline');
@@ -541,8 +557,7 @@ export function showAgent(panel,ctx) {
       createdAt:Date.now()
     });
     save();
-    panel.replaceChildren();
-    showAgent(panel,ctx);
+    preserveScroll(() => { panel.replaceChildren(); showAgent(panel,ctx); });
   });
 
   const diag = el('div','','cc-diag');
@@ -569,14 +584,12 @@ export function showAgent(panel,ctx) {
         const found = state.customTasks.find(t => t.id === item.id);
         if (found) found.done = true;
         save();
-        panel.replaceChildren();
-        showAgent(panel,ctx);
+        preserveScroll(() => { panel.replaceChildren(); showAgent(panel,ctx); });
       }));
       acts.append(btn('Remove',() => {
         state.customTasks = state.customTasks.filter(t => t.id !== item.id);
         save();
-        panel.replaceChildren();
-        showAgent(panel,ctx);
+        preserveScroll(() => { panel.replaceChildren(); showAgent(panel,ctx); });
       },'danger-quiet'));
     } else if (item.href) {
       acts.append(a(item.hrefLabel || 'Open',item.href));
@@ -606,8 +619,7 @@ export function showAgent(panel,ctx) {
         li.append(' ',btn('Remove',() => {
           state.customTasks = state.customTasks.filter(t => t.id !== d.id);
           save();
-          panel.replaceChildren();
-          showAgent(panel,ctx);
+          preserveScroll(() => { panel.replaceChildren(); showAgent(panel,ctx); });
         },'danger-quiet'));
       }
       defList.append(li);
@@ -794,8 +806,7 @@ export function showAccounts(panel,ctx) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) || state.accounts.some(acc => acc.email === value)) return;
     state.accounts.push({id:uid(),email:value,label:label.value.trim() || (value.endsWith('@gmail.com') ? 'Gmail' : value.split('@')[1])});
     save();
-    panel.replaceChildren();
-    showAccounts(panel,ctx);
+    preserveScroll(() => { panel.replaceChildren(); showAccounts(panel,ctx); });
   });
   const report = el('p','','meta');
   const accountRows = state.accounts.map(acc => {
@@ -809,8 +820,7 @@ export function showAccounts(panel,ctx) {
     actions.append(btn('Remove',() => {
       state.accounts = state.accounts.filter(item => item.id !== acc.id);
       save();
-      panel.replaceChildren();
-      showAccounts(panel,ctx);
+      preserveScroll(() => { panel.replaceChildren(); showAccounts(panel,ctx); });
     },'danger-quiet'));
     return [el('strong',acc.email),acc.label,actions];
   });
@@ -865,8 +875,7 @@ export function showAccounts(panel,ctx) {
   clientId.addEventListener('change',() => {
     state.googleClientId = clientId.value.trim();
     save();
-    panel.replaceChildren();
-    showAccounts(panel,ctx);
+    preserveScroll(() => { panel.replaceChildren(); showAccounts(panel,ctx); });
   });
 
   const vaultCard = el('div','','cc-vault-card');
@@ -878,6 +887,8 @@ export function showAccounts(panel,ctx) {
   );
   const vaultLink = el('a','Open locked Mail ID list →','cc-vault-link');
   vaultLink.href = './vault.html#mail';
+  vaultLink.target = '_blank';
+  vaultLink.rel = 'noopener';
   vaultRow.append(vaultInfo,vaultLink);
   vaultCard.append(vaultRow);
 

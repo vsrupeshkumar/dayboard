@@ -84,9 +84,31 @@ function startTicker(root) {
 }
 
 // ---- data -------------------------------------------------------------------
+function readBinnedHackathonIds() {
+  try {
+    const raw = JSON.parse(localStorage.getItem('dayboard-opportunities-local-v1') ?? '{}');
+    const bins = Array.isArray(raw.binIds) ? raw.binIds : [];
+    return new Set(bins.filter(id => typeof id === 'string' && id.startsWith('hack:')).map(id => id.slice(5)));
+  } catch { return new Set(); }
+}
+
+function moveHackathonToBin(id) {
+  try {
+    const raw = JSON.parse(localStorage.getItem('dayboard-opportunities-local-v1') ?? '{}');
+    const data = raw && typeof raw === 'object' ? raw : {};
+    const uid = 'hack:' + id;
+    const bins = Array.isArray(data.binIds) ? data.binIds : [];
+    if (!bins.includes(uid)) data.binIds = [...bins, uid];
+    if (Array.isArray(data.futureIds)) data.futureIds = data.futureIds.filter(x => x !== uid);
+    localStorage.setItem('dayboard-opportunities-local-v1', JSON.stringify(data));
+  } catch { /* ignore */ }
+}
+
 function snapshot(now = Date.now()) {
-  const events = buildEvents(hackathons);
-  const summaries = summarise(hackathons, events, eventDetails, now);
+  const binned = readBinnedHackathonIds();
+  const visible = hackathons.filter(h => !binned.has(h.id));
+  const events = buildEvents(visible);
+  const summaries = summarise(visible, events, eventDetails, now);
   return {events, summaries, byId: Object.fromEntries(summaries.map(s => [s.id, s]))};
 }
 
@@ -334,6 +356,10 @@ export function showExplore(panel) {
       save(); results.refresh();
     }, saved ? 'chip on' : 'chip', `${saved ? 'Remove' : 'Save'} ${s.title}`));
     acts.append(btn('View on calendar', () => { location.hash = `calendar/${s.id}`; }, 'ghost', `Show ${s.title} on calendar`));
+    acts.append(btn('Move to bin', () => {
+      moveHackathonToBin(s.id);
+      results.refresh();
+    }, 'ghost', `Move ${s.title} to bin`));
     c.append(acts);
     return c;
   }
