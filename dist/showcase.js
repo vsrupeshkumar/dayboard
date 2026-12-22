@@ -76,6 +76,7 @@ export function mountShowcase() {
     tiltHandler(a);
     row.append(a);
   }
-  const content = document.getElementById('content');
-  if (content) content.prepend(row);
+  const content = document.getElementById("content");
+  const anchor = document.getElementById("topics") || content;
+  anchor?.parentNode?.insertBefore(row, anchor);
 }
