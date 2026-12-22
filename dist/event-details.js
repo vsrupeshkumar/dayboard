@@ -410,5 +410,22 @@ export const eventDetails = {
     source('Problems','https://frontieror-challenge.com/problems')
   ],
   'Stage 1 (4 weekly rounds, max 5 submissions/round, 1/day Mon–Fri EST) allows manual edits to agent-generated code; Stage 2 (Feb 8–14) requires fully autonomous execution on unseen problems. Pick Main track (open-source solvers only) to compete for the $21,000 prize pool.',
-  ['Register & lock team/track before 27 Dec 2026, 23:59 EST','Read submission format docs & test a practice problem before Jan 4','Submit up to 1/day Mon–Fri EST across Rounds 1–4 (Jan 4–29)'])
+  ['Register & lock team/track before 27 Dec 2026, 23:59 EST','Read submission format docs & test a practice problem before Jan 4','Submit up to 1/day Mon–Fri EST across Rounds 1–4 (Jan 4–29)']),
+  'clickhouse-goodwork-2027':brief('4 AWS Summit trips (or $5,000 each) + $8,000+ cash & bonus prizes',['Health & care','Education','Climate & environment','Food & agriculture','Public services','Disaster response & safety'],[
+    ['Grand Prize (4 regions: NAMER, LATAM, EMEA, APAC)','Paid trip for up to 4 teammates to an AWS Summit + ClickHouse booth demo (or $5,000 cash)'],
+    ['Overall 2nd & 3rd','$2,500 (2nd) · $1,500 (3rd)'],
+    ['Bonus Tracks','$1,000 Best Postgres · $1,000 Best LibreChat · $1,000 Best ClickStack'],
+    ['Community Awards','$500 Best first-time builder · 5 × $100 Most Valuable Feedback · 10 swag boxes']
+  ],[
+    ['Applications & rolling approvals','Dec 2026 – Jan 2027 (up to 72h; apply early for AWS credits)'],
+    ['Kickoff livestream & build start','4 Jan 2027'],
+    ['Submissions close','5 Feb 2027 (public GitHub repo + demo video + write-up)'],
+    ['Judging (2 rounds)','6–19 Feb 2027'],
+    ['Winners announced','Week of 22 Feb 2027']
+  ],[
+    source('Data for Good Work site','https://globalhackathon.clickhouse.com/'),
+    source('Apply on Cerebral Valley','https://cerebralvalley.ai/events/~/e/goodwork-hackathon')
+  ],
+  'Every project must use ClickHouse + AWS + Langfuse (+ any LLM) for real non-tech end users (dev tools, coding assistants, and generic chatbots are out of scope). India competes in APAC. Need a current ClickHouse, AWS, or Langfuse account ID to apply.',
+  ['Apply on Cerebral Valley with your AWS/ClickHouse/Langfuse account ID before Jan 4','Claim AWS credits upon approval (<72h)','Pick a concrete non-tech user problem and optionally stack Postgres/LibreChat/ClickStack bonus tracks','Submit public repo, demo video, write-up, and feedback form by 5 Feb 2027'])
 };
