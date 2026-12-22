@@ -16,7 +16,7 @@ import {hiringTrackerMeta,hiringCategories,hiringHackathons} from './hiring-hack
 const sections = [
   ['radar','Catch-up radar','Urgent & today','⚡'],
   ['hackathons','Hackathons','Deadline queue','◷'],
-  ['hiring','Hiring hackathons','72 yearly India programs','💼'],
+  ['hiring','Hiring hackathons','84 yearly India programs','💼'],
   ['open-source','Open source contributions','Programs & organizations','◇'],
   ['bug-bounty','Bug bounty','Disclosure programs','◈'],
   ['study','DSA & college academics','Study notes & due dates','▤'],
@@ -2535,7 +2535,7 @@ function updateOverview() {
   const captions = {
     'radar':urgentCount + ' urgent · ' + (focusCount ? focusCount + ' focus ★' : actionableUpcoming + ' upcoming'),
     'hackathons':upcomingCount + ' upcoming · ' + currentEvents.length + ' total',
-    'hiring':(hiringHackathons.length + (local.hiringCustom?.length ?? 0)) + ' yearly programs · 53 hiring',
+    'hiring':(hiringHackathons.length + (local.hiringCustom?.length ?? 0)) + ' yearly programs · ' + hiringHackathons.filter(x => x.group === 'opportunity').length + ' hiring',
     'open-source':totalOrgs + ' orgs · ' + programs.length + ' programs',
     'bug-bounty':totalBugs + (totalBugs === 1 ? ' program' : ' programs'),
     'study':openStudy + ' active · ' + totalStudyItems + ' items',

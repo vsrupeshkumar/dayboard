@@ -1,6 +1,6 @@
 export const hiringTrackerMeta = {
   title: 'Yearly Hiring Hackathons & Student Programs (India)',
-  subtitle: '72 recurring company hackathons, diversity cohorts, and skill-building competitions in India — split into hiring-oriented opportunities (internships, PPOs, interviews) and resume/network builders.',
+  subtitle: '84 recurring company hackathons, diversity cohorts, and skill-building competitions in India — split into hiring-oriented opportunities (internships, PPOs, interviews) and resume/network builders.',
   lastUpdated: '12 December 2026',
   curator: 'Nayan Jindal (NSUT || Upcoming intern@Amazon || Prev intern@Microsoft)',
   links: [
@@ -123,5 +123,19 @@ export const hiringHackathons = [
   item(69, 'BrAINWARS', 'Resume, Skills & Network', 'general', 'Tech', ['General']),
   item(70, 'HackCellence', 'Resume, Skills & Network', 'general', 'Tech', ['General']),
   item(71, 'Moves 2026', 'Resume, Skills & Network', 'general', 'Tech', ['General']),
-  item(72, 'N.Ex.T', 'Resume, Skills & Network', 'general', 'Tech', ['General'])
+  item(72, 'N.Ex.T', 'Resume, Skills & Network', 'general', 'Tech', ['General']),
+
+  // Additional college hiring challenges (73-84)
+  item(73, 'Futureforce Accelerator Program', 'Big Tech', 'opportunity', 'Tech', ['Internship', 'PPO', 'Interview']),
+  item(74, 'Futureforce AI Challenge', 'Big Tech', 'opportunity', 'Tech', ['Internship', 'PPO', 'Interview']),
+  item(75, 'Futureforce WIT (Closed)', 'Big Tech', 'opportunity', 'Tech', ['Internship', 'Interview'], true),
+  item(76, 'Siemens CodeConnect', 'Retail, Industry and Case Competitions', 'opportunity', 'Tech', ['Internship', 'FTE', 'Interview']),
+  item(77, 'Tata Crucible Campus Quiz', 'Resume, Skills & Network', 'general', 'Non-Tech', ['General']),
+  item(78, 'TBO Voyagehack', 'Indian Startups and Product Companies', 'opportunity', 'Tech', ['Internship', 'FTE', 'Interview']),
+  item(79, 'TechM Code', 'IT Services and Consulting', 'opportunity', 'Tech', ['FTE', 'Interview']),
+  item(80, 'Texas WiSH', 'Retail, Industry and Case Competitions', 'opportunity', 'Core', ['Internship', 'PPO', 'Interview'], true),
+  item(81, 'Uber SHE++', 'Retail, Industry and Case Competitions', 'opportunity', 'Tech', ['Internship', 'Interview'], true),
+  item(82, 'Walmart Sparkplug', 'Retail, Industry and Case Competitions', 'opportunity', 'Tech', ['Internship', 'PPO', 'Interview']),
+  item(83, 'ZS Campus Beats Case Challenge', 'IT Services and Consulting', 'opportunity', 'Non-Tech', ['Internship', 'PPO', 'Interview']),
+  item(84, 'ZS Campus Beats Tech Challenge', 'IT Services and Consulting', 'opportunity', 'Tech', ['Internship', 'PPO', 'Interview'])
 ];

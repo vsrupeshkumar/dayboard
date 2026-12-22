@@ -442,13 +442,13 @@ assert.ok(JSON.parse(localStorage.getItem('dayboard-opportunities-local-v1')).tw
   for (const fn of winListeners.get('storage') ?? []) fn({key: 'dayboard-opportunities-local-v1'});
 
   const hiringMod = await mod('hiring-hackathons.js');
-  assert.equal(hiringMod.hiringHackathons.length, 72, 'must include all 72 yearly India hiring hackathons and programs');
-  assert.equal(hiringMod.hiringHackathons.filter(x => x.group === 'opportunity').length, 53, '53 opportunity programs');
-  assert.equal(hiringMod.hiringHackathons.filter(x => x.group === 'general').length, 19, '19 general programs');
+  assert.equal(hiringMod.hiringHackathons.length, 84, 'must include all 84 yearly India hiring hackathons and programs');
+  assert.equal(hiringMod.hiringHackathons.filter(x => x.group === 'opportunity').length, 64, '64 opportunity programs');
+  assert.equal(hiringMod.hiringHackathons.filter(x => x.group === 'general').length, 20, '20 general programs');
   globalThis.location.hash = '#hiring';
   for (const fn of winListeners.get('hashchange') ?? []) fn();
   const hiringText = textOf(idMap.get('content'));
-  assert.ok(hiringText.includes('Amazon HackOn') && hiringText.includes('N.Ex.T') && hiringText.includes('Nayan Jindal'), '#hiring must render all programs and tracker guide');
+  assert.ok(hiringText.includes('Amazon HackOn') && hiringText.includes('N.Ex.T') && hiringText.includes('ZS Campus Beats Tech Challenge') && hiringText.includes('Nayan Jindal'), '#hiring must render all programs and tracker guide');
 }
 
 idMap.clear();
