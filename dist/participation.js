@@ -15,6 +15,11 @@ export const participation = {
     note:'Solo entries are not allowed. Form the team before 25 Dec 2026.',
     source:'https://unstop.com/competitions/crp-ideationx-30-sbi-life-1826000'
   },
+  'next-mile-challenge': {
+    text:'Individuals or teams of 1–4 · UG/PG Engineering & Management', min:1, max:4,
+    note:'Offline finale at IIT Madras Campus, Chennai (5–7 Feb 2027).',
+    source:'https://unstop.com/competitions/the-next-mile-challenge-e-cell-iit-madras-x-iitm-fedex-smart-center-1868699'
+  },
   'road-safety-2027': {
     text:'Team of 1–4 members', min:1, max:4,
     source:'https://d8it4huxumps7.cloudfront.net/uploads/submissions_case/6b1a6a2a00aba_online_hackathon_submission_guidelines_1.pdf'

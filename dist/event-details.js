@@ -96,6 +96,18 @@ export const eventDetails = {
   ],
   'Pick one way to make life insurance easier for Gen Z to understand and buy. Show a feasible, practical solution with clear impact in a two-minute video or two slides.',
   ['Form a team of 2–4 members before 25 Dec 2026','Submit the idea screening (2-minute video or 2 slides) by 27 Dec 2026','Register on Unstop; the internal interest form does not replace it']),
+  'next-mile-challenge':brief('₹1,00,000 cash prize pool + certificates',['Logistics & supply chain innovation','Quizzes & problem-solving','Functional prototypes & scalable systems'],[
+    ['1st Position','₹50,000 cash + Certificate'],['2nd Position','₹30,000 cash + Certificate'],['3rd Position','₹20,000 cash + Certificate'],['Round 3 qualifiers','Participation / Appreciation Certificate']
+  ],[
+    ['Round 1 · Preliminary Quiz','18 Dec 2026, 6:00 PM IST – 3 Jan 2027, 6:00 PM IST'],
+    ['Round 2 · Problem Breakdown (3 slides)','4 Jan 2027, 12:00 AM IST – 14 Jan 2027, 11:59 PM IST'],
+    ['Round 3 · Build & In-depth Analysis (7–8 slides)','16 Jan 2027, 12:00 AM IST – 26 Jan 2027, 11:59 PM IST'],
+    ['Round 4 · Offline Presentation (IIT Madras Campus)','5 Feb 2027, 9:00 AM IST – 7 Feb 2027, 5:00 PM IST']
+  ],[
+    source('Official competition (Unstop)','https://unstop.com/competitions/the-next-mile-challenge-e-cell-iit-madras-x-iitm-fedex-smart-center-1868699')
+  ],
+  'FedEx Buildathon by E-Cell IIT Madras × IITM FedEx SMART Center. Clear the Round 1 online quiz by 3 Jan 2027, submit a sharp 3-slide Problem Breakdown (excluding cover/appendix) by 14 Jan, then build a working prototype + 7–8 slide deck by 26 Jan for the in-person IIT Madras finale (5–7 Feb).',
+  ['Register on Unstop and complete Round 1 Quiz before 3 Jan 2027, 6:00 PM IST','Keep Round 2 strictly to 3 slides (cover + appendix excluded) with hyperlinks in the appendix','Build a functional logistics/supply-chain prototype for Round 3 (7–8 slides) by 26 Jan 2027']),
   'road-safety-2027':brief('₹6,00,000 total prize pool (₹2,00,000 for each of 3 themes)',['Safer speeds on rural roads and highways','Two further themes (see the brief)'],[
     ['1st prize per theme','₹1,00,000'],['2nd prize per theme','₹60,000'],['3rd prize per theme','₹40,000']
   ],[['Submission window','9 Dec 2026, 1:00 PM IST → 20 Dec 2026, 11:59 PM IST'],['Results','Not stated on the listing']],[

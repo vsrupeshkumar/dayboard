@@ -17,6 +17,7 @@ export const hackathonAliases = {
   climate:['climate tech incubator'],
   'foss-hack-2027':['foss hack 2027','fosshack 2027','fosshack','foss-hack-2027','foss hack','foss united'],
   'sbi-ideationx-3':['sbi life ideationx','sbi life ideationx 3.0','ideationx 3.0','ideationx','sbi-life-ideationx-3','sbi ideationx'],
+  'next-mile-challenge':['the next mile challenge','next mile challenge','next-mile-challenge','fedex buildathon','iitm fedex','fedex smart center'],
   'road-safety-2027':['road safety hackathon','road safety hackathon 2027','road-safety-hackathon-2027','road safety innovation challenge'],
   nightshift:['nightshift','night shift hackathon','wemakedevs night shift','night-shift-hackathon'],
   hackz:['hackz','hackz26'],
