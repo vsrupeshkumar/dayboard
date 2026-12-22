@@ -457,5 +457,20 @@ export const eventDetails = {
     source('Future AGI GitHub','https://github.com/future-agi/future-agi')
   ],
   'Must use Future AGI (Simulate, Evaluate, Guard, Observe, Optimize) to measurably reduce agent hallucinations and prove reliability. Pick one of the 6 enterprise/agent problem statements and show before/after eval scores.',
-  ['Register on Geek Room Spaces before 31 Dec 2026, 11:59 PM IST (solo or up to 4)','Read the participant guide PDF & instrument your agent with Future AGI evals/guards','Submit project before 7 Jan 2027, 11:59 PM IST for Round 1 mentoring (9–10 Jan)'])
+  ['Register on Geek Room Spaces before 31 Dec 2026, 11:59 PM IST (solo or up to 4)','Read the participant guide PDF & instrument your agent with Future AGI evals/guards','Submit project before 7 Jan 2027, 11:59 PM IST for Round 1 mentoring (9–10 Jan)']),
+  'graft-hacks':brief('US$1,000 prize pool + certificates',['AI Agents & MCP Hosting','Polyglot Apps (Python/.NET/Java/Node/Go/C++)','Modular Systems (Zero Glue Code)'],[
+    ['Prize Pool','$1,000 shared by winning teams'],['Working Submissions','Certificates for every team that submits a working project']
+  ],[
+    ['Registrations','15 Dec 2026 – 15 Jan 2027, 11:59 PM IST'],
+    ['Build phase & submission','15–31 Jan 2027, 11:59 PM IST'],
+    ['Round 1 · Mentoring & elimination','20 Feb 2027'],
+    ['Final round · Live demo & winners','27 Feb 2027']
+  ],[
+    source('Graft Hacks (Spaces)','https://spaces.geekroom.co.in/hackathons/graft-hacks'),
+    source('Graftcode','https://graftcode.com/'),
+    source('Graftcode GitHub','https://github.com/grft-dev'),
+    source('Graftcode Discord','https://discord.gg/2tWb3BAE36')
+  ],
+  'Projects must use Graftcode (./gg gateway + strongly typed generated grafts across services/languages, or built-in MCP hosting) to eliminate REST/gRPC/DTO glue code. Combine Python, Node.js, Go, Java, .NET, or C++ modules cleanly.',
+  ['Register on Geek Room Spaces before 15 Jan 2027, 11:59 PM IST (solo or up to 4)','Try Graftcode gateway & MCP hosting ahead of Jan 15 kickoff','Submit working polyglot/agent project before 31 Jan 2027, 11:59 PM IST'])
 };

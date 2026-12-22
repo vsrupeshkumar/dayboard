@@ -46,7 +46,8 @@ export const hackathonAliases = {
   'frontieror-2027':['frontieror','frontieror challenge','agentic operations research','frontieror-2027'],
   'clickhouse-goodwork-2027':['data for good work','clickhouse hackathon','goodwork hackathon','clickhouse aws langfuse','globalhackathon clickhouse'],
   'retro-open-s1':['retro open','the retro open','retrotrading','retro season 1','retro-open'],
-  'future-agi-hacks':['future agi','future agi hacks','geek room future agi','future-agi-hacks']
+  'future-agi-hacks':['future agi','future agi hacks','geek room future agi','future-agi-hacks'],
+  'graft-hacks':['graft hacks','graftcode','geek room graft','graft-hacks']
 };
 
 export const normalizeText = value => String(value ?? '')
