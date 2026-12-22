@@ -171,6 +171,32 @@ export const eventDetails = {
   ],
   'State-level language model & dataset challenge by UPDESCO (Govt of UP) and Digital India BHASHINI. Propose a concrete linguistic data-collection plan, consent/metadata pipeline, and ASR/TTS/MT/OCR fine-tuning roadmap for Bhojpuri, Braj, Bundelkhandi, or Awadhi focused on governance & public service delivery.',
   ['Submit registration & technical proposal before 27 Dec 2026','Include dataset licensing, native-speaker validation, and ASR/TTS/MT/OCR baseline plan','Prepare monolingual & parallel corpora curation pipeline for Stage 3']),
+  'bhashini-sangath':brief('₹50 Lakh prize pool',['Multilingual Voice-First Mobile App (Sangath)','Digital Governance & Social Welfare','BHASHINI ASR, MT & TTS'],[
+    ['Total Prize Pool','₹50,00,000 across winning teams']
+  ],[
+    ['Registration & Proposal Submission','17 Dec – 27 Dec 2026'],
+    ['Stage 1 · Application & Initial Screening','28–31 Dec 2026'],
+    ['Stage 2 · Prototype Development & Evaluation','4–29 Jan 2027'],
+    ['Interim Evaluation & Shortlisting','1 & 3 Feb 2027'],
+    ['Stage 3 · Refinement & Grand Finale','4–22 Feb 2027 (Final 19 & 22 Feb)']
+  ],[
+    source('Senior Citizen Digital Innovation Challenge (BHASHINI)','https://bhashini.gov.in/sahyogi/hackathon/senior-citizen-digital-innovation-challenge')
+  ],
+  'Design and build Sangath — a simple, voice-first multilingual mobile companion for senior citizens to discover schemes, pensions, healthcare, grievance redressal, and emergency caregiver check-ins using BHASHINI speech & translation APIs.',
+  ['Submit registration & solution proposal before 27 Dec 2026','Integrate BHASHINI ASR, Machine Translation & TTS for natural regional voice navigation','Include accessible senior-friendly UX, emergency SOS flow, and caregiver check-ins']),
+  'bhashini-railway-safety':brief('₹50 Lakh INR prize pool',['Railway Safety & Digital Governance','BHASHINI ASR + Speaker Diarisation (SM/GK)','Deterministic Protocol & PN Rule Engine'],[
+    ['Total Prize Pool','₹50,00,000 INR + consideration for Railway pilot integration']
+  ],[
+    ['Registration & Proposal Submission','17 Dec – 27 Dec 2026'],
+    ['Stage 1 · Application & Initial Screening','28–31 Dec 2026'],
+    ['Stage 2 · Prototype Development & Evaluation','4–29 Jan 2027'],
+    ['Interim Evaluation & Shortlisting','1 & 3 Feb 2027'],
+    ['Stage 3 · Refinement & Grand Finale','4–22 Feb 2027 (Final 19 & 22 Feb)']
+  ],[
+    source('Safety Innovation Challenge (BHASHINI)','https://bhashini.gov.in/sahyogi/hackathon/safety-innovation-challenge')
+  ],
+  'Build an auditable decision-support layer for ~3,000 non-interlocked railway level crossings: combine BHASHINI ASR + noisy voice-logger speaker diarisation (Station Master vs Gate Keeper) + a deterministic rule engine extracting LC Gate No., Train No., UP/DN direction, and Master/Gate PNs with timestamped audio links (never auto-flagging low-confidence transcripts).',
+  ['Submit registration & architecture/security proposal before 27 Dec 2026','Design SM/GK speaker diarisation + Gate–Train–Direction deterministic PN correlation engine','Keep every exception linked to timestamped audio evidence and confidence thresholds']),
   'road-safety-2027':brief('₹6,00,000 total prize pool (₹2,00,000 for each of 3 themes)',['Safer speeds on rural roads and highways','Two further themes (see the brief)'],[
     ['1st prize per theme','₹1,00,000'],['2nd prize per theme','₹60,000'],['3rd prize per theme','₹40,000']
   ],[['Submission window','9 Dec 2026, 1:00 PM IST → 20 Dec 2026, 11:59 PM IST'],['Results','Not stated on the listing']],[
