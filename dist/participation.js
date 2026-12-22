@@ -50,6 +50,11 @@ export const participation = {
     note:'Registered on 13 Dec 2026 (1/5). Open to any discipline in any India-based college.',
     source:'https://unstop.com/competitions/ey-techathon-70-ey-1839992'
   },
+  'forge-2027': {
+    text:'Individuals or teams of 1–4', min:1, max:4,
+    note:'Hosted by Great Lakes Institute of Management on HackerEarth.',
+    source:'https://www.hackerearth.com/challenges/hackathon/'
+  },
   'road-safety-2027': {
     text:'Team of 1–4 members', min:1, max:4,
     source:'https://d8it4huxumps7.cloudfront.net/uploads/submissions_case/6b1a6a2a00aba_online_hackathon_submission_guidelines_1.pdf'

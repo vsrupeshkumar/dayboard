@@ -37,7 +37,8 @@ export const hackathonAliases = {
   'tn-police':['tn police hackathon','tamil nadu police hackathon'],
   contextcon:['contextcon','remember everything'],
   'ey-techathon':['ey techathon','techathon 7','ai for a billion voices'],
-  'zoho-dev':['zoho developer hackathon','zoho hackathon','zoho developer community hackathon','zohotshot']
+  'zoho-dev':['zoho developer hackathon','zoho hackathon','zoho developer community hackathon','zohotshot'],
+  'forge-2027':['forge 2027','forge-2027','great lakes forge','sarvam ai forge']
 };
 
 export const normalizeText = value => String(value ?? '')

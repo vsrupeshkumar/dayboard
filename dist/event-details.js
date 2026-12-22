@@ -267,6 +267,21 @@ export const eventDetails = {
   [['Build opens','7 Nov 2026'],['Submission cutoff','17 Jan 2027, 11:59 p.m. PST'],['Judging','18–24 Jan 2027'],['Final demo day','To be announced']],[],
   'Built around YugabyteDB + Meko long-term context memory: solve the "retrieval quality paradox" with multi-session episodic/semantic memory across Coding Agents or Fraud Detection, targeting both Grand Prize ($4k) and Best Shared Memory ($1k).',
   ['Integrate Meko shared memory persistence end-to-end','Show before/after retrieval accuracy over long multi-session chats','Benchmark memory recall across agents before Jan 17']),
+  'forge-2027':brief('₹5,00,000 total prize pool',[
+    '1. Voice-first Multilingual Support (Sarvam AI)','2. Vernacular Field Sales Copilot','3. Document Intelligence for Regulated Work (Sarvam Vision)',
+    '4. AI Tutor for Working Professionals','5. Cost-aware Back-office AI Agents','6. Open Innovation'
+  ],[
+    ['1st Prize','₹2,00,000'],['2nd Prize','₹1,50,000'],['3rd Prize','₹1,00,000'],['4th Prize','₹25,000'],['5th Prize','₹25,000']
+  ],[
+    ['Phase 1 · Ideation Submission','16 Dec 2026 – 29 Jan 2027, 6:00 PM–11:59 PM IST'],
+    ['Phase 2 · Working Prototype + 3–5m Video + Repo','5 Feb – 14 Feb 2027, 6:00 PM–11:59 PM IST'],
+    ['Grand Finale · Top 50 Live Pitch','To be announced']
+  ],[
+    source('HackerEarth Hackathons','https://www.hackerearth.com/challenges/hackathon/'),
+    source('Team formation guide','https://help.hackerearth.com/forming-teams')
+  ],
+  'Every track requires real Sarvam AI usage (STT/LLM/TTS/Translation or Sarvam Vision Document AI) plus measured cost per unit/call/document, latency, and ROI unit economics. Round 1 weights Technical Feasibility (35%) + Impact (30%); Round 2 weights Working Prototype (30%) + Sarvam AI (20%).',
+  ['Pick Track 1 (Voice Support) or Track 5 (Cost-aware Agents) to reuse existing voice/agent pipelines','Include compute/latency/cost-per-unit estimates & pricing model in Phase 1 before 29 Jan 2027','Ship live prototype + 3–5m demo video + GitHub repo + unit-economics brief by 14 Feb 2027']),
   'ey-techathon':brief('₹5,00,000 cash pool + PPIs + People’s Choice Award',['Mission 1: AI for every citizen','Mission 2: AI for every worker','Mission 3: AI for every business'],[
     ['First prize','₹3,00,000'],['Second prize','₹2,00,000'],['National finalists','Possible EY pre-placement interviews + People’s Choice vote']
   ],[
