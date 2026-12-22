@@ -42,7 +42,8 @@ export const hackathonAliases = {
   'sarvam-year-end':['sarvam year-end','sarvam year end','sarvam-year-end','bulbul v4 pro','sarvam hackathon'],
   'greenscape-geoai':['greenscape','dsn geoai','geoai vegetation','dsn-geoai-challenge','data science nigeria geoai'],
   'callin-io-jan-2027':['callin','callin.io','callin hackathon','callin-io','callin agents'],
-  'mdc-speaking-fast-slow':['speaking fast and slow','mozilla data collective','mdc speech','speaking-fast-and-slow']
+  'mdc-speaking-fast-slow':['speaking fast and slow','mozilla data collective','mdc speech','speaking-fast-and-slow'],
+  'frontieror-2027':['frontieror','frontieror challenge','agentic operations research','frontieror-2027']
 };
 
 export const normalizeText = value => String(value ?? '')

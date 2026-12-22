@@ -393,5 +393,22 @@ export const eventDetails = {
     source('Leaderboard','https://competitions.mozilladatacollective.com/competitions/6/speaking-fast-and-slow/leaderboard/')
   ],
   'Leaderboard ranks by speaker similarity + naturalness; finalists are judged by listening on naturalness, clarity, voice match, and suitability for language learners. Only publicly available weights run locally are allowed (no third-party hosted APIs); any external dataset must be published on MDC before Jan 19.',
-  ['Click Compete! and download the 1,000-sentence dev/test data','Build a local-only speech rate conversion pipeline (~1.7x duration)','Ensure any external dataset used is uploaded/published on MDC','Select final submission checkbox before 19 Jan 2027, 23:59 UTC'])
+  ['Click Compete! and download the 1,000-sentence dev/test data','Build a local-only speech rate conversion pipeline (~1.7x duration)','Ensure any external dataset used is uploaded/published on MDC','Select final submission checkbox before 19 Jan 2027, 23:59 UTC']),
+  'frontieror-2027':brief('US$21,000 cash + MIT seminar talk invite (top 3)',['Main track (OSS sandbox: 2 vCPU / 4 GB RAM, network off)','Self-hosted track (own infra, any solver)','6 categories · 5 formulations'],[
+    ['1st Place (Main track)','$10,000'],['2nd Place (Main track)','$5,000'],['3rd–6th Merit Awards (Main track)','4 × $1,500'],['Special Awards','Best New Problem / Instance & Best Write-Up'],['Top 3 Overall','Invited talk at an MIT seminar']
+  ],[
+    ['Registration & team lock','27 Dec 2026, 23:59 EST'],
+    ['Stage 1 · Round 1 (10 problems)','4–8 Jan 2027 (Mon 00:00 – Fri 23:59 EST)'],
+    ['Stage 1 · Round 2 (10 problems)','11–15 Jan 2027'],
+    ['Stage 1 · Round 3 (10 problems)','18–22 Jan 2027'],
+    ['Stage 1 · Round 4 (10 problems)','25–29 Jan 2027'],
+    ['Stage 2 · Autonomous Final','8–14 Feb 2027 (detailed rules 1 Feb)']
+  ],[
+    source('FrontierOR Challenge','https://frontieror-challenge.com/'),
+    source('Getting started','https://frontieror-challenge.com/getting-started'),
+    source('Submission format docs','https://frontieror-challenge.com/docs/main/submission-format'),
+    source('Problems','https://frontieror-challenge.com/problems')
+  ],
+  'Stage 1 (4 weekly rounds, max 5 submissions/round, 1/day Mon–Fri EST) allows manual edits to agent-generated code; Stage 2 (Feb 8–14) requires fully autonomous execution on unseen problems. Pick Main track (open-source solvers only) to compete for the $21,000 prize pool.',
+  ['Register & lock team/track before 27 Dec 2026, 23:59 EST','Read submission format docs & test a practice problem before Jan 4','Submit up to 1/day Mon–Fri EST across Rounds 1–4 (Jan 4–29)'])
 };
