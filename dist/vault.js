@@ -138,20 +138,32 @@ async function mergeSeededMailIds(secret) {
   try {
     const seeded = await unlockVault(secret, SEEDED_VAULT);
     const seedMails = normalizeData(seeded.data).mailIds;
-    const existing = new Set(data.mailIds.map(m => m.email.toLowerCase()));
-    let added = 0;
+    const byEmail = new Map(data.mailIds.map(m => [m.email.toLowerCase(), m]));
+    let changed = 0;
     for (const item of seedMails) {
       const email = String(item.email || '').trim().toLowerCase();
-      if (!email || existing.has(email)) continue;
-      existing.add(email);
-      data.mailIds.push({...item, id: crypto.randomUUID()});
-      added++;
+      if (!email) continue;
+      const cur = byEmail.get(email);
+      if (!cur) {
+        const created = {...item, id: crypto.randomUUID()};
+        data.mailIds.push(created);
+        byEmail.set(email, created);
+        changed++;
+      } else {
+        if (!cur.label && item.label) { cur.label = item.label; changed++; }
+        if (!cur.note && item.note) { cur.note = item.note; changed++; }
+        if ((!cur.category || cur.category === 'personal') && item.category && item.category !== 'personal') {
+          cur.category = item.category;
+          changed++;
+        }
+      }
     }
-    if (added) {
+    if (changed) {
       record = await saveVault(record, key, data);
       persist();
     }
-    return added;
+    localStorage.setItem(SEED_V_KEY, String(SEED_VERSION));
+    return changed;
   } catch {
     return -1;
   }
@@ -178,7 +190,8 @@ async function submitLock(e) {
         const unlocked = await unlockVault(secret, record);
         data = normalizeData(unlocked.data);
         key = unlocked.key;
-        if (localStorage.getItem(STORE) && !data.mailIds.length) {
+        const savedSeedV = Number(localStorage.getItem(SEED_V_KEY) || 1);
+        if (localStorage.getItem(STORE) && (!data.mailIds.length || savedSeedV < SEED_VERSION)) {
           await mergeSeededMailIds(secret);
         }
       } catch {

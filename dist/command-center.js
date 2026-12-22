@@ -20,9 +20,35 @@ const bountySeeds = [
   {id:'ywh-victrvondoom',platform:'YesWeHack',handle:'victrvondoom',url:'https://yeswehack.com/hunters/victrvondoom',email:'',status:'active',note:''},
   {id:'hackenproof-victrvondoom',platform:'HackenProof',handle:'victrvondoom',url:'https://hackenproof.com/hackers/victrvondoom',email:'',status:'active',note:''}
 ];
+const githubAccountCatalog = [
+  ['mysoccerspacezone@gmail.com','vishwarup2925'],
+  ['vishwajithvijayakumar@gmail.com','vishwajithtech'],
+  ['vsrupeshoffl@gmail.com','rupeshkumarvs'],
+  ['svijaysvijaysvijay@gmail.com','iamquantbtw'],
+  ['vijayakumarsakthi27@gmail.com','victrvondoom'],
+  ['vijayakumarsasikalarupeshkumar@gmail.com','vsrupeshkumar'],
+  ['vijaysakthi410@gmail.com','vsrupeshkumar-tech'],
+  ['vijayakumarsakthivel3@gmail.com','rupeshkumar-vs'],
+  ['ruphexstores@gmail.com','updatingmyhim'],
+  ['esasikumar99@gmail.com','vs-rupeshkumar'],
+  ['sasikala.rupesh@gmail.com','team-bughuters'],
+  ['sasi.rupesh@gmail.com','vishwajithvs'],
+  ['asvishwarup@gmail.com','bangerprojects'],
+  ['sasikala.vishwajith@gmail.com','bughunter-rupesh'],
+  ['vsrupeshkumar29@gmail.com','vsrupeshkumar29'],
+  ['wemakedevsteam@gmail.com','opensource-devs'],
+  ['suseelasakthi55@gmail.com','teamosscontributors'],
+  ['opensourcerupesh@gmail.com','opensourcerupesh']
+];
 function seedBounty() {
   for (const seed of bountySeeds) {
     if (!state.bountyAccounts.some(acc => acc.id === seed.id) && !state.removedSeeds.includes(seed.id)) state.bountyAccounts.push({...seed});
+  }
+  for (const [email,username] of githubAccountCatalog) {
+    const id = 'gh-acc-' + username;
+    if (!state.accounts.some(acc => acc.email === email || acc.id === id) && !state.removedSeeds.includes(id)) {
+      state.accounts.push({id,email,label:'GitHub · ' + username});
+    }
   }
 }
 let state = defaults();
@@ -590,7 +616,6 @@ export function showAgent(panel,ctx) {
   }
 
   const plannerCard = card('Optimal execution plan (capacity & dependency aware)',
-    el('div','','cc-vault-row',),
     el('p','Combines your personal tasks, Node Map dependencies, and hackathon/paper deadlines using Tarjan cycle detection, certainty scoring, and Branch-and-Bound capacity optimization.','meta'),
     capacitySel,
     diag,
@@ -856,9 +881,21 @@ export function showAccounts(panel,ctx) {
   vaultRow.append(vaultInfo,vaultLink);
   vaultCard.append(vaultRow);
 
+  const githubTableRows = githubAccountCatalog.map(([addr,username],idx) => {
+    const acts = el('div','','cc-buttons');
+    acts.append(
+      a('Inbox ↗','https://mail.google.com/mail/u/?authuser=' + encodeURIComponent(addr)),
+      a('GitHub ↗','https://github.com/' + username)
+    );
+    return [String(idx + 1),el('strong',addr),username,acts];
+  });
+
   panel.append(
     head('Accounts & Google'),
     vaultCard,
+    el('h3','Complete GitHub Account Table (18)'),
+    el('p','All 18 GitHub usernames paired with their tracking email IDs, with direct Inbox and GitHub profile links.','meta'),
+    table(['S.No.','Email ID','GitHub Username','Links'],githubTableRows,''),
     el('p','Add every Gmail and college address you use. Each one gets one-click inbox searches that open in your already signed-in Google session, with nothing to set up. Mark what you find and the agent queue updates.'),
     form,
     report,

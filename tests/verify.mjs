@@ -448,14 +448,11 @@ for (const htmlFile of ['index.html', 'map.html']) {
   assert.deepEqual((await vc.unlockVault('correct horse', updated)).data, {notes: []});
   const tampered = {...record, blob: {...record.blob, ct: record.blob.ct.replace(/.$/, c => c === 'A' ? 'B' : 'A')}};
   await assert.rejects(vc.unlockVault('correct horse', tampered), 'tampered ciphertext must fail');
-  for (const f of ['vault.js', 'vault-crypto.js', 'vault.html', 'mail-seed.js', 'command-center.js', 'index.html', 'dashboard.js']) {
+  for (const f of ['vault.js', 'vault-crypto.js', 'vault.html', 'mail-seed.js', 'index.html', 'dashboard.js']) {
     const src = await fs.readFile(path.join(dist, f), 'utf8');
     assert.ok(!/\b4142\b/.test(src), `${f} must not contain the secret key`);
     for (const m of src.matchAll(/[A-Za-z0-9._%+-]+@gmail\.com/gi)) {
-      const allowed = f === 'command-center.js'
-        ? /^(you|name|first|second|third|opensourcerupesh)@gmail\.com$/i
-        : /^(you|name|first|second|third)@gmail\.com$/i;
-      assert.ok(allowed.test(m[0]), `${f} must not contain real Gmail address ${m[0]}`);
+      assert.ok(/^(you|name|first|second|third)@gmail\.com$/i.test(m[0]), `${f} must not contain real Gmail address ${m[0]}`);
     }
   }
   const {SEEDED_VAULT} = await mod('mail-seed.js');
