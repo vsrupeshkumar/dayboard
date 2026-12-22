@@ -25,6 +25,11 @@ export const participation = {
     note:'All team members must be from the same institute and all must attempt the Online Assessment.',
     source:'https://unstop.com/competitions/crp-hero-campus-challenge-season-11-e-track-hero-campus-challenge-season-11-hero-motocorp-limited-1847518'
   },
+  'csic-2': {
+    text:'Teams of 1–3 · Indian citizens · B.Tech/M.Tech & startups (age ≤ 26)', min:1, max:3,
+    note:'Students in a recognized college/university or early-stage cybersecurity startups.',
+    source:'https://www.dsci.in/content/cyber-security-innovation-challenge-2.0'
+  },
   'road-safety-2027': {
     text:'Team of 1–4 members', min:1, max:4,
     source:'https://d8it4huxumps7.cloudfront.net/uploads/submissions_case/6b1a6a2a00aba_online_hackathon_submission_guidelines_1.pdf'

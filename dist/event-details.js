@@ -123,6 +123,26 @@ export const eventDetails = {
   ],
   'Every member of your 1–3 person same-institute team MUST individually complete the 20-question Online Assessment (timed per question, no backtracking) before 27 Jan 6 AM IST or the team score is void. Prepare a feasible, data-backed Hero MotoCorp mobility/tech scenario for Round 2 AI Connect (leader gets 1 attempt) and Semi-Final (≤10 slides).',
   ['Register a 1–3 member same-institute E-School team before 26 Jan 2027, 11:59 PM IST','Ensure ALL team members complete the Round 1 Online Assessment before 27 Jan 2027, 6:00 AM IST','Attempt Round 2 AI Connect early (only 1 attempt for team leader) and keep Semi-Final deck ≤10 slides / 20 MB']),
+  'csic-2':brief('INR 51 Lakhs total prize pool (cash, seed money, IP support & subscriptions)',[
+    'PS-01 Computer & Network Security','PS-02 Mobile Device Security','PS-03 Systems & Software Security','PS-04 Hardware Security','PS-05 Security in Futuristic Technologies',
+    'PS-06 Cryptography','PS-07 Distributed Wireless Networks','PS-08 Cyber Forensics','PS-09 Governance, Operations & Privacy','PS-10 Fintech Security'
+  ],[
+    ['1st Prize','₹5,00,000'],['2nd Prize','₹3,50,000'],['3rd Prize','₹2,50,000'],
+    ['10 Domain Winners','₹1,00,000 each (₹10L total)'],['Women in Cyber Award','₹1,50,000'],
+    ['Stage 3 Seed Money','₹30,000 each to 50 teams (₹15L)'],['IP & Patent Support','₹2,00,000 for top 3 teams'],['Subscriptions','LinkedIn Premium, Claude Pro, GitHub (₹6.53L pool)']
+  ],[
+    ['Stage 1 · Idea Submission','Register on IVP Portal & pick 1 problem statement'],
+    ['Stage 2 · MVP','Build working Minimum Viable Product with mentorship'],
+    ['Stage 3 · Beta & Grand Finale','50 teams receive seed money for Beta & national finale']
+  ],[
+    source('CSIC 2.0 official page (DSCI)','https://www.dsci.in/content/cyber-security-innovation-challenge-2.0'),
+    source('IVP Registration Portal','https://ivp.isea.app/'),
+    source('CSIC 2.0 Rule Book (PDF)','https://www.dsci.in/files/content/documents/2026/CSIC_2.0-Rule-Book.pdf'),
+    source('CSIC 2.0 Brochure (PDF)','https://www.dsci.in/files/content/documents/2026/CSIC_2.0_Brochure.pdf'),
+    source('CSIC 2.0 FAQs (PDF)','https://www.dsci.in/files/content/documents/2026/CSIC-2.0-FAQs.pdf')
+  ],
+  'Pick a high-leverage problem statement from PS-01/PS-03/PS-05/PS-10 (Systems, Network, Futuristic Tech, or Fintech Security) where you can ship a deployable, BFSI/telecom/healthcare-ready prototype. Top 50 Stage 3 teams get ₹30,000 seed money each plus IP/patent support for top 3.',
+  ['Register your 1–3 member team on the IVP Portal (ivp.isea.app)','Select 1 problem statement from the 10 DSCI PDFs and read the Rule Book','Submit Stage 1 Idea and build toward Stage 2 MVP & Stage 3 Beta']),
   'road-safety-2027':brief('₹6,00,000 total prize pool (₹2,00,000 for each of 3 themes)',['Safer speeds on rural roads and highways','Two further themes (see the brief)'],[
     ['1st prize per theme','₹1,00,000'],['2nd prize per theme','₹60,000'],['3rd prize per theme','₹40,000']
   ],[['Submission window','9 Dec 2026, 1:00 PM IST → 20 Dec 2026, 11:59 PM IST'],['Results','Not stated on the listing']],[
