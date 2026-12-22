@@ -205,7 +205,7 @@ for (const item of opp.twitterLinkedinPrograms) {
     for (const s of item.sources) assert.match(s.url, /^https:\/\//);
   }
 }
-assert.equal(opp.nicheProPrograms.length, 16);
+assert.equal(opp.nicheProPrograms.length, 17);
 for (const item of opp.nicheProPrograms) {
   assert.ok(item.checked && item.sources?.length >= 1, `Missing evidence on niche ${item.id}`);
   assert.ok(item.strategy?.length > 15, `Missing strategy on niche ${item.id}`);
