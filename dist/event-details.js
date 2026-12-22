@@ -472,5 +472,16 @@ export const eventDetails = {
     source('Graftcode Discord','https://discord.gg/2tWb3BAE36')
   ],
   'Projects must use Graftcode (./gg gateway + strongly typed generated grafts across services/languages, or built-in MCP hosting) to eliminate REST/gRPC/DTO glue code. Combine Python, Node.js, Go, Java, .NET, or C++ modules cleanly.',
-  ['Register on Geek Room Spaces before 15 Jan 2027, 11:59 PM IST (solo or up to 4)','Try Graftcode gateway & MCP hosting ahead of Jan 15 kickoff','Submit working polyglot/agent project before 31 Jan 2027, 11:59 PM IST'])
+  ['Register on Geek Room Spaces before 15 Jan 2027, 11:59 PM IST (solo or up to 4)','Try Graftcode gateway & MCP hosting ahead of Jan 15 kickoff','Submit working polyglot/agent project before 31 Jan 2027, 11:59 PM IST']),
+  'mathworks-gsc-2026':brief('US$5,000 cash + certificates & LinkedIn recommendations',['Autonomous vehicles','Robotics','Drones','Sustainability & renewable energy','Wireless communication'],[
+    ['First Place','$2,000 USD'],['Second Place','$1,500 USD'],['Regional Winners (APAC, AMER, EMEA)','$500 USD each (global winners excluded)'],['Eligible Entries','Completion certificate + LinkedIn recommendation']
+  ],[
+    ['Registration deadline','5 Mar 2027'],
+    ['Submission deadline','5 Mar 2027 (GitHub repo + 3–5 min video)'],
+    ['Winners announced','20 Apr 2027']
+  ],[
+    source('MathWorks Global Student Challenge','https://www.mathworks.com/academia/student-competitions/global-student-challenge.html')
+  ],
+  'Judged on a 100-point scale: Depth of solution (20), Generative AI usage (20), Real-world applicability (15), Novelty (15), Code/models/docs quality (15), Video creativity (15). Use MATLAB & Simulink (or Simulink Online) plus Gen AI tools (MATLAB/Simulink Copilot, Agentic Toolkit, Claude Code, Codex, etc.) and document AI usage in README.',
+  ['Pick a curated Challenge Project and register on the official MathWorks page before 5 Mar 2027','Build & validate in MATLAB/Simulink with documented Gen AI workflow in a public GitHub repo','Record a 3–5 min video showing Simulink + Gen AI usage with #GlobalStudentChallenge2026 and submit by 5 Mar 2027'])
 };
