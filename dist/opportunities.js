@@ -225,7 +225,7 @@ export const hackathons = [
   devpost('neo4j','Relate by Neo4j Hackathon','relate','2026-12-11T18:00:00-08:00'),
   devpost('qnx','QNX Global Hackathon','qnx','2026-12-15T14:00:00-05:00',{note:'Listed as QNX Buildathon in your notes.'}),
   devpost('silicon-valley','Silicon Valley Buildathon','silicon-valley-buildathon','2026-12-15T23:45:00-05:00'),
-  devpost('slay','SLAY HACKS','slayy-hacks',null,{review:true,note:'Devpost schedule: Dec 25, 5 p.m. EST. The rules say Dec 7. Check the listing before relying on either date.',source:'https://slayy-hacks.devpost.com/rules'}),
+  devpost('slay','SLAY HACKS','slayy-hacks','2026-12-26T03:30:00+05:30',{note:'Registered on Devpost. Deadline: Dec 26, 2026 @ 3:30 AM IST. $4,500 cash + $1,000 Adaption credits + 1mo free DevSwarm Pro (SLAYHACKS2026XDEVSWARM, exp Dec 31).',source:'https://slayy-hacks.devpost.com/'}),
   devpost('agentic-web','Open Agentic Web Challenge','cognizant-agenticweb','2027-01-11T08:00:00-08:00'),
   devpost('twilio','Twilio Voice AI Hackathon','twilio','2027-01-25T17:00:00-08:00'),
   devpost('hackout','HackOut! 2027','hackout-branchout','2027-01-31T23:59:00-05:00',{note:'High-school students only. The event page says Jan 31 at 11:59 p.m. EST.',source:'https://hackout-branchout.devpost.com/'}),

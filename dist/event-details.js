@@ -28,13 +28,13 @@ export const eventDetails = {
   ],
   'Ship a fast vertical MVP with a live deployed URL and crystal-clear 90-second product pitch; open-innovation rounds reward polish and immediate user value over complex slides.',
   ['Deploy working URL with zero auth blockers','Record tight 90s demo showing core loop','Cross-submit compatible original sprint artifacts where rules allow']),
-  slay:brief('US$4,500 in listed cash awards, plus perks',['Open AI event','Beginner award'],[
-    ['Grand prize','US$2,000'],['Runner-up','US$1,200'],['Third','US$800'],['Best beginner project','US$500'],['Sponsor and participation awards','Credits and certificates per the official listing']
-  ],[['Build opens','7 Nov 2026'],['Conflicting deadlines','Rules say 7 Dec. Devpost schedule shows 25 Dec 2026, 5 p.m. EST.'],['Judging shown on Devpost','26–30 Dec 2026 (Eastern)'],['Results shown on Devpost','31 Dec 2026, 6 p.m. EST']],[
-    source('Devpost schedule','https://slayy-hacks.devpost.com/details/dates'),source('Listed awards','https://slayy-hacks.devpost.com/')
+  slay:brief('$4,500 cash + $1,000 Adaption credits + DevSwarm Pro',['Beginner Friendly','Open Ended','Machine Learning / AI'],[
+    ['Grand Prize','US$2,000 cash + sponsor perks + 1 yr DevSwarm Pro'],['Runner-Up','US$1,200 cash + 1 yr DevSwarm Pro'],['3rd Place','US$800 cash + digital swag'],['Best Beginner Hack','US$500 cash (first-time builders)'],['Adaption Credits','US$1,000 × 3 winners (+$500 signup ref)'],['All Participants','1 mo FREE DevSwarm Pro (SLAYHACKS2026XDEVSWARM, exp Dec 31)']
+  ],[['Submission deadline (Devpost)','26 Dec 2026, 3:30 AM IST (25 Dec, 5 PM EST)'],['Judging period','26–30 Dec 2026 (Eastern)'],['Results','31 Dec 2026, 6 PM EST']],[
+    source('SLAY HACKS Devpost','https://slayy-hacks.devpost.com/'),source('Devpost schedule','https://slayy-hacks.devpost.com/details/dates'),source('Rules','https://slayy-hacks.devpost.com/rules')
   ],
-  'Reconcile the rules vs Devpost deadline discrepancy with organizers first before investing sprint hours; if still accepting submissions until Dec 25, pair with beginner/sponsor tracks.',
-  ['Confirm active submission acceptance in Devpost discussions','Check sponsor API credit requirements','Target open AI end-to-end usability']),
+  'Registered on Devpost (1,728+ participants). Judging weights: Innovation & Creativity (30 pts), Technical Execution & Complexity (30 pts), Design & UX (20 pts), Presentation & Impact (20 pts). Ship a working AI prototype with live demo, 2–4 min video, screenshots, and GitHub repo before Dec 26, 3:30 AM IST.',
+  ['Deploy working AI prototype + live demo URL','Record 2–4 min demo video + take UI screenshots','Include public GitHub repo with setup instructions','Submit on Devpost before Dec 26, 2026 @ 3:30 AM IST']),
   'agentic-web':brief('US$10,000 public cash + US$2,750 public Otari credits',['Open agentic website','Separate employee award'],[
     ['First','US$5,000 cash + US$1,500 credits'],['Second','US$3,000 cash + US$750 credits'],['Third','US$2,000 cash + US$500 credits'],
     ['Employee award','US$250 Otari credits per eligible winner, per the rules']
