@@ -1,7 +1,8 @@
 import {createVault, unlockVault, saveVault} from './vault-crypto.js';
-import {SEEDED_VAULT} from './mail-seed.js';
+import {SEEDED_VAULT, SEED_VERSION} from './mail-seed.js';
 
 const STORE = 'dayboard.vault.v1';      // encrypted record, this browser only
+const SEED_V_KEY = 'dayboard.vault.seed.v';
 const FAILS = 'dayboard.vault.fails';   // soft brute-force slowdown
 const COMMAND_STORE = 'dayboard-command-v1';
 const IDLE_MS = 2 * 60 * 1000;

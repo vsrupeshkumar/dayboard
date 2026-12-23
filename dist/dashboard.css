@@ -965,8 +965,13 @@ dialog.nav-drawer{width:min(95vw,780px);max-height:86vh;padding:20px;border-radi
 .nav-drawer-item[aria-current=true] small{color:#d3d8ea}
 
 @media(max-width:900px){
-  .topbar{justify-content:space-between;padding:8px 12px}
+  .live-clock{display:none}
+  .topbar{flex-wrap:wrap;justify-content:space-between;gap:6px 8px;padding:8px 12px}
   .topbar nav{display:none}
+  .brand{font-size:.95rem;gap:7px}
+  .brand span{width:25px;height:25px;font-size:.84rem}
+  .topbar-actions{flex:1 1 auto;min-width:0;max-width:100%;flex-wrap:wrap;justify-content:flex-end;gap:5px}
+  .topbar-actions button{padding:6px 9px;font-size:.74rem;min-height:36px}
   .topbar-actions #redeploy-open,.topbar-actions #github-open{display:none}
   .overview-toggle{display:inline-flex;align-items:center}
   .overview:not(.is-expanded) .hero-metrics,
@@ -1017,6 +1022,9 @@ dialog.nav-drawer{width:min(95vw,780px);max-height:86vh;padding:20px;border-radi
   .toolbar input,.toolbar select{width:100%;min-height:42px;font-size:16px}
   input,select,textarea{font-size:16px}
   button,.control,.tab-btn,.chip{min-height:38px}
+  .scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .scroll table{min-width:520px}
+  .scroll th,.scroll td{padding:9px 10px;font-size:.8rem}
   .bounty-repo-detail,.cc-item{flex-direction:column;align-items:stretch}
   .cc-side{align-items:flex-start;text-align:left}
   .hero-actions{flex-direction:column;align-items:stretch}

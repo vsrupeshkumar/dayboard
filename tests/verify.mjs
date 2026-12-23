@@ -575,6 +575,8 @@ for (const m of showcaseSrc.matchAll(/img:\s*'\.\/([^']+)'/g)) {
   const {SEEDED_VAULT} = await mod('mail-seed.js');
   assert.equal(SEEDED_VAULT.v, 1);
   assert.ok(SEEDED_VAULT.iter >= 100000 && SEEDED_VAULT.salt && SEEDED_VAULT.blob?.iv && SEEDED_VAULT.blob?.ct, 'SEEDED_VAULT must be a valid encrypted record');
+  const vaultSrc = await fs.readFile(path.join(dist, 'vault.js'), 'utf8');
+  assert.ok(vaultSrc.includes('SEED_VERSION') && /const\s+SEED_V_KEY\s*=/.test(vaultSrc), 'vault.js must import SEED_VERSION and define SEED_V_KEY');
   const vaultHtml = await fs.readFile(path.join(dist, 'vault.html'), 'utf8');
   assert.ok(vaultHtml.includes('id="mail-view"') && vaultHtml.includes('id="target-mail"') && vaultHtml.includes('id="mail-bulk-form"'), 'vault.html must include Mail ID list controls');
   assert.ok(vaultHtml.includes("connect-src 'none'"), 'vault.html CSP must keep connect-src none');
