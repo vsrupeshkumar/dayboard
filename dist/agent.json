@@ -1,6 +1,6 @@
 {
   "about": "Dayboard: public, machine-readable state of victrvondoom’s hackathons, repositories and profiles. Private data (mail, registrations, account emails) is never published here; it stays in the owner’s browser.",
-  "generatedAt": "2026-12-14T14:07:08.560Z",
+  "generatedAt": "2026-12-23T04:15:46.610Z",
   "site": "https://to-do-list-jet-omega.vercel.app",
   "instructionsForAgents": "Act proactively: start with hackathons whose state is \"not-started\" and whose deadline is nearest, then repos with stale pushes before an open deadline. Every new hackathon repo should say “Built for <hackathon name>” in its README so it maps automatically.",
   "profiles": [
@@ -8,6 +8,12 @@
       "platform": "GitHub",
       "handle": "victrvondoom",
       "url": "https://github.com/victrvondoom",
+      "category": "code"
+    },
+    {
+      "platform": "GitHub (Open Source)",
+      "handle": "opensourcerupesh",
+      "url": "https://github.com/opensourcerupesh",
       "category": "code"
     },
     {
@@ -37,21 +43,51 @@
   ],
   "hackathons": [
     {
-      "id": "hackz",
-      "title": "HackZ’26 · Anna University",
-      "platform": "Unstop",
-      "source": "https://api.unstop.com/hackathons/hackz26-computer-science-and-engineering-association-csea-ceg-anna-university-1776729",
-      "deadline": "2026-12-15",
+      "id": "slay",
+      "title": "SLAY HACKS",
+      "platform": "Devpost",
+      "source": "https://slayy-hacks.devpost.com/",
+      "deadline": "2026-12-26T03:30:00+05:30",
       "open": true,
       "state": "not-started",
       "repos": []
     },
     {
-      "id": "iqoo",
-      "title": "iQOO Builders Cup · India Edition",
-      "platform": "Reskilll",
-      "source": "https://iqoobuilderscup.reskilll.com/",
-      "deadline": "2026-12-20",
+      "id": "sbi-ideationx-3",
+      "title": "SBI Life IdeationX 3.0 · National Innovation Challenge",
+      "platform": "Unstop",
+      "source": "https://unstop.com/competitions/crp-ideationx-30-sbi-life-1826000",
+      "deadline": "2026-12-27T23:59:00+05:30",
+      "open": true,
+      "state": "not-started",
+      "repos": []
+    },
+    {
+      "id": "bhasha-nirman",
+      "title": "Bhasha Nirman Hackathon · BHASHINI × UPDESCO",
+      "platform": "BHASHINI / UPDESCO",
+      "source": "https://uat-bhashini.bhashini.co.in/sahyogi/hackathon/bhasha-nirman-hackathon",
+      "deadline": "2026-12-27",
+      "open": true,
+      "state": "not-started",
+      "repos": []
+    },
+    {
+      "id": "bhashini-sangath",
+      "title": "Senior Citizen Digital Innovation Challenge (Sangath) · BHASHINI × Goa",
+      "platform": "BHASHINI / Govt of Goa",
+      "source": "https://bhashini.gov.in/sahyogi/hackathon/senior-citizen-digital-innovation-challenge",
+      "deadline": "2026-12-27",
+      "open": true,
+      "state": "not-started",
+      "repos": []
+    },
+    {
+      "id": "bhashini-railway-safety",
+      "title": "Safety Innovation Challenge · BHASHINI × South Coast Railway",
+      "platform": "BHASHINI / South Coast Railway",
+      "source": "https://bhashini.gov.in/sahyogi/hackathon/safety-innovation-challenge",
+      "deadline": "2026-12-27",
       "open": true,
       "state": "not-started",
       "repos": []
@@ -67,11 +103,81 @@
       "repos": []
     },
     {
+      "id": "sarvam-year-end",
+      "title": "Sarvam Year-End Hackathon",
+      "platform": "Sarvam AI / Luma",
+      "source": "https://www.sarvam.ai/year-end-hackathon",
+      "deadline": "2026-12-30",
+      "open": true,
+      "state": "not-started",
+      "repos": []
+    },
+    {
+      "id": "future-agi-hacks",
+      "title": "Future AGI Hacks · Geek Room × Future AGI",
+      "platform": "Geek Room Spaces",
+      "source": "https://spaces.geekroom.co.in/hackathons/future-agi-hacks",
+      "deadline": "2027-01-07T23:59:00+05:30",
+      "open": true,
+      "state": "not-started",
+      "repos": []
+    },
+    {
+      "id": "callin-io-jan-2027",
+      "title": "Callin.io Hackathon · Edition no. 1",
+      "platform": "Callin.io",
+      "source": "https://callin.io/hackathon",
+      "deadline": "2027-01-10T18:00:00+01:00",
+      "open": true,
+      "state": "not-started",
+      "repos": []
+    },
+    {
+      "id": "next-mile-challenge",
+      "title": "The Next Mile Challenge · E-Cell IIT Madras × FedEx",
+      "platform": "Unstop",
+      "source": "https://unstop.com/competitions/the-next-mile-challenge-e-cell-iit-madras-x-iitm-fedex-smart-center-1868699",
+      "deadline": "2027-01-14T23:59:00+05:30",
+      "open": true,
+      "state": "not-started",
+      "repos": []
+    },
+    {
       "id": "zeai",
       "title": "ZeAI Made in India Hackathon 2027",
       "platform": "ZeAI Soft",
       "source": "https://ze-ai-mih.vercel.app/",
       "deadline": "2027-01-15",
+      "open": true,
+      "state": "not-started",
+      "repos": []
+    },
+    {
+      "id": "greenscape-geoai",
+      "title": "GreenScape · GeoAI Vegetation Segmentation Challenge",
+      "platform": "Data Science Nigeria / HOT",
+      "source": "https://data-science-nigeria.github.io/DSN-GeoAI-Challenge/",
+      "deadline": "2027-01-15",
+      "open": true,
+      "state": "not-started",
+      "repos": []
+    },
+    {
+      "id": "opencode-2026",
+      "title": "OpenCode 2026 · IIIT Allahabad (GeekHaven)",
+      "platform": "Unstop",
+      "source": "https://unstop.com/college-fests/opencode-indian-institute-of-information-technology-iiit-allahabad-547145",
+      "deadline": "2027-01-17T11:00:00+05:30",
+      "open": true,
+      "state": "not-started",
+      "repos": []
+    },
+    {
+      "id": "frontier-security-2027",
+      "title": "Frontier Security Hackathon 2027 · December Labs",
+      "platform": "Luma",
+      "source": "https://luma.com/december-labs?k=c",
+      "deadline": "2027-01-17T12:00:00+01:00",
       "open": true,
       "state": "not-started",
       "repos": []
@@ -87,11 +193,61 @@
       "repos": []
     },
     {
+      "id": "mdc-speaking-fast-slow",
+      "title": "Speaking Fast and Slow · Mozilla Data Collective",
+      "platform": "Mozilla Data Collective",
+      "source": "https://competitions.mozilladatacollective.com/competitions/6/speaking-fast-and-slow/page/17/",
+      "deadline": "2027-01-19T23:59:00Z",
+      "open": true,
+      "state": "not-started",
+      "repos": []
+    },
+    {
+      "id": "nest-3",
+      "title": "NEST 3.0 · Novartis × Hack2skill",
+      "platform": "Hack2skill",
+      "source": "https://hack2skill.com/event/nest3/",
+      "deadline": "2027-01-24T23:59:00+05:30",
+      "open": true,
+      "state": "not-started",
+      "repos": []
+    },
+    {
       "id": "pcbway",
       "title": "PCBWay 9th Project Design Contest",
       "platform": "PCBWay",
       "source": "https://www.pcbway.com/activity/9th-project-design-contest.html",
       "deadline": "2027-01-24",
+      "open": true,
+      "state": "not-started",
+      "repos": []
+    },
+    {
+      "id": "hero-campus-11",
+      "title": "Hero Campus Challenge Season 11 | E-Track",
+      "platform": "Unstop",
+      "source": "https://unstop.com/competitions/crp-hero-campus-challenge-season-11-e-track-hero-campus-challenge-season-11-hero-motocorp-limited-1847518",
+      "deadline": "2027-01-27T06:00:00+05:30",
+      "open": true,
+      "state": "not-started",
+      "repos": []
+    },
+    {
+      "id": "frontieror-2027",
+      "title": "FrontierOR Challenge · Agentic Operations Research",
+      "platform": "FrontierOR / MIT",
+      "source": "https://frontieror-challenge.com/",
+      "deadline": "2027-01-29T23:59:00-05:00",
+      "open": true,
+      "state": "not-started",
+      "repos": []
+    },
+    {
+      "id": "graft-hacks",
+      "title": "Graft Hacks · Geek Room × Graftcode",
+      "platform": "Geek Room Spaces",
+      "source": "https://spaces.geekroom.co.in/hackathons/graft-hacks",
+      "deadline": "2027-01-31T23:59:00+05:30",
       "open": true,
       "state": "not-started",
       "repos": []
@@ -117,11 +273,41 @@
       "repos": []
     },
     {
+      "id": "clickhouse-goodwork-2027",
+      "title": "Data for Good Work · ClickHouse × AWS × Langfuse",
+      "platform": "ClickHouse / Cerebral Valley",
+      "source": "https://globalhackathon.clickhouse.com/",
+      "deadline": "2027-02-05",
+      "open": true,
+      "state": "not-started",
+      "repos": []
+    },
+    {
+      "id": "hackastra-1",
+      "title": "HACKASTRA1.0 · Ellusion Technical Society",
+      "platform": "Unstop",
+      "source": "https://unstop.com/hackathons/hackastra10-ellusion-the-technical-society-1870235",
+      "deadline": "2027-02-07T16:15:00+05:30",
+      "open": true,
+      "state": "not-started",
+      "repos": []
+    },
+    {
       "id": "aicd",
       "title": "AICD Global Hackathon 2027",
       "platform": "AI Community Days",
       "source": "https://aicommunitydays.ai/hackathon",
       "deadline": "2027-02-07T23:59:00+01:00",
+      "open": true,
+      "state": "not-started",
+      "repos": []
+    },
+    {
+      "id": "forge-2027",
+      "title": "FORGE 2027 · Great Lakes × Sarvam AI",
+      "platform": "HackerEarth",
+      "source": "https://www.hackerearth.com/challenges/hackathon/",
+      "deadline": "2027-02-14T23:59:00+05:30",
       "open": true,
       "state": "not-started",
       "repos": []
@@ -137,10 +323,30 @@
       "repos": []
     },
     {
-      "id": "slay",
-      "title": "SLAY HACKS",
-      "platform": "Devpost",
-      "source": "https://slayy-hacks.devpost.com/rules",
+      "id": "retro-open-s1",
+      "title": "The Retro Open · Season 1",
+      "platform": "Retro / Alpaca",
+      "source": "https://retrotrading.app/",
+      "deadline": "2027-03-01",
+      "open": true,
+      "state": "not-started",
+      "repos": []
+    },
+    {
+      "id": "mathworks-gsc-2026",
+      "title": "MathWorks Global Student Challenge 2026",
+      "platform": "MathWorks",
+      "source": "https://www.mathworks.com/academia/student-competitions/global-student-challenge.html",
+      "deadline": "2027-03-05",
+      "open": true,
+      "state": "not-started",
+      "repos": []
+    },
+    {
+      "id": "csic-2",
+      "title": "Cyber Security Innovation Challenge (CSIC) 2.0",
+      "platform": "DSCI / MeitY (ISEA)",
+      "source": "https://www.dsci.in/content/cyber-security-innovation-challenge-2.0",
       "deadline": null,
       "open": true,
       "state": "not-started",
@@ -175,7 +381,7 @@
       "platform": "IITM Pravartak",
       "source": "https://shaktidb.iitmpravartak.net/hackathon/",
       "deadline": "2026-12-14",
-      "open": true,
+      "open": false,
       "state": "started",
       "repos": [
         {
@@ -192,7 +398,7 @@
       "platform": "Devpost",
       "source": "https://qnx.devpost.com/details/dates",
       "deadline": "2026-12-15T14:00:00-05:00",
-      "open": true,
+      "open": false,
       "state": "started",
       "repos": [
         {
@@ -215,7 +421,7 @@
       "platform": "Devpost",
       "source": "https://silicon-valley-buildathon.devpost.com/details/dates",
       "deadline": "2026-12-15T23:45:00-05:00",
-      "open": true,
+      "open": false,
       "state": "started",
       "repos": [
         {
@@ -238,7 +444,7 @@
       "platform": "HackCulture",
       "source": "https://hackculture.io/hackathons/adaptive-intelligence-challenge",
       "deadline": "2026-12-17",
-      "open": true,
+      "open": false,
       "state": "started",
       "repos": [
         {
@@ -250,35 +456,12 @@
       ]
     },
     {
-      "id": "hetic",
-      "title": "AI Agents for Founders Challenge · HETIC 2026",
-      "platform": "Devpost",
-      "source": "https://ai-agents-founders-hetic-26.devpost.com/details/dates",
-      "deadline": "2026-12-18T17:00:00+01:00",
-      "open": true,
-      "state": "started",
-      "repos": [
-        {
-          "name": "HETIC---AI-AGENTS-FOR-FOUNDERS",
-          "url": "https://github.com/victrvondoom/HETIC---AI-AGENTS-FOR-FOUNDERS",
-          "pushed": "2026-11-10T10:32:36Z",
-          "evidence": "repo name"
-        },
-        {
-          "name": "HETIC-2026",
-          "url": "https://github.com/victrvondoom/HETIC-2026",
-          "pushed": "2026-11-03T10:13:07Z",
-          "evidence": "repo name"
-        }
-      ]
-    },
-    {
       "id": "aadhaar",
       "title": "Aadhaar VC ID’athon 2.0",
       "platform": "UIDAI",
       "source": "https://eventopia.in/event/aadhaar-vc-id-athon-2-0-2027-01-28-ipg",
       "deadline": "2026-12-20",
-      "open": true,
+      "open": false,
       "state": "started",
       "repos": [
         {
@@ -286,52 +469,6 @@
           "url": "https://github.com/victrvondoom/id-aathar",
           "pushed": "2026-12-14T06:51:24Z",
           "evidence": "README “built for” line"
-        }
-      ]
-    },
-    {
-      "id": "arbiter",
-      "title": "Arbiter Hacks V1",
-      "platform": "Devpost",
-      "source": "https://arbiter-hacks-v1.devpost.com/details/dates",
-      "deadline": "2026-12-20T21:00:00-08:00",
-      "open": true,
-      "state": "started",
-      "repos": [
-        {
-          "name": "LoopVerity",
-          "url": "https://github.com/victrvondoom/LoopVerity",
-          "pushed": "2026-12-14T12:14:06Z",
-          "evidence": "README “built for” line"
-        },
-        {
-          "name": "Arbiter-Hacks",
-          "url": "https://github.com/victrvondoom/Arbiter-Hacks",
-          "pushed": "2026-11-03T10:17:56Z",
-          "evidence": "repo name"
-        }
-      ]
-    },
-    {
-      "id": "codegeist",
-      "title": "Codegeist 2026",
-      "platform": "Devpost",
-      "source": "https://codegeist2026.devpost.com/details/dates",
-      "deadline": "2026-12-22T12:00:00-08:00",
-      "open": true,
-      "state": "started",
-      "repos": [
-        {
-          "name": "ContextCourt--Atlassian-teams",
-          "url": "https://github.com/victrvondoom/ContextCourt--Atlassian-teams",
-          "pushed": "2026-12-13T04:53:08Z",
-          "evidence": "README “built for” line"
-        },
-        {
-          "name": "CONTEXT-COURT---ATLASSIAN",
-          "url": "https://github.com/victrvondoom/CONTEXT-COURT---ATLASSIAN",
-          "pushed": "2026-11-10T10:30:52Z",
-          "evidence": "repo name"
         }
       ]
     },
@@ -422,9 +559,35 @@
       "open": false,
       "state": "missed",
       "repos": []
+    },
+    {
+      "id": "hackz",
+      "title": "HackZ’26 · Anna University",
+      "platform": "Unstop",
+      "source": "https://api.unstop.com/hackathons/hackz26-computer-science-and-engineering-association-csea-ceg-anna-university-1776729",
+      "deadline": "2026-12-15",
+      "open": false,
+      "state": "missed",
+      "repos": []
+    },
+    {
+      "id": "road-safety-2027",
+      "title": "Road Safety Hackathon 2027",
+      "platform": "Unstop",
+      "source": "https://d8it4huxumps7.cloudfront.net/uploads/submissions_case/6b1a6a2a00aba_online_hackathon_submission_guidelines_1.pdf",
+      "deadline": "2026-12-20T23:59:00+05:30",
+      "open": false,
+      "state": "missed",
+      "repos": []
     }
   ],
   "untrackedHackathonRepos": [
+    {
+      "name": "LoopVerity",
+      "url": "https://github.com/victrvondoom/LoopVerity",
+      "pushed": "2026-12-14T12:14:06Z",
+      "builtFor": "Rethinking Waste track of [Arbiter Hacks V1"
+    },
     {
       "name": "to-do-list",
       "url": "https://github.com/victrvondoom/to-do-list",
@@ -436,6 +599,12 @@
       "url": "https://github.com/victrvondoom/CLINI-CASE",
       "pushed": "2026-12-13T21:01:08Z",
       "builtFor": "OneAquaHealth IEEE Global Hackathon — Track 7: Digital Health Standards"
+    },
+    {
+      "name": "ContextCourt--Atlassian-teams",
+      "url": "https://github.com/victrvondoom/ContextCourt--Atlassian-teams",
+      "pushed": "2026-12-13T04:53:08Z",
+      "builtFor": "Codegeist 2026"
     },
     {
       "name": "seed-global-hackathon",
@@ -528,6 +697,12 @@
       "builtFor": "Festive Hacks"
     },
     {
+      "name": "Arbiter-Hacks",
+      "url": "https://github.com/victrvondoom/Arbiter-Hacks",
+      "pushed": "2026-11-03T10:17:56Z",
+      "builtFor": "Arbiter Hacks"
+    },
+    {
       "name": "Alipay-AI-Payment-PAYATHON",
       "url": "https://github.com/victrvondoom/Alipay-AI-Payment-PAYATHON",
       "pushed": "2026-11-03T10:17:21Z",
@@ -538,6 +713,12 @@
       "url": "https://github.com/victrvondoom/SafeSpace-Hacks",
       "pushed": "2026-11-03T10:15:39Z",
       "builtFor": "SafeSpace Hacks"
+    },
+    {
+      "name": "HETIC-2026",
+      "url": "https://github.com/victrvondoom/HETIC-2026",
+      "pushed": "2026-11-03T10:13:07Z",
+      "builtFor": "HETIC 2026"
     },
     {
       "name": "Solar-Filament-Segmentation-Challenge-2026",
@@ -760,9 +941,19 @@
       "pushed": "2026-11-10T10:35:52Z"
     },
     {
+      "name": "HETIC---AI-AGENTS-FOR-FOUNDERS",
+      "url": "https://github.com/victrvondoom/HETIC---AI-AGENTS-FOR-FOUNDERS",
+      "pushed": "2026-11-10T10:32:36Z"
+    },
+    {
       "name": "RESOLVE-WISPR-AND-SOLVE",
       "url": "https://github.com/victrvondoom/RESOLVE-WISPR-AND-SOLVE",
       "pushed": "2026-11-10T10:31:46Z"
+    },
+    {
+      "name": "CONTEXT-COURT---ATLASSIAN",
+      "url": "https://github.com/victrvondoom/CONTEXT-COURT---ATLASSIAN",
+      "pushed": "2026-11-10T10:30:52Z"
     },
     {
       "name": "TOGGLE-WARS---Test-Something-Real",

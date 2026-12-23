@@ -74,6 +74,34 @@ export const participation = {
     note:'No minimum team size is stated, and students cannot enter.',
     source:'https://www.wemakedevs.org/hackathons/nightshift'
   },
+  'greenscape-geoai': {
+    text:'Individuals or teams of 1–5', min:1, max:5,
+    note:'Python & pretrained models on RGB drone imagery; private Hugging Face repo required.',
+    source:'https://data-science-nigeria.github.io/DSN-GeoAI-Challenge/'
+  },
+  'callin-io-jan-2027': {
+    text:'Individuals or teams of 1–4 · 18+', min:1, max:4,
+    note:'Free 48h online weekend sprint (8–10 Jan 2027 CET).',
+    source:'https://callin.io/hackathon'
+  },
+  'clickhouse-goodwork-2027': {
+    text:'Individuals or teams of 1–4 · regional (India in APAC)', min:1, max:4,
+    note:'Requires an existing ClickHouse, AWS, or Langfuse account ID to apply; rolling approvals up to 72h.',
+    source:'https://globalhackathon.clickhouse.com/'
+  },
+  'future-agi-hacks': {
+    text:'Individuals or teams of 1–4 · free, global', min:1, max:4,
+    source:'https://spaces.geekroom.co.in/hackathons/future-agi-hacks'
+  },
+  'graft-hacks': {
+    text:'Individuals or teams of 1–4 · free, global', min:1, max:4,
+    source:'https://spaces.geekroom.co.in/hackathons/graft-hacks'
+  },
+  'mathworks-gsc-2026': {
+    text:'UG & PG students · solo or teams', min:1,
+    note:'Free global student competition; maximum team size not stated on summary.',
+    source:'https://www.mathworks.com/academia/student-competitions/global-student-challenge.html'
+  },
 };
 
 export const NOT_STATED = 'Not stated yet. Check the official rules before you form a team.';
@@ -94,5 +122,26 @@ export const roundInfo = {
   'frontier-security-2027': {mode:'Online', final:'Judging online on Sun 17 Jan 2027, 16:00–18:00 CET; winners announced the following week'},
   'road-safety-2027': {mode:'Online', final:'Not stated on the listing'},
   'sbi-ideationx-3': {mode:'Hybrid', final:'Zonal semi-finale and national grand finale: dates to be announced'},
-  hackz: {mode:'Hybrid', final:'In-person finale, 29–30 Jan 2027'}
+  hackz: {mode:'Hybrid', final:'In-person finale, 29–30 Jan 2027'},
+  slay: {final:'Judging 26–30 Dec 2026 (EST); results 31 Dec 2026, 6 PM EST'},
+  'greenscape-geoai': {final:'Model submission closes 15 Jan 2027; final evaluation date not stated'},
+  'callin-io-jan-2027': {mode:'Online', final:'Demos & Awards online on 10 Jan 2027, 18:30–20:00 CET'},
+  'mdc-speaking-fast-slow': {final:'Finalist listening judging after 19 Jan 2027, 23:59 UTC'},
+  'frontieror-2027': {final:'Stage 2 Autonomous Final: 8–14 Feb 2027'},
+  'clickhouse-goodwork-2027': {mode:'Online', final:'Judging 6–19 Feb 2027; winners announced week of 22 Feb 2027'},
+  'retro-open-s1': {final:'Live trading Season 1 ends 1 Mar 2027'},
+  'future-agi-hacks': {mode:'Online', final:'Final round judging & winners on 16 Jan 2027'},
+  'graft-hacks': {mode:'Online', final:'Final round live demo & winners on 27 Feb 2027'},
+  'mathworks-gsc-2026': {final:'Winners announced 20 Apr 2027'},
+  'forge-2027': {final:'Grand Finale Top 50 live pitch: date to be announced'},
+  'sarvam-year-end': {mode:'Online', final:'Winners announced after 30 Dec 2026 on Discord & email'},
+  'bhasha-nirman': {final:'Final Evaluation & Results: 19–22 Feb 2027'},
+  'bhashini-sangath': {final:'Stage 3 Refinement & Grand Finale: 4–22 Feb 2027 (Final 19 & 22 Feb)'},
+  'bhashini-railway-safety': {final:'Stage 3 Refinement & Grand Finale: 4–22 Feb 2027 (Final 19 & 22 Feb)'},
+  'csic-2': {final:'Stage 3 Beta & national grand finale: dates not stated'},
+  'hackastra-1': {final:'Round 2 · 24-Hour Grand Finale: 26–27 Feb 2027 (tentative)'},
+  'nest-3': {mode:'Hybrid', final:'Grand Finale at Novartis Hyderabad: 19–21 May 2027 (tentative)'},
+  'next-mile-challenge': {mode:'Hybrid', final:'Offline Presentation at IIT Madras Campus, Chennai: 5–7 Feb 2027'},
+  'hero-campus-11': {mode:'Hybrid', final:'Grand Finale in Delhi/NCR: 4–5 Mar 2027'},
+  'ey-techathon': {mode:'Hybrid', final:'Round 3 In-Person Grand Finale: 15 Mar 2027, 10:00 AM – 8:00 PM IST'}
 };

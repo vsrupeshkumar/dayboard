@@ -6,10 +6,11 @@ import {participationFor} from './participation.js';
 import {
   buildEvents, summarise, applyFilters, paginate, defaultFilters, hasActiveFilters, formatRemaining, isUrgent,
   toIcs, googleCalendarUrl, dueReminders, dayKey, eventsOnDay, overlappingPairs, eventColour, roleLabel, roleColour,
-  WEEK_MS, DAY_MS
+  toInstant, WEEK_MS, DAY_MS
 } from './hub-logic.js';
 
 const HUB_KEY = 'dayboard-hub-v1';
+const WORKSPACE_KEY = 'dayboard-workspace-v1';
 const PAGE_SIZE = 8;
 const ZONE = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch { return 'UTC'; } })();
 
@@ -104,12 +105,52 @@ function moveHackathonToBin(id) {
   } catch { /* ignore */ }
 }
 
+function readWorkspaceItems() {
+  try {
+    if (typeof localStorage === 'undefined') return [];
+    const raw = JSON.parse(localStorage.getItem(WORKSPACE_KEY) ?? '{}');
+    return Array.isArray(raw?.items) ? raw.items : [];
+  } catch { return []; }
+}
+
+function workspaceCalendarEvents() {
+  const events = [];
+  const wsById = {};
+  for (const item of readWorkspaceItems()) {
+    if (!item || item.status === 'done') continue;
+    const due = typeof item.due === 'string' ? item.due.trim() : '';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(due)) continue;
+    const [y, m, d] = due.split('-').map(Number);
+    const check = new Date(Date.UTC(y, m - 1, d));
+    if (check.getUTCFullYear() !== y || check.getUTCMonth() !== m - 1 || check.getUTCDate() !== d) continue;
+    const ms = toInstant(due, true);
+    if (!Number.isFinite(ms)) continue;
+    const itemId = item.id != null ? String(item.id) : String(item.title || 'item');
+    const title = String(item.title || 'Untitled item').trim();
+    const hackId = 'ws:' + itemId;
+    const ev = {
+      hackId,
+      hackTitle: 'Workspace: ' + title,
+      role: 'subDeadline',
+      colour: roleColour.subDeadline,
+      label: 'Workspace due',
+      start: ms,
+      end: ms
+    };
+    events.push(ev);
+    wsById[hackId] = {item, event: ev};
+  }
+  return {events, wsById};
+}
+
 function snapshot(now = Date.now()) {
   const binned = readBinnedHackathonIds();
   const visible = hackathons.filter(h => !binned.has(h.id));
-  const events = buildEvents(visible);
-  const summaries = summarise(visible, events, eventDetails, now);
-  return {events, summaries, byId: Object.fromEntries(summaries.map(s => [s.id, s]))};
+  const hackEvents = buildEvents(visible);
+  const summaries = summarise(visible, hackEvents, eventDetails, now);
+  const ws = workspaceCalendarEvents();
+  const events = [...hackEvents, ...ws.events].sort((a, b) => a.start - b.start || a.hackTitle.localeCompare(b.hackTitle));
+  return {events, summaries, byId: Object.fromEntries(summaries.map(s => [s.id, s])), wsById: ws.wsById};
 }
 
 function pageHead(title, intro) {
@@ -389,7 +430,7 @@ function eventChip(e, now, onOpen) {
 export function showCalendar(panel, focusId) {
   stopTicker();
   const now = Date.now();
-  const {events, byId} = snapshot(now);
+  const {events, byId, wsById} = snapshot(now);
   const page = el('section', '', 'hub-page');
   page.append(pageHead('Hackathon calendar', `Dates are shown in your time zone (${ZONE}). Organisers publish in India time, so times are converted for you.`));
   const reminder = checkReminders(events);
@@ -446,6 +487,50 @@ export function showCalendar(panel, focusId) {
   const visible = () => events.filter(e => calState.roles.has(e.role));
 
   function openDetail(hackId, ev) {
+    const wsEntry = wsById?.[hackId];
+    if (wsEntry && !byId[hackId]) {
+      const {item, event} = wsEntry;
+      const targetEv = ev ?? event;
+      detail.replaceChildren();
+      const box = el('article', '', 'hub-detail-card');
+      box.append(el('h3', targetEv.hackTitle));
+      const meta = el('dl', '', 'hub-meta');
+      const row = (k, v) => meta.append(el('dt', k), el('dd', v));
+      row('Type', 'Workspace item');
+      row('Niche space', item.space || 'ideas');
+      row('Priority', item.priority || 'P2');
+      row('Status', item.status || 'inbox');
+      row('Due date', item.due || '—');
+      if (item.notes) row('Notes', item.notes);
+      if (Array.isArray(item.subtasks) && item.subtasks.length) {
+        const doneCount = item.subtasks.filter(st => st && st.done).length;
+        row('Sub-tasks', `${doneCount} / ${item.subtasks.length} done`);
+      }
+      box.append(meta);
+      if (targetEv.end >= now) {
+        const cd = el('p', 'Due in ', 'hub-countdown');
+        const span = el('span', '', '');
+        span.dataset.end = String(targetEv.end);
+        cd.append(span);
+        box.append(cd);
+      }
+      const actions = el('div', '', 'hub-card-actions');
+      actions.append(btn('Open in Workspaces', () => { location.hash = 'workspace'; }, 'primary', 'Open Workspaces'));
+      if (item.url) {
+        const a = el('a', 'Open link ↗', 'button ghost');
+        a.href = item.url; a.target = '_blank'; a.rel = 'noopener';
+        actions.append(a);
+      }
+      const g = el('a', 'Add to Google Calendar ↗', 'button ghost');
+      g.href = googleCalendarUrl(targetEv); g.target = '_blank'; g.rel = 'noopener';
+      actions.append(g);
+      actions.append(btn('Download .ics', () => downloadIcs([targetEv], `${item.id || 'workspace-item'}.ics`), 'ghost', `Download calendar file for ${targetEv.hackTitle}`));
+      box.append(actions);
+      detail.append(box);
+      detail.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+      return;
+    }
+
     const s = byId[hackId];
     if (!s) return;
     detail.replaceChildren();
@@ -603,8 +688,10 @@ export function showCalendar(panel, focusId) {
     startTicker(page);
   }
 
-  if (focusId && byId[focusId]) {
-    const first = byId[focusId].events.find(e => e.end >= now) ?? byId[focusId].events[0];
+  if (focusId && (byId[focusId] || wsById?.[focusId])) {
+    const first = byId[focusId]
+      ? (byId[focusId].events.find(e => e.end >= now) ?? byId[focusId].events[0])
+      : wsById[focusId].event;
     if (first) {
       calState.selected = dayKey(first.start, ZONE);
       const d = new Date(calState.selected + 'T00:00:00Z');

@@ -92,9 +92,9 @@ function renderPanel(state, onChange) {
     list.append(el('li', { class: checked ? 'reminder-done' : '' }, [
       el('label', {}, [
         box,
-        el('strong', { text: ' ' + task.title }),
+        el('strong', { text: task.title }),
         el('span', { class: 'reminder-detail', text: ' — ' + task.detail }),
-        el('a', { href: task.href, target: '_blank', rel: 'noopener', text: ' open ↗' }),
+        el('a', { href: task.href, target: '_blank', rel: 'noopener', text: 'open ↗' }),
       ]),
     ]));
   }
@@ -107,7 +107,7 @@ function renderPanel(state, onChange) {
   freq.addEventListener('change', () => {
     state.frequency = freq.value;
     saveReminder(state);
-    onChange();
+    onChange(false, 'freq');
   });
   const enabled = el('input', { type: 'checkbox' });
   enabled.checked = state.enabled;
@@ -117,7 +117,7 @@ function renderPanel(state, onChange) {
   });
   const close = el('button', { type: 'button', class: 'reminder-close', text: 'Done for now' });
   close.addEventListener('click', () => onChange(true));
-  return el('div', { class: 'reminder-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Daily reminder' }, [
+  return el('div', { class: 'reminder-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Daily reminder', tabindex: '-1' }, [
     el('h2', { text: 'Today\u2019s practice' }),
     el('p', { class: 'reminder-note', text: 'Tick each task as you finish it. Your progress is saved in this browser only.' }),
     list,
@@ -129,41 +129,72 @@ function renderPanel(state, onChange) {
   ]);
 }
 
-function openPanel(state, markShown) {
+let activeClose = null;
+
+function openPanel(state, markShown, triggerEl = null) {
+  activeClose?.(false);
   document.querySelector('.reminder-overlay')?.remove();
   const overlay = el('div', { class: 'reminder-overlay' });
-  const update = (dismiss) => {
-    if (dismiss === true) overlay.remove();
-    else overlay.replaceChildren(renderPanel(state, update));
-  };
-  overlay.append(renderPanel(state, update));
-  overlay.addEventListener('click', event => {
-    if (event.target === overlay) overlay.remove();
-  });
-  document.addEventListener('keydown', function onKey(event) {
-    if (event.key === 'Escape') {
-      overlay.remove();
-      document.removeEventListener('keydown', onKey);
+  const cleanup = (restoreFocus = true) => {
+    document.removeEventListener('keydown', onKey);
+    overlay.remove();
+    if (activeClose === cleanup) activeClose = null;
+    if (restoreFocus && triggerEl?.isConnected) {
+      triggerEl.focus({ preventScroll: true });
     }
+  };
+  const onKey = (event) => {
+    if (event.key === 'Escape') cleanup(true);
+  };
+  activeClose = cleanup;
+  const update = (dismiss, restoreTarget) => {
+    if (dismiss === true) {
+      cleanup(true);
+      return;
+    }
+    const nextPanel = renderPanel(state, update);
+    overlay.replaceChildren(nextPanel);
+    if (restoreTarget === 'freq') {
+      nextPanel.querySelector('select')?.focus({ preventScroll: true });
+    }
+  };
+  const panel = renderPanel(state, update);
+  overlay.append(panel);
+  overlay.addEventListener('click', event => {
+    if (event.target === overlay) cleanup(true);
   });
+  document.addEventListener('keydown', onKey);
   document.body.append(overlay);
+  panel.focus({ preventScroll: true });
   markShown?.();
 }
 
 // Mounts the reminder: shows the pop-up once per day (or week) on open,
 // and adds a "Reminder" button to reopen it at any time.
 const STYLE = `
-.reminder-overlay{position:fixed;inset:0;background:rgba(15,20,40,.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px}
-.reminder-panel{background:#fff;color:#161a2b;border-radius:14px;max-width:560px;width:100%;padding:22px 24px;box-shadow:0 20px 60px rgba(0,0,0,.3);font:14px/1.5 system-ui,sans-serif}
-.reminder-panel h2{margin:0 0 4px;font-size:20px}
-.reminder-note{margin:0 0 12px;color:#5a6178;font-size:13px}
+.reminder-overlay{position:fixed;inset:0;background:rgba(15,20,40,.6);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;overflow-y:auto}
+.reminder-panel{background:#fff;color:#161a2b;color-scheme:light;border-radius:14px;max-width:560px;width:100%;max-height:calc(100vh - 32px);overflow-y:auto;box-sizing:border-box;padding:22px 24px;box-shadow:0 20px 60px rgba(0,0,0,.3);font:14px/1.5 system-ui,sans-serif}
+.reminder-panel:focus{outline:none}
+.reminder-panel h2{margin:0 0 4px;font-size:20px;color:#161a2b}
+.reminder-note{margin:0 0 12px;color:#4f566b;font-size:13px}
 .reminder-list{list-style:none;padding:0;margin:0 0 14px}
 .reminder-list li{padding:8px 0;border-bottom:1px solid #eceef5}
-.reminder-done{opacity:.55;text-decoration:line-through}
-.reminder-detail{color:#5a6178}
-.reminder-settings{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
-.reminder-close{background:#2d4fd8;color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
-.reminder-button{margin-left:8px;background:transparent;border:1px solid currentColor;border-radius:8px;padding:6px 10px;cursor:pointer;color:inherit}
+.reminder-list label{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;cursor:pointer}
+.reminder-list input[type=checkbox]{flex:none;margin:0;accent-color:#1e3fa8}
+.reminder-panel a{color:#1c3aa9;font-weight:600;white-space:nowrap}
+.reminder-panel a:hover{color:#142a7d}
+.reminder-done{opacity:.72;text-decoration:line-through}
+.reminder-detail{color:#4f566b}
+.reminder-settings{display:flex;gap:12px 16px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.reminder-settings label{display:inline-flex;align-items:center;gap:6px}
+.reminder-panel select{background:#fff;color:#161a2b;border:1px solid #c5ccdc;border-radius:8px;padding:5px 9px}
+.reminder-panel button.reminder-close{background:#1e3fa8;color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer;box-shadow:none;transform:none}
+.reminder-panel button.reminder-close:hover{background:#152e80;color:#fff;transform:none}
+.reminder-panel button.reminder-close:focus-visible,.reminder-panel a:focus-visible,.reminder-panel input:focus-visible,.reminder-panel select:focus-visible{outline:2.5px solid #1e3fa8;outline-offset:2px}
+.topbar button.reminder-button,button.reminder-button{margin-left:0;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.34);border-radius:999px;padding:7px 14px;font-size:.81rem;font-weight:650;line-height:1.2;white-space:nowrap;cursor:pointer;color:#f7f4ec;box-shadow:none;transform:none}
+.topbar button.reminder-button:hover,button.reminder-button:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.55);color:#fff;transform:none}
+.topbar button.reminder-button:focus-visible,button.reminder-button:focus-visible{outline:2.5px solid #9db4ff;outline-offset:2px}
+@media (max-width:480px){.reminder-panel{padding:18px 16px}}
 `;
 
 function injectStyle() {
@@ -177,14 +208,15 @@ export function mountDailyReminder() {
   if (!document.head || !document.body) return; // not in a browser page (e.g. test stubs)
   injectStyle();
   const state = loadReminder();
-  const reopen = () => openPanel(state, null);
   const button = el('button', { type: 'button', class: 'reminder-button', text: 'Daily reminder', title: 'Open today\u2019s practice reminder' });
+  const reopen = () => openPanel(state, null, button);
   button.addEventListener('click', reopen);
-  document.querySelector('.topbar, header')?.append(button);
+  const host = document.querySelector('.topbar-actions') || document.querySelector('.topbar, header');
+  host?.append(button);
   if (isDue(state)) {
     openPanel(state, () => {
       state.lastShown = state.frequency === 'weekly' ? weekKey() : today();
       saveReminder(state);
-    });
+    }, button);
   }
 }

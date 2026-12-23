@@ -453,10 +453,22 @@ assert.ok(JSON.parse(localStorage.getItem('dayboard-opportunities-local-v1')).tw
   const wsMod = await mod('workspace.js');
   assert.equal(wsMod.detectSpace('Submit GSoC PR to repo'), 'open-source');
   assert.equal(wsMod.detectSpace('Prepare interview for PPO'), 'hiring');
-  assert.ok(wsMod.toMarkdown([{title:'Test item', space:'ideas', priority:'P1', status:'inbox'}]).includes('Test item'));
+  if (typeof wsMod.parseBulkLines === 'function') {
+    const bulk = wsMod.parseBulkLines('P1 Fix OAuth https://example.com 2027-01-10\n  Write unit test\n  Update docs');
+    assert.equal(bulk.length, 1);
+    assert.equal(bulk[0].priority, 'P1');
+    assert.equal(bulk[0].due, '2027-01-10');
+    assert.equal(bulk[0].subtasks.length, 2);
+  }
+  assert.ok(wsMod.toMarkdown([{title:'Test item', space:'ideas', priority:'P1', status:'inbox', subtasks:[{text:'Sub 1', done:true}]}]).includes('Test item'));
   globalThis.location.hash = '#workspace';
   for (const fn of winListeners.get('hashchange') ?? []) fn();
   assert.ok(textOf(idMap.get('content')).includes('Workspaces & Messy Work Inbox'), '#workspace must render');
+
+  const hlMod = await mod('hub-logic.js');
+  assert.ok(Object.keys(hlMod.hubFacts).length >= 20, 'hubFacts should cover >= 20 hackathons');
+  const agentData = JSON.parse(await fs.readFile(path.join(dist, 'agent.json'), 'utf8'));
+  assert.equal(agentData.hackathons.length, opp.hackathons.length, 'agent.json hackathons must match opportunities.js');
 }
 
 idMap.clear();

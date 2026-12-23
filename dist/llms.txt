@@ -2,27 +2,48 @@
 
 > Dayboard: public, machine-readable state of victrvondoom’s hackathons, repositories and profiles. Private data (mail, registrations, account emails) is never published here; it stays in the owner’s browser.
 
-Machine-readable version: /agent.json (regenerated daily by GitHub Actions). Generated 2026-12-14T14:07:08.560Z.
+Machine-readable version: /agent.json (regenerated daily by GitHub Actions). Generated 2026-12-23T04:15:46.610Z.
 
 ## Profiles
 - GitHub: https://github.com/victrvondoom
+- GitHub (Open Source): https://github.com/opensourcerupesh
 - X (Twitter): https://x.com/VICTRV0ND00M
 - YesWeHack: https://yeswehack.com/hunters/victrvondoom
 - HackenProof: https://hackenproof.com/hackers/victrvondoom
 - Live dashboard: https://to-do-list-jet-omega.vercel.app
 
 ## Hackathons not started yet (open deadlines)
-- HackZ’26 · Anna University (Unstop) — not-started, deadline 2026-12-15
-- iQOO Builders Cup · India Edition (Reskilll) — not-started, deadline 2026-12-20
+- SLAY HACKS (Devpost) — not-started, deadline 2026-12-26T03:30:00+05:30
+- SBI Life IdeationX 3.0 · National Innovation Challenge (Unstop) — not-started, deadline 2026-12-27T23:59:00+05:30
+- Bhasha Nirman Hackathon · BHASHINI × UPDESCO (BHASHINI / UPDESCO) — not-started, deadline 2026-12-27
+- Senior Citizen Digital Innovation Challenge (Sangath) · BHASHINI × Goa (BHASHINI / Govt of Goa) — not-started, deadline 2026-12-27
+- Safety Innovation Challenge · BHASHINI × South Coast Railway (BHASHINI / South Coast Railway) — not-started, deadline 2026-12-27
 - TN Police Hackathon 2026 (Tamil Nadu Police) — not-started, deadline 2026-12-27
+- Sarvam Year-End Hackathon (Sarvam AI / Luma) — not-started, deadline 2026-12-30
+- Future AGI Hacks · Geek Room × Future AGI (Geek Room Spaces) — not-started, deadline 2027-01-07T23:59:00+05:30
+- Callin.io Hackathon · Edition no. 1 (Callin.io) — not-started, deadline 2027-01-10T18:00:00+01:00
+- The Next Mile Challenge · E-Cell IIT Madras × FedEx (Unstop) — not-started, deadline 2027-01-14T23:59:00+05:30
 - ZeAI Made in India Hackathon 2027 (ZeAI Soft) — not-started, deadline 2027-01-15
+- GreenScape · GeoAI Vegetation Segmentation Challenge (Data Science Nigeria / HOT) — not-started, deadline 2027-01-15
+- OpenCode 2026 · IIIT Allahabad (GeekHaven) (Unstop) — not-started, deadline 2027-01-17T11:00:00+05:30
+- Frontier Security Hackathon 2027 · December Labs (Luma) — not-started, deadline 2027-01-17T12:00:00+01:00
 - EY Techathon 7.0 · AI for a Billion Voices (Unstop) — not-started, deadline 2027-01-17T23:59:00+05:30
+- Speaking Fast and Slow · Mozilla Data Collective (Mozilla Data Collective) — not-started, deadline 2027-01-19T23:59:00Z
+- NEST 3.0 · Novartis × Hack2skill (Hack2skill) — not-started, deadline 2027-01-24T23:59:00+05:30
 - PCBWay 9th Project Design Contest (PCBWay) — not-started, deadline 2027-01-24
+- Hero Campus Challenge Season 11 | E-Track (Unstop) — not-started, deadline 2027-01-27T06:00:00+05:30
+- FrontierOR Challenge · Agentic Operations Research (FrontierOR / MIT) — not-started, deadline 2027-01-29T23:59:00-05:00
+- Graft Hacks · Geek Room × Graftcode (Geek Room Spaces) — not-started, deadline 2027-01-31T23:59:00+05:30
 - Zoho Developer Community Hackathon 2026 (Zoho Developer Community) — not-started, deadline 2027-01-31
 - HackOut! 2027 (Devpost) — not-started, deadline 2027-01-31T23:59:00-05:00
+- Data for Good Work · ClickHouse × AWS × Langfuse (ClickHouse / Cerebral Valley) — not-started, deadline 2027-02-05
+- HACKASTRA1.0 · Ellusion Technical Society (Unstop) — not-started, deadline 2027-02-07T16:15:00+05:30
 - AICD Global Hackathon 2027 (AI Community Days) — not-started, deadline 2027-02-07T23:59:00+01:00
+- FORGE 2027 · Great Lakes × Sarvam AI (HackerEarth) — not-started, deadline 2027-02-14T23:59:00+05:30
 - FOSS Hack 2027 (FOSS United) — not-started, deadline 2027-02-28
-- SLAY HACKS (Devpost) — not-started
+- The Retro Open · Season 1 (Retro / Alpaca) — not-started, deadline 2027-03-01
+- MathWorks Global Student Challenge 2026 (MathWorks) — not-started, deadline 2027-03-05
+- Cyber Security Innovation Challenge (CSIC) 2.0 (DSCI / MeitY (ISEA)) — not-started
 
 ## Hackathons with a repository
 - Relate by Neo4j Hackathon (Devpost) — started, deadline 2026-12-11T18:00:00-08:00, repos: Neo4js, Relate-by-Neo4j-Hackathon
@@ -30,18 +51,17 @@ Machine-readable version: /agent.json (regenerated daily by GitHub Actions). Gen
 - QNX Global Hackathon (Devpost) — started, deadline 2026-12-15T14:00:00-05:00, repos: QNX-TWIG, QNX-Global-Hack
 - Silicon Valley Buildathon (Devpost) — started, deadline 2026-12-15T23:45:00-05:00, repos: silicon-valley-buildathon-, Silicon-Valley-Buildathon
 - Adaptive Intelligence Challenge (HackCulture) — started, deadline 2026-12-17, repos: adaptation-challenge
-- AI Agents for Founders Challenge · HETIC 2026 (Devpost) — started, deadline 2026-12-18T17:00:00+01:00, repos: HETIC---AI-AGENTS-FOR-FOUNDERS, HETIC-2026
 - Aadhaar VC ID’athon 2.0 (UIDAI) — started, deadline 2026-12-20, repos: id-aathar
-- Arbiter Hacks V1 (Devpost) — started, deadline 2026-12-20T21:00:00-08:00, repos: LoopVerity, Arbiter-Hacks
-- Codegeist 2026 (Devpost) — started, deadline 2026-12-22T12:00:00-08:00, repos: ContextCourt--Atlassian-teams, CONTEXT-COURT---ATLASSIAN
 - Night Shift: Build AI agents that work while you sleep (WeMakeDevs) — started, deadline 2026-12-23T23:59:00+05:30, repos: Night-Shift
 - Open Agentic Web Challenge (Devpost) — started, deadline 2027-01-11T08:00:00-08:00, repos: Open-Agentic-Web-Challenge
 - ContextCon: Remember Everything (HackerEarth) — started, deadline 2027-01-17T23:59:00-08:00, repos: ContextCon-2027
 - Twilio Voice AI Hackathon (Devpost) — started, deadline 2027-01-25T17:00:00-08:00, repos: twilio
 
 ## Hackathon repos not in the tracker yet
+- LoopVerity: Rethinking Waste track of [Arbiter Hacks V1
 - to-do-list: …” line
 - CLINI-CASE: OneAquaHealth IEEE Global Hackathon — Track 7: Digital Health Standards
+- ContextCourt--Atlassian-teams: Codegeist 2026
 - seed-global-hackathon: seed global hackathon
 - Resolve-wipsr-Solve: Scaler × Wispr Hackathon
 - BUILD-2036: BUILD 2036 Hackathon
@@ -57,8 +77,10 @@ Machine-readable version: /agent.json (regenerated daily by GitHub Actions). Gen
 - ODSC-Nebius-Hackathon: ODSC Nebius Hackathon
 - AWS-MSP-AI-Hackathon: AWS MSP AI Hackathon
 - Festive-Hacks: Festive Hacks
+- Arbiter-Hacks: Arbiter Hacks
 - Alipay-AI-Payment-PAYATHON: Alipay AI Payment PAYATHON
 - SafeSpace-Hacks: SafeSpace Hacks
+- HETIC-2026: HETIC 2026
 - Solar-Filament-Segmentation-Challenge-2026: Solar Filament Segmentation Challenge 2026
 - FlagOS-Open-Computing-Global-Challenge-Season-2-: FlagOS Open Computing Global Challenge Season 2
 - PowerUp-Drenthe-Hackathon: PowerUp Drenthe Hackathon
