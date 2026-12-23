@@ -2624,6 +2624,105 @@ githubForm.addEventListener('submit',event => {
   render(active);
 });
 mountRedeploy($('redeploy'),$('redeploy-open'));
+
+const navDrawer = $('nav-drawer');
+const navGroupsHost = $('nav-drawer-groups');
+const navSearch = $('nav-drawer-search');
+const drawerCategories = [
+  ['Daily Command', ['radar','workspace','calendar','explore','personal','map']],
+  ['Competitions & Hiring', ['hackathons','hiring','open-source','study','niche-pro','atlas','twitter-linkedin']],
+  ['Bug Bounty & Security', ['bug-bounty','bounty-repos']],
+  ['Dev, Repos & Workspace', ['resources','agent','repos','accounts','social','research']],
+];
+const extraDrawerRoutes = {
+  explore: ['Explore opportunities', 'Filter, compare & bookmark', '🔎'],
+  calendar: ['Calendar timeline', 'Month, week & ICS export', '📅'],
+  personal: ['My hackathons', 'Saved tracker & reminders', '★'],
+};
+function renderDrawerLinks(query = '') {
+  if (!navGroupsHost) return;
+  const q = query.trim().toLowerCase();
+  const sectionById = new Map(sections.map(([id, name, caption, icon]) => [id, {id, name, caption, icon}]));
+  for (const [id, [name, caption, icon]] of Object.entries(extraDrawerRoutes)) {
+    if (!sectionById.has(id)) sectionById.set(id, {id, name, caption, icon});
+  }
+  navGroupsHost.replaceChildren();
+  for (const [groupName, ids] of drawerCategories) {
+    const items = ids.map(id => sectionById.get(id)).filter(Boolean).filter(item => {
+      if (!q) return true;
+      return [item.name, item.caption, item.id, groupName].join(' ').toLowerCase().includes(q);
+    });
+    if (!items.length) continue;
+    const group = element('div', '', 'nav-drawer-group');
+    group.append(element('h3', groupName));
+    const grid = element('div', '', 'nav-drawer-grid');
+    for (const item of items) {
+      const a = link('', '#' + item.id);
+      a.className = 'nav-drawer-item';
+      a.dataset.section = item.id;
+      if (item.id === active) a.setAttribute('aria-current', 'true');
+      const iconSpan = element('span', item.icon || '◆', 'tile-icon');
+      iconSpan.setAttribute('aria-hidden', 'true');
+      const copy = element('div');
+      copy.append(element('strong', item.name), element('small', item.caption));
+      a.append(iconSpan, copy);
+      a.addEventListener('click', () => navDrawer?.close());
+      grid.append(a);
+    }
+    group.append(grid);
+    navGroupsHost.append(group);
+  }
+  if (!q || 'mail id list vault lock private'.includes(q)) {
+    const vaultGroup = element('div', '', 'nav-drawer-group');
+    vaultGroup.append(element('h3', 'Private Vault'));
+    const vaultLink = link('🔒 Mail ID List & Locked Notes (opens in new tab)', './vault.html#mail');
+    vaultLink.className = 'nav-drawer-item';
+    vaultLink.target = '_blank';
+    vaultLink.rel = 'noopener noreferrer';
+    vaultGroup.append(vaultLink);
+    navGroupsHost.append(vaultGroup);
+  }
+}
+function openNavDrawer() {
+  if (!navDrawer) return;
+  renderDrawerLinks(navSearch?.value ?? '');
+  navDrawer.showModal();
+  if (navSearch) navSearch.focus();
+}
+$('nav-jump-open')?.addEventListener('click', openNavDrawer);
+$('mobile-dock-menu')?.addEventListener('click', openNavDrawer);
+$('nav-drawer-close')?.addEventListener('click', () => navDrawer?.close());
+navSearch?.addEventListener('input', () => renderDrawerLinks(navSearch.value));
+navDrawer?.addEventListener('click', event => {
+  if (event.target === navDrawer) navDrawer.close();
+});
+window.addEventListener('keydown', event => {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+    event.preventDefault();
+    if (navDrawer?.open) navDrawer.close();
+    else openNavDrawer();
+  }
+});
+
+const overviewCard = $('overview-card');
+const overviewToggle = $('overview-toggle');
+overviewToggle?.addEventListener('click', () => {
+  if (!overviewCard) return;
+  const open = overviewCard.classList.toggle('is-expanded');
+  overviewToggle.setAttribute('aria-expanded', String(open));
+  overviewToggle.textContent = open ? 'Hide clock & stats' : 'World clock & stats';
+});
+
+for (const navEl of [$('navigation'), $('topics'), document.querySelector?.('.mobile-dock')].filter(Boolean)) {
+  navEl.addEventListener('click', event => {
+    const anchor = event.target?.closest?.('a[data-section]');
+    if (!anchor) return;
+    if (typeof window !== 'undefined' && window.innerWidth <= 900) {
+      setTimeout(() => $('content')?.scrollIntoView?.({behavior: 'smooth', block: 'start'}), 40);
+    }
+  });
+}
+
 route();
 
 mountGlobe($('region-globe'));

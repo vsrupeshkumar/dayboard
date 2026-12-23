@@ -481,7 +481,7 @@ assert.ok(JSON.parse(localStorage.getItem('dayboard-opportunities-local-v1')).tw
   assert.ok(resMod.extraExternalResources.some(x => x.url === 'https://ossium.in/') && resMod.extraExternalResources.some(x => x.url === 'https://resourcehive.dev/') && resMod.extraExternalResources.some(x => x.url === 'https://free-hack-kit.vercel.app/'), 'extraExternalResources must include Ossium, ResourceHive, and Free Hack Kit');
 
   const br = await mod('bug-bounty-repos.js');
-  assert.ok(Array.isArray(br.bugBountyRepos) && br.bugBountyRepos.length >= 45, 'Expected full bug bounty repo directory');
+  assert.ok(Array.isArray(br.bugBountyRepos) && br.bugBountyRepos.length >= 58, 'Expected full bug bounty repo directory');
   for (const entry of br.bugBountyRepos) {
     assert.ok(entry.repo && entry.purpose && entry.category, `Repo entry missing required fields: ${entry.id}`);
     assert.ok(/^https:\/\//.test(entry.url) && !entry.url.includes('…') && !entry.url.includes('...'), `Truncated or invalid URL: ${entry.url}`);
@@ -498,14 +498,24 @@ assert.ok(JSON.parse(localStorage.getItem('dayboard-opportunities-local-v1')).tw
     'Armur-Ai/Pentest-Swarm-AI',
     'Proviesec/PSFuzz',
     'dwisiswant0/awesome-oneliner-bugbounty',
+    'elementalsouls/Claude-BugHunter',
+    'projectdiscovery/nuclei',
+    'zaproxy/zaproxy',
+    'greenbone/openvas-scanner',
+    'wazuh/wazuh',
+    'rapid7/metasploit-framework',
+    'apache/caldera (MITRE Caldera)',
+    'aquasecurity/trivy',
+    'gophish/gophish',
+    'byt3bl33d3r/CrackMapExec',
   ]) {
     assert.ok(byRepo.has(expected), `Missing expected bug bounty repo: ${expected}`);
   }
   globalThis.location.hash = '#bounty-repos';
   for (const fn of winListeners.get('hashchange') ?? []) fn();
   const brText = textOf(idMap.get('content'));
-  assert.ok(navHtml.includes('data-section="bounty-repos"'), 'index.html must include bounty-repos nav link');
-  assert.ok(brText.includes('Bug bounty GitHub repos') && brText.includes('PayloadsAllTheThings') && (brText.includes('HexStrike') || brText.includes('hexstrike-ai')), '#bounty-repos route must render repos and explanations');
+  assert.ok(navHtml.includes('data-section="bounty-repos"') && navHtml.includes('class="mobile-dock"') && navHtml.includes('id="nav-drawer"'), 'index.html must include bounty-repos link, mobile-dock, and nav-drawer');
+  assert.ok(brText.includes('Bug bounty GitHub repos') && brText.includes('Claude-BugHunter') && brText.includes('CrackMapExec'), '#bounty-repos route must render new security repos');
 }
 
 idMap.clear();

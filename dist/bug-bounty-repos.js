@@ -6,6 +6,7 @@ export const bountyRepoCategories = [
   'Payloads, WAF & XSS',
   'Wordlists & Fuzzing Patterns',
   'AI Red-Team & Scanners',
+  'AppSec, Scanners & Red-Team Suites',
   'Proviesec Toolkit',
   'Bug Bounty One-Liners',
 ];
@@ -333,6 +334,22 @@ export const bugBountyRepos = [
 
   // AI Red-Team & Scanners
   {
+    id: 'claude-bughunter',
+    repo: 'elementalsouls/Claude-BugHunter',
+    url: 'https://github.com/elementalsouls/Claude-BugHunter',
+    category: 'AI Red-Team & Scanners',
+    purpose: 'Claude Code skill bundle for bug hunting and external red-team engagements — 88 skills, 17 slash commands, and 681 disclosed-report patterns across 24 vulnerability classes.',
+    useWhen: 'Turning Claude Code into an automated external recon and vulnerability analyst.',
+  },
+  {
+    id: 'projectdiscovery-nuclei',
+    repo: 'projectdiscovery/nuclei',
+    url: 'https://github.com/projectdiscovery/nuclei',
+    category: 'AI Red-Team & Scanners',
+    purpose: 'Fast YAML template-based vulnerability scanner executing thousands of CVE, misconfiguration, API, DNS, and cloud checks in minutes.',
+    useWhen: 'Running rapid community-backed scans across wide targets (free alternative to paid scanners).',
+  },
+  {
     id: 'bbot',
     repo: 'blacklanternsecurity/bbot',
     url: 'https://github.com/blacklanternsecurity/bbot',
@@ -355,6 +372,73 @@ export const bugBountyRepos = [
     category: 'AI Red-Team & Scanners',
     purpose: 'Open-source multi-agent AI pentester coordinating recon, exploitation, and reporting agents automatically on authorized targets.',
     useWhen: 'Benchmarking agentic pentesting workflows against web targets.',
+  },
+
+  // AppSec, Scanners & Red-Team Suites
+  {
+    id: 'owasp-zap',
+    repo: 'zaproxy/zaproxy',
+    url: 'https://github.com/zaproxy/zaproxy',
+    category: 'AppSec, Scanners & Red-Team Suites',
+    purpose: 'OWASP web application security proxy & DAST scanner that intercepts, modifies, fuzzes, and replays browser HTTP/HTTPS traffic.',
+    useWhen: 'Full-featured open-source proxy & automated web scanner instead of paid Burp Pro.',
+  },
+  {
+    id: 'greenbone-openvas',
+    repo: 'greenbone/openvas-scanner',
+    url: 'https://github.com/greenbone/openvas-scanner',
+    category: 'AppSec, Scanners & Red-Team Suites',
+    purpose: 'Full open-source network vulnerability management engine that scans hosts/services, scores findings by severity, and tracks remediation.',
+    useWhen: 'Comprehensive network vulnerability assessment instead of commercial Nessus Pro.',
+  },
+  {
+    id: 'wazuh-siem',
+    repo: 'wazuh/wazuh',
+    url: 'https://github.com/wazuh/wazuh',
+    category: 'AppSec, Scanners & Red-Team Suites',
+    purpose: 'Unified open-source SIEM and XDR security platform for log collection, endpoint threat detection, integrity monitoring, and incident triage.',
+    useWhen: 'Blue-team detection engineering, lab monitoring, and purple-team validation.',
+  },
+  {
+    id: 'metasploit-framework',
+    repo: 'rapid7/metasploit-framework',
+    url: 'https://github.com/rapid7/metasploit-framework',
+    category: 'AppSec, Scanners & Red-Team Suites',
+    purpose: 'Industry-standard penetration testing & exploitation framework with modular exploits, auxiliary scanners, payloads, and post-exploitation sessions.',
+    useWhen: 'Authorized vulnerability verification and internal network lab testing.',
+  },
+  {
+    id: 'mitre-caldera',
+    repo: 'apache/caldera (MITRE Caldera)',
+    url: 'https://github.com/apache/caldera',
+    secondaryUrl: 'https://github.com/mitre/caldera',
+    category: 'AppSec, Scanners & Red-Team Suites',
+    purpose: 'MITRE’s automated adversary emulation platform that runs scripted MITRE ATT&CK chains to measure whether defenses detect real TTPs.',
+    useWhen: 'Adversary emulation and detection coverage testing in blue/purple-team exercises.',
+  },
+  {
+    id: 'aquasecurity-trivy',
+    repo: 'aquasecurity/trivy',
+    url: 'https://github.com/aquasecurity/trivy',
+    category: 'AppSec, Scanners & Red-Team Suites',
+    purpose: 'All-in-one cloud-native security scanner detecting CVEs, secrets, SBOM issues, and misconfigurations across Docker images, Kubernetes, and Terraform.',
+    useWhen: 'CI/CD container, IaC, and dependency auditing before production deploy.',
+  },
+  {
+    id: 'gophish',
+    repo: 'gophish/gophish',
+    url: 'https://github.com/gophish/gophish',
+    category: 'AppSec, Scanners & Red-Team Suites',
+    purpose: 'Self-hosted open-source phishing simulation framework for running controlled security-awareness campaigns and measuring click/submit metrics.',
+    useWhen: 'Authorized employee awareness training and social-engineering simulations.',
+  },
+  {
+    id: 'crackmapexec',
+    repo: 'byt3bl33d3r/CrackMapExec',
+    url: 'https://github.com/byt3bl33d3r/CrackMapExec',
+    category: 'AppSec, Scanners & Red-Team Suites',
+    purpose: 'Post-exploitation swiss army knife for internal Windows and Active Directory networks — enumerating hosts, lateral movement, and credential checks.',
+    useWhen: 'Internal AD lab assessments and lateral-movement auditing.',
   },
 
   // Proviesec Toolkit
