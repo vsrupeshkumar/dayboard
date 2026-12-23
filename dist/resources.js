@@ -150,6 +150,16 @@ export const extraExternalResources = [
       {label:'Hackathons', url:'https://resourcehive.dev/hackathons'}
     ],
     explanation:'Hand-picked courses, sheets, research papers, tools, and books for developers and students (298–327+ free resources across 16 shelves: DSA, CS Core, System Design, AI Engineering, Agent Skills SKILL.md, Open Source, Security, Cloud/DevOps). Also tracks step-by-step placement prep paths, live hackathon/program deadlines, and 70 student deals (Google AI Plus, GitHub Student Pack, Figma Education).'
+  },
+  {
+    id:'ext-free-hack-kit',
+    name:'Free Hack Kit',
+    url:'https://free-hack-kit.vercel.app/',
+    tag:'Cybersecurity · 69 OSS Security Tools',
+    sublinks:[
+      {label:'Curator @27_bishal', url:'https://x.com/27_bishal'}
+    ],
+    explanation:'69 free open-source cybersecurity & ethical hacking tools curated by @27_bishal (each paired with a copyable AI setup prompt for ChatGPT, Claude, or Gemini) across Learn (OWASP Top 10, Juice Shop, WebGoat, DVWA, Google CTF), Network (Nmap, Wireshark, Zeek, Suricata, Pi-hole, OpenSnitch), Websites (ZAP, Nuclei, ffuf, httpx, Subfinder, mitmproxy, testssl.sh), Code & Cloud (Gitleaks, TruffleHog, Semgrep, CodeQL, Trivy, Prowler, Falco), Files & Apps (CyberChef, Ghidra, radare2, JADX, Volatility 3, Binwalk, YARA), Defense (Wazuh, CrowdSec, Lynis, osquery, Sigma), Privacy (KeePassXC, Bitwarden, Cryptomator, VeraCrypt, age, mkcert), plus in-browser File Checksum (SHA-256), Hex Viewer, and Log Analyzer.'
   }
 ];
 
