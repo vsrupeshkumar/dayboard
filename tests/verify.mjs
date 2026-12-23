@@ -479,6 +479,33 @@ assert.ok(JSON.parse(localStorage.getItem('dayboard-opportunities-local-v1')).tw
     assert.ok(resText.includes(term), `#resources must mention ${term}`);
   }
   assert.ok(resMod.extraExternalResources.some(x => x.url === 'https://ossium.in/') && resMod.extraExternalResources.some(x => x.url === 'https://resourcehive.dev/') && resMod.extraExternalResources.some(x => x.url === 'https://free-hack-kit.vercel.app/'), 'extraExternalResources must include Ossium, ResourceHive, and Free Hack Kit');
+
+  const br = await mod('bug-bounty-repos.js');
+  assert.ok(Array.isArray(br.bugBountyRepos) && br.bugBountyRepos.length >= 45, 'Expected full bug bounty repo directory');
+  for (const entry of br.bugBountyRepos) {
+    assert.ok(entry.repo && entry.purpose && entry.category, `Repo entry missing required fields: ${entry.id}`);
+    assert.ok(/^https:\/\//.test(entry.url) && !entry.url.includes('…') && !entry.url.includes('...'), `Truncated or invalid URL: ${entry.url}`);
+  }
+  const byRepo = new Set(br.bugBountyRepos.map(r => r.repo));
+  for (const expected of [
+    '0xmaximus/Galaxy-Bugbounty-Checklist',
+    'swisskyrepo/PayloadsAllTheThings',
+    'danielmiessler/SecLists',
+    'six2dez/OneListForAll',
+    '1ndianl33t/Gf-Patterns',
+    'blacklanternsecurity/bbot',
+    '0x4m4/hexstrike-ai',
+    'Armur-Ai/Pentest-Swarm-AI',
+    'Proviesec/PSFuzz',
+    'dwisiswant0/awesome-oneliner-bugbounty',
+  ]) {
+    assert.ok(byRepo.has(expected), `Missing expected bug bounty repo: ${expected}`);
+  }
+  globalThis.location.hash = '#bounty-repos';
+  for (const fn of winListeners.get('hashchange') ?? []) fn();
+  const brText = textOf(idMap.get('content'));
+  assert.ok(navHtml.includes('data-section="bounty-repos"'), 'index.html must include bounty-repos nav link');
+  assert.ok(brText.includes('Bug bounty GitHub repos') && brText.includes('PayloadsAllTheThings') && (brText.includes('HexStrike') || brText.includes('hexstrike-ai')), '#bounty-repos route must render repos and explanations');
 }
 
 idMap.clear();

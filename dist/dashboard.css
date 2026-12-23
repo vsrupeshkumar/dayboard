@@ -963,5 +963,7 @@ dialog p{color:var(--muted)}
 .extra-res-desc{min-width:0}
 .extra-res-desc strong{display:block;font-size:.95rem;color:var(--ink);margin-bottom:4px}
 .extra-res-desc p{margin:0;color:var(--muted);font-size:.86rem;line-height:1.52}
-@media(max-width:760px){.extra-res-row{grid-template-columns:1fr;gap:10px}}
+.bounty-repo-detail{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.bounty-repo-detail .tab-btn{flex-shrink:0}
+@media(max-width:760px){.extra-res-row{grid-template-columns:1fr;gap:10px}.bounty-repo-detail{flex-direction:column}}
 @media(max-width:1050px){.live-clock{display:none}}
