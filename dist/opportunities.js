@@ -215,6 +215,19 @@ export const researchCollaborations = [
     verified:false,
     checked:'2026-12-09',
     strategy:'Confirm exact research question & paper title with Sophia, set up shared Overleaf + experiment tracking repo, divide theorem/eval/ablation ownership cleanly, and align submission + student travel grant deadlines.'
+  },
+  {
+    id:'collab-neurips',
+    collaborator:'NeurIPS Collaborators',
+    country:'Global · NeurIPS',
+    title:'NeurIPS Research Paper Collaboration',
+    paperTitle:'NeurIPS Submission Track — Manuscript & Experiments',
+    venue:'NeurIPS (Conference / Workshops · OpenReview)',
+    status:'planning',
+    verified:true,
+    source:'https://neurips.cc/',
+    checked:'2026-12-23',
+    strategy:'Align core NeurIPS research question, co-author split, baseline experiments, ablations, and reproducibility checklist; draft double-blind OpenReview LaTeX manuscript ahead of abstract and full-paper deadlines.'
   }
 ];
 

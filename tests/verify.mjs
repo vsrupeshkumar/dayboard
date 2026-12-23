@@ -217,8 +217,9 @@ for (const item of atlas.atlasOpportunities) {
 }
 assert.ok(opp.bugBountyStrategies.length >= 2 && opp.bugBountyStrategies.every(b => b.strategy?.length > 15));
 assert.ok(opp.studyStrategies.length >= 2 && opp.studyStrategies.every(s => s.strategy?.length > 15));
-assert.equal(opp.researchCollaborations.length, 2);
-assert.ok(opp.researchCollaborations.every(c => c.collaborator && c.country === 'France' && c.strategy?.length > 15));
+assert.equal(opp.researchCollaborations.length, 3);
+assert.ok(opp.researchCollaborations.every(c => c.collaborator && c.country && c.strategy?.length > 15));
+assert.ok(opp.researchCollaborations.some(c => c.id === 'collab-neurips' && c.venue.includes('NeurIPS')));
 assert.equal(opp.isValidIsoDate('2026-02-30'), false);
 assert.equal(opp.isValidIsoDate('2026-12-09'), true);
 assert.equal(opp.displayDate('2026-02-30'), '2026-02-30');

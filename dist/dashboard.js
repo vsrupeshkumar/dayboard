@@ -1433,17 +1433,17 @@ function showStudy(openId) {
       primaryUrl:url
     };
   });
-  const collabBox = note('Research collaborations · France (Mathilde & Sophia)',`${namedCollabCount}/${researchCollaborations.length} titled · ${openCollabCount} active`,true);
+  const collabBox = note('Research collaborations · NeurIPS, Mathilde & Sophia',`${namedCollabCount}/${researchCollaborations.length} titled · ${openCollabCount} active`,true);
   collabBox.id = 'research-collabs';
   collabBox.open = !openId || openId === 'research-collabs';
   collabBox.append(renderOppCards(collabCards));
-  addForm(collabBox,'Update paper details in plain text','mathilde or sophia | Paper title | Venue (e.g. NeurIPS Workshop) | YYYY-MM-DD | https://overleaf-or-repo | Notes',lines => {
+  addForm(collabBox,'Update paper details in plain text','neurips, mathilde, or sophia | Paper title | Venue (e.g. NeurIPS Workshop) | YYYY-MM-DD | https://overleaf-or-repo | Notes',lines => {
     const parsed = lines.map(line => line.split('|').map(v => v.trim()));
     for (const parts of parsed) {
       const who = (parts[0] ?? '').toLowerCase();
-      const targetId = who.includes('mathilde') ? 'collab-mathilde' : who.includes('sophia') ? 'collab-sophia' : '';
+      const targetId = who.includes('neurips') ? 'collab-neurips' : who.includes('mathilde') ? 'collab-mathilde' : who.includes('sophia') ? 'collab-sophia' : '';
       if (!targetId || !parts[1] || !isValidIsoDate(parts[3] ?? '') || (parts[4] && !/^https?:\/\//.test(parts[4]))) {
-        return 'Use: Mathilde (or Sophia) | Paper title | Target venue | YYYY-MM-DD (optional) | https://link (optional) | Notes';
+        return 'Use: NeurIPS (or Mathilde / Sophia) | Paper title | Target venue | YYYY-MM-DD (optional) | https://link (optional) | Notes';
       }
       local.collabDetails[targetId] = {
         paperTitle:parts[1],
