@@ -120,6 +120,39 @@ export const defaultBucketList = [
   }
 ];
 
+export const extraExternalResources = [
+  {
+    id:'ext-ossium',
+    name:'Ossium',
+    url:'https://ossium.in/',
+    tag:'Open Source Hub · Free (No Login)',
+    sublinks:[
+      {label:'Search Home', url:'https://ossium.in/home'},
+      {label:'Bounties', url:'https://ossium.in/home/bounties'},
+      {label:'Issues', url:'https://ossium.in/home/issues'},
+      {label:'GSoC Orgs', url:'https://ossium.in/home/gsoc'},
+      {label:'YC OSS', url:'https://ossium.in/home/yc-oss'},
+      {label:'Repo Analyzer', url:'https://ossium.in/home/repo-analyzer'}
+    ],
+    explanation:'The ultimate hub for open-source contributors (1,500+ developers, free & no login required). Discover hand-picked open-source projects, good first issues, trending repos, YC-backed OSS, GSoC orgs, OSS programs, Web3/self-hostable repos, and open-source bounties — plus built-in Repo Analyzer, Alerts, Timelines, GitHub Selfbot, and Ossistant.'
+  },
+  {
+    id:'ext-resourcehive',
+    name:'ResourceHive',
+    url:'https://resourcehive.dev/',
+    tag:'Curated Dev Resources · Free (No Login)',
+    sublinks:[
+      {label:'Browse All (327+)', url:'https://resourcehive.dev/explore'},
+      {label:'Placement Prep', url:'https://resourcehive.dev/paths/placement-prep'},
+      {label:'This Week', url:'https://resourcehive.dev/this-week'},
+      {label:'Student Deals (70)', url:'https://resourcehive.dev/student-deals'},
+      {label:'Agent Skills', url:'https://resourcehive.dev/s/agent-skills'},
+      {label:'Hackathons', url:'https://resourcehive.dev/hackathons'}
+    ],
+    explanation:'Hand-picked courses, sheets, research papers, tools, and books for developers and students (298–327+ free resources across 16 shelves: DSA, CS Core, System Design, AI Engineering, Agent Skills SKILL.md, Open Source, Security, Cloud/DevOps). Also tracks step-by-step placement prep paths, live hackathon/program deadlines, and 70 student deals (Google AI Plus, GitHub Student Pack, Figma Education).'
+  }
+];
+
 function loadState() {
   try {
     const raw = JSON.parse(localStorage.getItem(RESOURCES_KEY) || '{}');
@@ -347,27 +380,71 @@ export function showResources(panel) {
     preserveScroll(() => { panel.replaceChildren(); showResources(panel); });
   });
 
-  // 4. Saved Extra Resources (Custom links under Resources)
-  const resHead = el('h3', 'Saved Game Dev & Engineering Resources');
+  // 4. Extra Resources Box (Left: navigation link, Side: explanation of what the external site is for)
+  const extraHead = el('h3', 'Extra Resources');
+  const extraIntro = el('p', 'External developer & open-source platforms: navigation link on the left, plain-text explanation of what the site is for alongside it.', 'meta');
+  const extraBox = el('div', '', 'extra-res-box');
+
+  const appendExtraRow = (entry, customId = '') => {
+    const row = el('div', '', 'extra-res-row');
+    const navCol = el('div', '', 'extra-res-nav');
+    const mainLink = extLink(entry.name + ' ↗', entry.url);
+    mainLink.className = 'extra-res-link';
+    navCol.append(mainLink);
+    if (entry.sublinks?.length) {
+      const subWrap = el('div', '', 'extra-res-sublinks');
+      for (const s of entry.sublinks) subWrap.append(extLink(s.label, s.url));
+      navCol.append(subWrap);
+    }
+    if (customId) {
+      const rem = el('button', 'Remove', 'danger-quiet');
+      rem.type = 'button';
+      rem.addEventListener('click', () => {
+        st.customResources = st.customResources.filter(x => x.id !== customId);
+        saveState(st);
+        preserveScroll(() => { panel.replaceChildren(); showResources(panel); });
+      });
+      navCol.append(rem);
+    }
+
+    const descCol = el('div', '', 'extra-res-desc');
+    const titleLine = el('div', '', 'row-actions');
+    titleLine.append(el('strong', entry.name));
+    if (entry.tag) titleLine.append(el('span', entry.tag, 'pill'));
+    descCol.append(titleLine, el('p', entry.explanation || entry.url));
+
+    row.append(navCol, descCol);
+    extraBox.append(row);
+  };
+
+  for (const ext of extraExternalResources) appendExtraRow(ext);
+  for (const r of st.customResources) {
+    appendExtraRow({name: r.title, url: r.url, tag: r.tag || 'Extra Resource', explanation: r.explanation || 'Custom external resource saved in this browser.'}, r.id);
+  }
+
   const resForm = el('form', '', 'cc-inline');
   const resTitle = el('input');
   resTitle.type = 'text';
   resTitle.required = true;
-  resTitle.placeholder = 'Resource title (e.g. Unreal Engine Android Packaging Guide, Blender-to-Roblox Rigging)…';
+  resTitle.placeholder = 'External site name (e.g. Roadmap.sh, Shadertoy)…';
   resTitle.setAttribute('aria-label', 'Resource title');
   const resUrl = el('input');
   resUrl.type = 'url';
   resUrl.required = true;
   resUrl.placeholder = 'https://...';
   resUrl.setAttribute('aria-label', 'Resource URL');
+  const resExplain = el('input');
+  resExplain.type = 'text';
+  resExplain.placeholder = 'What this external site is for (plain-text explanation)…';
+  resExplain.setAttribute('aria-label', 'Resource explanation');
   const resTag = el('input');
   resTag.type = 'text';
-  resTag.placeholder = 'Tag (Unreal Engine, Blender, Roblox, Steam…)';
+  resTag.placeholder = 'Tag (OSS, Game Dev…)';
   resTag.setAttribute('aria-label', 'Resource tag');
-  resTag.style.maxWidth = '210px';
-  const resBtn = el('button', '+ Save Resource', 'primary');
+  resTag.style.maxWidth = '170px';
+  const resBtn = el('button', '+ Add Extra Resource', 'primary');
   resBtn.type = 'submit';
-  resForm.append(resTitle, resUrl, resTag, resBtn);
+  resForm.append(resTitle, resUrl, resExplain, resTag, resBtn);
   resForm.addEventListener('submit', e => {
     e.preventDefault();
     const t = resTitle.value.trim();
@@ -377,29 +454,12 @@ export function showResources(panel) {
       id: 'res-' + (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : Date.now()),
       title: t,
       url: u,
-      tag: resTag.value.trim() || 'Resource'
+      explanation: resExplain.value.trim(),
+      tag: resTag.value.trim() || 'Extra Resource'
     });
     saveState(st);
     preserveScroll(() => { panel.replaceChildren(); showResources(panel); });
   });
-
-  const resList = el('ul', '', 'cc-defer-list');
-  if (!st.customResources.length) {
-    resList.append(el('li', 'Add custom tutorials, SDK docs, asset packs, or publishing checklists above.', 'meta'));
-  } else {
-    for (const r of st.customResources) {
-      const li = el('li');
-      const rem = el('button', 'Remove', 'danger-quiet');
-      rem.type = 'button';
-      rem.addEventListener('click', () => {
-        st.customResources = st.customResources.filter(x => x.id !== r.id);
-        saveState(st);
-        preserveScroll(() => { panel.replaceChildren(); showResources(panel); });
-      });
-      li.append(el('span', r.tag + ' ', 'pill'), ' ', extLink(r.title + ' ↗', r.url), ' ', rem);
-      resList.append(li);
-    }
-  }
 
   panel.append(
     head,
@@ -412,8 +472,9 @@ export function showResources(panel) {
     filterBar,
     bucketTbl,
     addForm,
-    resHead,
-    resForm,
-    resList
+    extraHead,
+    extraIntro,
+    extraBox,
+    resForm
   );
 }

@@ -475,9 +475,10 @@ assert.ok(JSON.parse(localStorage.getItem('dayboard-opportunities-local-v1')).tw
   globalThis.location.hash = '#resources';
   for (const fn of winListeners.get('hashchange') ?? []) fn();
   const resText = textOf(idMap.get('content'));
-  for (const term of ['Roblox Game Dev', 'Play Store', 'iOS App Store', 'Steam', 'Browser Game', 'Unreal Engine', 'Blender', 'Bucket List']) {
+  for (const term of ['Roblox Game Dev', 'Play Store', 'iOS App Store', 'Steam', 'Browser Game', 'Unreal Engine', 'Blender', 'Bucket List', 'Extra Resources', 'Ossium', 'ResourceHive']) {
     assert.ok(resText.includes(term), `#resources must mention ${term}`);
   }
+  assert.ok(resMod.extraExternalResources.some(x => x.url === 'https://ossium.in/') && resMod.extraExternalResources.some(x => x.url === 'https://resourcehive.dev/'), 'extraExternalResources must include Ossium and ResourceHive');
 }
 
 idMap.clear();

@@ -950,4 +950,18 @@ dialog p{color:var(--muted)}
 .cc-stat.critical{background:#fef6e4;border-color:#f0d494;color:#8a5a00}
 .cc-stat.late,.cc-stat.deferred,.cc-stat.missed{background:#fff1f2;border-color:#f7c5cb;color:#b42336}
 .cc-defer-list{margin:6px 0 0;padding-left:18px;display:grid;gap:4px;font-size:.88rem}
+.extra-res-box{margin:10px 0 14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow-sm);overflow:hidden}
+.extra-res-row{display:grid;grid-template-columns:minmax(210px,270px) minmax(0,1fr);gap:16px;align-items:start;padding:14px 16px;border-bottom:1px solid #eee8db}
+.extra-res-row:last-child{border-bottom:0}
+.extra-res-nav{display:grid;gap:7px;align-content:start}
+.extra-res-link{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 13px;border-radius:11px;background:linear-gradient(180deg,#3356d9 0%,#1f3da8 60%,#162c82 100%);border:1px solid #1c3696;color:#fff;text-decoration:none;font-size:.84rem;font-weight:700;transform:perspective(520px) rotateX(7deg);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 4px 0 #0f2066,0 8px 16px rgba(22,44,130,.24);transition:transform .16s ease,box-shadow .16s ease}
+.extra-res-link:hover{color:#fff;background:linear-gradient(180deg,#3d61e6 0%,#2445bd 60%,#1a3394 100%);transform:perspective(520px) rotateX(11deg) translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.48),0 6px 0 #0f2066,0 12px 22px rgba(22,44,130,.32)}
+.extra-res-link:active{transform:perspective(520px) rotateX(2deg) translateY(3px);box-shadow:0 1px 0 #0f2066}
+.extra-res-sublinks{display:flex;flex-wrap:wrap;gap:5px}
+.extra-res-sublinks a{font-size:.74rem;padding:3px 8px;border-radius:999px;background:var(--surface-soft);border:1px solid var(--line);color:var(--cobalt);text-decoration:none;font-weight:600}
+.extra-res-sublinks a:hover{background:#eef2ff;border-color:#c7d2fe;color:var(--cobalt-dark)}
+.extra-res-desc{min-width:0}
+.extra-res-desc strong{display:block;font-size:.95rem;color:var(--ink);margin-bottom:4px}
+.extra-res-desc p{margin:0;color:var(--muted);font-size:.86rem;line-height:1.52}
+@media(max-width:760px){.extra-res-row{grid-template-columns:1fr;gap:10px}}
 @media(max-width:1050px){.live-clock{display:none}}
