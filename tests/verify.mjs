@@ -469,6 +469,15 @@ assert.ok(JSON.parse(localStorage.getItem('dayboard-opportunities-local-v1')).tw
   assert.ok(Object.keys(hlMod.hubFacts).length >= 20, 'hubFacts should cover >= 20 hackathons');
   const agentData = JSON.parse(await fs.readFile(path.join(dist, 'agent.json'), 'utf8'));
   assert.equal(agentData.hackathons.length, opp.hackathons.length, 'agent.json hackathons must match opportunities.js');
+
+  const resMod = await mod('resources.js');
+  assert.ok(resMod.defaultBucketList.length >= 6, 'bucket list must include core game dev goals');
+  globalThis.location.hash = '#resources';
+  for (const fn of winListeners.get('hashchange') ?? []) fn();
+  const resText = textOf(idMap.get('content'));
+  for (const term of ['Roblox Game Dev', 'Play Store', 'iOS App Store', 'Steam', 'Browser Game', 'Unreal Engine', 'Blender', 'Bucket List']) {
+    assert.ok(resText.includes(term), `#resources must mention ${term}`);
+  }
 }
 
 idMap.clear();

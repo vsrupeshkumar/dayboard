@@ -8,6 +8,7 @@ export const nicheSpaces = [
   {id:'security', label:'Bug Bounty & Security', icon:'◈', keywords:/bounty|cve|vuln|xss|idor|ssrf|pentest|ctf|audit|juspay/i},
   {id:'study', label:'College & DSA', icon:'▤', keywords:/dsa|leetcode|exam|assignment|semester|cgpa|lab|quiz|syllabus|college/i},
   {id:'social', label:'Social & Content', icon:'✎', keywords:/tweet|thread|post|blog|youtube|video|content|newsletter|x\.com/i},
+  {id:'gamedev', label:'Game Dev & Bucket List', icon:'🎮', keywords:/roblox|unreal|blender|steam|play\s*store|app\s*store|browser\s*game|webgl|luau|fbx|glb|game\s*dev/i},
   {id:'ideas', label:'Ideas & Scratchpad', icon:'✦', keywords:/idea|maybe|someday|brainstorm|note|build|app|saas/i}
 ];
 

@@ -13,12 +13,14 @@ import {mountClock,startAgent,showAgent,showRepos,showAccounts,showSocial,showRe
 import {showExplore,showCalendar,showPersonal} from './hub.js';
 import {hiringTrackerMeta,hiringCategories,hiringHackathons} from './hiring-hackathons.js';
 import {showWorkspace} from './workspace.js';
+import {showResources} from './resources.js';
 import {mountDailyReminder} from './daily-reminder.js';
 import {mountShowcase} from './showcase.js';
 
 const sections = [
   ['radar','Catch-up radar','Urgent & today','⚡'],
   ['workspace','Workspaces & messy inbox','Auto-triage into niche spaces','🗂'],
+  ['resources','Resources & Game Dev','Unreal, Blender, Roblox & Bucket list','🎮'],
   ['hackathons','Hackathons','Deadline queue','◷'],
   ['hiring','Hiring hackathons','84 yearly India programs','💼'],
   ['open-source','Open source contributions','Programs & organizations','◇'],
@@ -2487,7 +2489,7 @@ function showMap() {
 }
 const commandCtx = {events:() => getEvents(),collaborations:researchCollaborations};
 const commandView = show => () => show($('content'),commandCtx);
-const views = {'agent':commandView(showAgent),'repos':commandView(showRepos),'accounts':commandView(showAccounts),'social':commandView(showSocial),'research':commandView(showResearch),'radar':showRadar,'workspace':() => showWorkspace($('content')),'hackathons':showHackathons,'hiring':showHiringHackathons,'open-source':showOpen,'bug-bounty':showBug,'study':showStudy,'twitter-linkedin':showTwitterLinkedin,'niche-pro':showNichePro,'atlas':showAtlas,'map':showMap,'explore':() => showExplore($('content')),'calendar':(eventId,_org) => showCalendar($('content'),eventId),'personal':() => showPersonal($('content'))};
+const views = {'agent':commandView(showAgent),'repos':commandView(showRepos),'accounts':commandView(showAccounts),'social':commandView(showSocial),'research':commandView(showResearch),'radar':showRadar,'workspace':() => showWorkspace($('content')),'resources':() => showResources($('content')),'hackathons':showHackathons,'hiring':showHiringHackathons,'open-source':showOpen,'bug-bounty':showBug,'study':showStudy,'twitter-linkedin':showTwitterLinkedin,'niche-pro':showNichePro,'atlas':showAtlas,'map':showMap,'explore':() => showExplore($('content')),'calendar':(eventId,_org) => showCalendar($('content'),eventId),'personal':() => showPersonal($('content'))};
 function render(section,openId,organizationId) {
   active = Object.hasOwn(views,section) ? section : 'radar';
   $('content').replaceChildren();

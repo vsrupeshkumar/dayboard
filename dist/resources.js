@@ -1,0 +1,419 @@
+const RESOURCES_KEY = 'dayboard-resources-v1';
+
+export const gameDevEngines = [
+  {
+    id:'unreal-engine',
+    name:'Unreal Engine (UE5)',
+    role:'Primary Game Engine · PC, Mobile & High-End 3D',
+    summary:'Blueprints visual scripting + C++ gameplay systems, Lumen/Nanite rendering, Enhanced Input, and cross-platform packaging for Steam, Google Play Store, and iOS App Store.',
+    url:'https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-5-documentation',
+    linkLabel:'UE Docs ↗'
+  },
+  {
+    id:'blender',
+    name:'Blender 3D',
+    role:'3D Modeling, Rigging, Sculpting & Texturing',
+    summary:'Create low/high-poly meshes, UV maps, PBR materials, armatures, and animations, then export cleanly via FBX (for Unreal Engine & Roblox Studio) and glTF/GLB (for Browser Games).',
+    url:'https://docs.blender.org/manual/en/latest/',
+    linkLabel:'Blender Manual ↗'
+  },
+  {
+    id:'roblox-studio',
+    name:'Roblox Game Dev (Roblox Studio)',
+    role:'Under Game Development · UGC & Live Multiplayer',
+    summary:'Build and publish multiplayer experiences in Luau using Roblox Studio, import custom 3D models & rigs from Blender, configure Creator Hub analytics/badges, and ship toward DevEx.',
+    url:'https://create.roblox.com/docs',
+    linkLabel:'Roblox Creator Docs ↗'
+  }
+];
+
+export const publishingStores = [
+  {
+    id:'play-store',
+    name:'Google Play Store',
+    category:'Mobile · Android',
+    stack:'Unreal Engine + Blender',
+    summary:'Package signed `.aab` Android App Bundles in Unreal Engine, configure Play Console store listings, age ratings, closed testing tracks, and Play Games Services.',
+    url:'https://play.google.com/console/about/',
+    linkLabel:'Play Console ↗'
+  },
+  {
+    id:'ios-app-store',
+    name:'iOS App Store',
+    category:'Mobile · iOS / iPadOS',
+    stack:'Unreal Engine + Blender',
+    summary:'Build and archive `.ipa` binaries via Unreal Engine + Xcode, set up TestFlight beta builds, provisioning profiles, and submit for App Store Review.',
+    url:'https://developer.apple.com/app-store-connect/',
+    linkLabel:'App Store Connect ↗'
+  },
+  {
+    id:'steam',
+    name:'Steam',
+    category:'PC · Windows / Linux',
+    stack:'Unreal Engine + Blender',
+    summary:'Set up Steamworks partner app ID, SteamPipe depots/builds, Steam Input/Achievements SDK integration, Coming Soon wishlist page, and full PC launch.',
+    url:'https://partner.steamgames.com/',
+    linkLabel:'Steamworks ↗'
+  },
+  {
+    id:'browser-game',
+    name:'Browser Game',
+    category:'Web · Instant Play',
+    stack:'Blender (.glb) + WebGL / HTML5 / Unreal / Three.js',
+    summary:'Ship an instant zero-install browser game on itch.io, CrazyGames, Poki, or your own static domain using Blender `.glb` 3D assets and WebGL/WebGPU.',
+    url:'https://itch.io/developers',
+    linkLabel:'itch.io Dev ↗'
+  },
+  {
+    id:'roblox-platform',
+    name:'Roblox Game Dev (Roblox)',
+    category:'Game Development · Roblox Platform',
+    stack:'Roblox Studio (Luau) + Blender',
+    summary:'Publish a playable public Roblox experience under Game Development with custom Blender meshes, Luau game loop, Gamepasses, and live retention telemetry.',
+    url:'https://create.roblox.com/',
+    linkLabel:'Creator Hub ↗'
+  }
+];
+
+export const defaultBucketList = [
+  {
+    id:'bl-unreal-blender-core',
+    category:'Game Development · Engine & 3D',
+    platform:'Unreal Engine & Blender',
+    title:'Master Unreal Engine + Blender asset pipeline (model, rig, UV, PBR → UE5 packaged build)',
+    note:'Create original 3D character/environment in Blender and bring it cleanly into Unreal Engine with working gameplay.'
+  },
+  {
+    id:'bl-roblox-game-dev',
+    category:'Game Development · Roblox Game Dev',
+    platform:'Roblox Game Dev',
+    title:'Build and publish a complete Roblox game (Roblox Studio + Luau + Blender 3D assets)',
+    note:'Dedicated Roblox Game Dev milestone: playable core loop, UI, saves/DataStore, and public Roblox release.'
+  },
+  {
+    id:'bl-play-store',
+    category:'Game Development · Stores & Publishing',
+    platform:'Play Store',
+    title:'Ship an Unreal Engine + Blender game to Google Play Store',
+    note:'Generate signed AAB build, pass Play Console closed testing, and publish live on Google Play Store.'
+  },
+  {
+    id:'bl-ios-app-store',
+    category:'Game Development · Stores & Publishing',
+    platform:'iOS App Store',
+    title:'Ship an Unreal Engine + Blender game to iOS App Store',
+    note:'Archive iOS build via Xcode, run TestFlight beta, and publish live on Apple iOS App Store.'
+  },
+  {
+    id:'bl-steam',
+    category:'Game Development · Stores & Publishing',
+    platform:'Steam',
+    title:'Launch an Unreal Engine + Blender PC game on Steam',
+    note:'Register Steamworks App ID, upload SteamPipe builds, add achievements/store capsule art, and release on Steam.'
+  },
+  {
+    id:'bl-browser-game',
+    category:'Game Development · Stores & Publishing',
+    platform:'Browser Game',
+    title:'Publish a playable Browser Game using Blender 3D assets (WebGL / HTML5 / itch.io)',
+    note:'Optimize Blender .glb assets for 60 FPS in-browser play and deploy live as an instant Browser Game.'
+  }
+];
+
+function loadState() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(RESOURCES_KEY) || '{}');
+    return {
+      checked: raw.checked && typeof raw.checked === 'object' ? raw.checked : {},
+      notes: raw.notes && typeof raw.notes === 'object' ? raw.notes : {},
+      custom: Array.isArray(raw.custom) ? raw.custom : [],
+      customResources: Array.isArray(raw.customResources) ? raw.customResources : [],
+      filter: typeof raw.filter === 'string' ? raw.filter : 'all'
+    };
+  } catch {
+    return {checked:{}, notes:{}, custom:[], customResources:[], filter:'all'};
+  }
+}
+
+function saveState(st) {
+  try { localStorage.setItem(RESOURCES_KEY, JSON.stringify(st)); } catch {}
+}
+
+function el(tag, text = '', cls = '') {
+  const n = document.createElement(tag);
+  if (text) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+}
+
+function extLink(label, url) {
+  const a = el('a', label);
+  a.href = url;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  return a;
+}
+
+function preserveScroll(fn) {
+  const x = typeof window !== 'undefined' ? window.scrollX : 0;
+  const y = typeof window !== 'undefined' ? window.scrollY : 0;
+  fn();
+  if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') window.scrollTo(x, y);
+}
+
+export function showResources(panel) {
+  const st = loadState();
+  const allBucket = [...defaultBucketList, ...st.custom];
+  const doneCount = allBucket.filter(it => Boolean(st.checked[it.id])).length;
+
+  const head = el('div', '', 'section-head');
+  const titleWrap = el('div', '', 'row-actions');
+  if (typeof document !== 'undefined') {
+    const badge = document.createElement('img');
+    badge.src = './assets/3d/gamedev.webp';
+    badge.alt = '';
+    badge.width = 40;
+    badge.height = 40;
+    badge.style.cssText = 'border-radius:10px;object-fit:cover;box-shadow:0 6px 14px rgba(17,23,45,.22)';
+    titleWrap.append(badge);
+  }
+  titleWrap.append(el('h2', 'Resources, Game Development & Bucket List'));
+  head.append(titleWrap);
+
+  const intro = el(
+    'p',
+    'Central Game Development resources & shipping Bucket List: build with Unreal Engine, Blender, and Roblox Game Dev, and ship across Google Play Store, iOS App Store, Steam, and Browser Games.'
+  );
+
+  // 1. Game Development Engines & Tooling
+  const engineHead = el('h3', 'Game Development Stack · Unreal Engine, Blender & Roblox Game Dev');
+  const engineGrid = el('div', '', 'opp-grid');
+  for (const eng of gameDevEngines) {
+    const card = el('article', '', 'opp-card');
+    const top = el('div', '', 'opp-card-top');
+    top.append(el('span', eng.role, 'pill verified'));
+    card.append(top, el('h4', eng.name, 'opp-card-title'), el('p', eng.summary, 'opp-card-sub'));
+    const foot = el('div', '', 'opp-card-foot');
+    foot.append(extLink(eng.linkLabel, eng.url));
+    card.append(foot);
+    engineGrid.append(card);
+  }
+
+  // 2. Target Storefronts & Platforms
+  const storeHead = el('h3', 'Publishing Targets · Play Store, iOS App Store, Steam, Browser Game & Roblox');
+  const storeGrid = el('div', '', 'opp-grid');
+  for (const store of publishingStores) {
+    const card = el('article', '', 'opp-card');
+    const top = el('div', '', 'opp-card-top');
+    top.append(el('span', store.category, 'pill'), el('span', store.stack, 'pill upcoming'));
+    card.append(top, el('h4', store.name, 'opp-card-title'), el('p', store.summary, 'opp-card-sub'));
+    const foot = el('div', '', 'opp-card-foot');
+    foot.append(extLink(store.linkLabel, store.url));
+    card.append(foot);
+    storeGrid.append(card);
+  }
+
+  // 3. Bucket List with Tick-Mark Checkboxes
+  const bucketHead = el('div', '', 'section-head');
+  bucketHead.append(
+    el('h3', 'Game Dev & Shipping Bucket List'),
+    el('span', `${doneCount} / ${allBucket.length} ticked`, 'pill ' + (doneCount === allBucket.length ? 'done' : 'upcoming'))
+  );
+
+  const filterBar = el('div', '', 'chip-bar');
+  const filterDefs = [
+    ['all', `All (${allBucket.length})`],
+    ['todo', `Remaining (${allBucket.length - doneCount})`],
+    ['done', `Ticked (${doneCount})`],
+    ['roblox', 'Roblox Game Dev'],
+    ['stores', 'Play Store · iOS · Steam · Browser'],
+    ['tools', 'Unreal Engine & Blender']
+  ];
+  for (const [key, label] of filterDefs) {
+    const chip = el('button', label, 'chip');
+    chip.type = 'button';
+    chip.setAttribute('aria-pressed', String(st.filter === key));
+    chip.addEventListener('click', () => {
+      st.filter = key;
+      saveState(st);
+      preserveScroll(() => { panel.replaceChildren(); showResources(panel); });
+    });
+    filterBar.append(chip);
+  }
+
+  const visibleBucket = allBucket.filter(it => {
+    const ticked = Boolean(st.checked[it.id]);
+    if (st.filter === 'todo') return !ticked;
+    if (st.filter === 'done') return ticked;
+    if (st.filter === 'roblox') return /roblox/i.test(it.platform + ' ' + it.title + ' ' + it.category);
+    if (st.filter === 'stores') return /play store|app store|steam|browser/i.test(it.platform + ' ' + it.title);
+    if (st.filter === 'tools') return /unreal|blender/i.test(it.platform + ' ' + it.title);
+    return true;
+  });
+
+  const bucketTbl = el('table');
+  const thead = el('thead');
+  const hr = el('tr');
+  for (const h of ['Tick', 'Target / Platform', 'Bucket List Goal (Game Development)', 'Progress Notes', '']) hr.append(el('th', h));
+  thead.append(hr);
+  const tbody = el('tbody');
+
+  for (const item of visibleBucket) {
+    const ticked = Boolean(st.checked[item.id]);
+    const tr = el('tr');
+
+    const tickTd = el('td');
+    const lbl = el('label', '', 'cc-check');
+    const cb = el('input');
+    cb.type = 'checkbox';
+    cb.checked = ticked;
+    cb.setAttribute('aria-label', 'Mark complete: ' + item.title);
+    cb.addEventListener('change', () => {
+      st.checked[item.id] = cb.checked;
+      saveState(st);
+      preserveScroll(() => { panel.replaceChildren(); showResources(panel); });
+    });
+    lbl.append(cb, el('span', ticked ? 'Done ✓' : 'Todo', 'pill ' + (ticked ? 'done' : '')));
+    tickTd.append(lbl);
+
+    const platTd = el('td');
+    platTd.append(el('strong', item.platform || 'Game Dev'), el('span', item.category || 'Game Development', 'meta'));
+
+    const goalTd = el('td');
+    const titleEl = el('strong', item.title);
+    if (ticked) titleEl.style.textDecoration = 'line-through';
+    goalTd.append(titleEl);
+    if (item.note) goalTd.append(el('span', item.note, 'meta'));
+
+    const noteTd = el('td');
+    const noteIn = el('input');
+    noteIn.type = 'text';
+    noteIn.value = st.notes[item.id] ?? '';
+    noteIn.placeholder = 'Build link, milestone, store URL…';
+    noteIn.setAttribute('aria-label', 'Notes for ' + item.title);
+    noteIn.addEventListener('change', () => {
+      st.notes[item.id] = noteIn.value.trim();
+      saveState(st);
+    });
+    noteTd.append(noteIn);
+
+    const actTd = el('td');
+    if (item.custom) {
+      const rem = el('button', 'Remove', 'danger-quiet');
+      rem.type = 'button';
+      rem.addEventListener('click', () => {
+        st.custom = st.custom.filter(x => x.id !== item.id);
+        delete st.checked[item.id];
+        delete st.notes[item.id];
+        saveState(st);
+        preserveScroll(() => { panel.replaceChildren(); showResources(panel); });
+      });
+      actTd.append(rem);
+    }
+
+    tr.append(tickTd, platTd, goalTd, noteTd, actTd);
+    tbody.append(tr);
+  }
+  bucketTbl.append(thead, tbody);
+
+  // Add custom bucket list goal form
+  const addForm = el('form', '', 'cc-inline');
+  const goalInput = el('input');
+  goalInput.type = 'text';
+  goalInput.required = true;
+  goalInput.placeholder = 'Add bucket list milestone (e.g. Ship co-op horror game on Steam with Unreal Engine 5)…';
+  goalInput.setAttribute('aria-label', 'New bucket list item');
+  const platInput = el('input');
+  platInput.type = 'text';
+  platInput.placeholder = 'Platform (Play Store, iOS, Steam, Browser, Roblox)…';
+  platInput.setAttribute('aria-label', 'Platform or stack');
+  platInput.style.maxWidth = '240px';
+  const addBtn = el('button', '+ Add to Bucket List', 'primary');
+  addBtn.type = 'submit';
+  addForm.append(goalInput, platInput, addBtn);
+  addForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const t = goalInput.value.trim();
+    if (!t) return;
+    st.custom.push({
+      id: 'bl-custom-' + (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : Date.now()),
+      category: 'Game Development · Custom',
+      platform: platInput.value.trim() || 'Game Development',
+      title: t,
+      note: '',
+      custom: true
+    });
+    saveState(st);
+    preserveScroll(() => { panel.replaceChildren(); showResources(panel); });
+  });
+
+  // 4. Saved Extra Resources (Custom links under Resources)
+  const resHead = el('h3', 'Saved Game Dev & Engineering Resources');
+  const resForm = el('form', '', 'cc-inline');
+  const resTitle = el('input');
+  resTitle.type = 'text';
+  resTitle.required = true;
+  resTitle.placeholder = 'Resource title (e.g. Unreal Engine Android Packaging Guide, Blender-to-Roblox Rigging)…';
+  resTitle.setAttribute('aria-label', 'Resource title');
+  const resUrl = el('input');
+  resUrl.type = 'url';
+  resUrl.required = true;
+  resUrl.placeholder = 'https://...';
+  resUrl.setAttribute('aria-label', 'Resource URL');
+  const resTag = el('input');
+  resTag.type = 'text';
+  resTag.placeholder = 'Tag (Unreal Engine, Blender, Roblox, Steam…)';
+  resTag.setAttribute('aria-label', 'Resource tag');
+  resTag.style.maxWidth = '210px';
+  const resBtn = el('button', '+ Save Resource', 'primary');
+  resBtn.type = 'submit';
+  resForm.append(resTitle, resUrl, resTag, resBtn);
+  resForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const t = resTitle.value.trim();
+    const u = resUrl.value.trim();
+    if (!t || !/^https?:\/\//i.test(u)) return;
+    st.customResources.push({
+      id: 'res-' + (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : Date.now()),
+      title: t,
+      url: u,
+      tag: resTag.value.trim() || 'Resource'
+    });
+    saveState(st);
+    preserveScroll(() => { panel.replaceChildren(); showResources(panel); });
+  });
+
+  const resList = el('ul', '', 'cc-defer-list');
+  if (!st.customResources.length) {
+    resList.append(el('li', 'Add custom tutorials, SDK docs, asset packs, or publishing checklists above.', 'meta'));
+  } else {
+    for (const r of st.customResources) {
+      const li = el('li');
+      const rem = el('button', 'Remove', 'danger-quiet');
+      rem.type = 'button';
+      rem.addEventListener('click', () => {
+        st.customResources = st.customResources.filter(x => x.id !== r.id);
+        saveState(st);
+        preserveScroll(() => { panel.replaceChildren(); showResources(panel); });
+      });
+      li.append(el('span', r.tag + ' ', 'pill'), ' ', extLink(r.title + ' ↗', r.url), ' ', rem);
+      resList.append(li);
+    }
+  }
+
+  panel.append(
+    head,
+    intro,
+    engineHead,
+    engineGrid,
+    storeHead,
+    storeGrid,
+    bucketHead,
+    filterBar,
+    bucketTbl,
+    addForm,
+    resHead,
+    resForm,
+    resList
+  );
+}
