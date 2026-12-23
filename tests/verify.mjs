@@ -501,6 +501,10 @@ for (const htmlFile of ['index.html', 'map.html']) {
     await fs.stat(path.join(dist, target));
   }
 }
+const showcaseSrc = await fs.readFile(path.join(dist, 'showcase.js'), 'utf8');
+for (const m of showcaseSrc.matchAll(/img:\s*'\.\/([^']+)'/g)) {
+  await fs.stat(path.join(dist, m[1]));
+}
 
 // 8. Locked notes: encryption round-trip, wrong key rejected, tamper detected, no key in source
 {

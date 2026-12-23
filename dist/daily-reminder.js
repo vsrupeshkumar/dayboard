@@ -188,11 +188,13 @@ const STYLE = `
 .reminder-settings{display:flex;gap:12px 16px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
 .reminder-settings label{display:inline-flex;align-items:center;gap:6px}
 .reminder-panel select{background:#fff;color:#161a2b;border:1px solid #c5ccdc;border-radius:8px;padding:5px 9px}
-.reminder-panel button.reminder-close{background:#1e3fa8;color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer;box-shadow:none;transform:none}
-.reminder-panel button.reminder-close:hover{background:#152e80;color:#fff;transform:none}
+.reminder-panel button.reminder-close{background:linear-gradient(180deg,#2e50d1 0%,#1b369c 100%);color:#fff;border:1px solid #162c82;border-radius:10px;padding:9px 18px;font-weight:700;cursor:pointer;transform:perspective(500px) rotateX(8deg);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 0 #0e1e5e,0 8px 16px rgba(22,44,130,.25);transition:transform .16s ease,box-shadow .16s ease}
+.reminder-panel button.reminder-close:hover{background:linear-gradient(180deg,#395ee0 0%,#2140b2 100%);color:#fff;transform:perspective(500px) rotateX(12deg) translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 0 #0e1e5e,0 12px 22px rgba(22,44,130,.32)}
+.reminder-panel button.reminder-close:active{transform:perspective(500px) rotateX(2deg) translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 1px 0 #0e1e5e}
 .reminder-panel button.reminder-close:focus-visible,.reminder-panel a:focus-visible,.reminder-panel input:focus-visible,.reminder-panel select:focus-visible{outline:2.5px solid #1e3fa8;outline-offset:2px}
-.topbar button.reminder-button,button.reminder-button{margin-left:0;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.34);border-radius:999px;padding:7px 14px;font-size:.81rem;font-weight:650;line-height:1.2;white-space:nowrap;cursor:pointer;color:#f7f4ec;box-shadow:none;transform:none}
-.topbar button.reminder-button:hover,button.reminder-button:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.55);color:#fff;transform:none}
+.topbar button.reminder-button,button.reminder-button{margin-left:0;background:linear-gradient(180deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.08) 100%);border:1px solid rgba(255,255,255,.34);border-radius:12px;padding:8px 15px;font-size:.81rem;font-weight:700;line-height:1.2;white-space:nowrap;cursor:pointer;color:#f7f4ec;transform:perspective(560px) rotateX(9deg) rotateY(-2deg);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(0,0,0,.22),0 4px 0 #1f284a,0 8px 16px rgba(0,0,0,.35);transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+.topbar button.reminder-button:hover,button.reminder-button:hover{background:linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.12) 100%);border-color:rgba(255,255,255,.55);color:#fff;transform:perspective(560px) rotateX(13deg) rotateY(-2deg) translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 0 #1f284a,0 12px 22px rgba(0,0,0,.42)}
+.topbar button.reminder-button:active,button.reminder-button:active{transform:perspective(560px) rotateX(3deg) translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 1px 0 #1f284a}
 .topbar button.reminder-button:focus-visible,button.reminder-button:focus-visible{outline:2.5px solid #9db4ff;outline-offset:2px}
 @media (max-width:480px){.reminder-panel{padding:18px 16px}}
 `;
