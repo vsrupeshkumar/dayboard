@@ -9,11 +9,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="dayboard-entry" content="./dashboard.js">
 <link rel="stylesheet" href="./dashboard.css">
 <link rel="stylesheet" href="./hub.css">
-<script type="module" src="./dashboard.js"></script>
+<script type="module" src="./site-gate.js"></script>
 </head>
 <body>
+<div id="site-lock" class="site-lock" role="dialog" aria-modal="true" aria-labelledby="site-lock-title">
+  <div class="site-lock-card">
+    <div class="site-lock-brand"><span>◇</span> Dayboard · Locked</div>
+    <div class="site-lock-icon" aria-hidden="true">🔒</div>
+    <h1 id="site-lock-title">Private Workspace</h1>
+    <p>Enter the site password to access Dayboard.</p>
+    <form id="site-lock-form" class="site-lock-form" autocomplete="off">
+      <input id="site-lock-key" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Site password" placeholder="Enter password" required>
+      <button id="site-lock-submit" type="submit">Unlock Dayboard</button>
+      <div id="site-lock-err" class="site-lock-err" role="alert"></div>
+    </form>
+  </div>
+</div>
+<div id="site-shell" hidden>
 <header class="topbar">
   <a class="brand" href="#radar"><span aria-hidden="true">◇</span> Dayboard</a>
   <nav aria-label="Dashboard sections" id="navigation">
@@ -108,5 +123,6 @@
 <div class="modal-actions"><button type="button" id="redeploy-cancel">Close</button></div>
 </div>
 </dialog>
+</div>
 </body>
 </html>

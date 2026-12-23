@@ -5,10 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Map your projects and organize tasks from plain text.">
 <title>Dayboard · Node map</title>
+<meta name="dayboard-entry" content="./map.js">
 <link rel="stylesheet" href="map.css">
-<script type="module" src="map.js"></script>
+<script type="module" src="./site-gate.js"></script>
 </head>
 <body>
+<div id="site-lock" class="site-lock" role="dialog" aria-modal="true" aria-labelledby="site-lock-title">
+  <div class="site-lock-card">
+    <div class="site-lock-brand"><span>◇</span> Dayboard · Locked</div>
+    <div class="site-lock-icon" aria-hidden="true">🔒</div>
+    <h1 id="site-lock-title">Private Workspace</h1>
+    <p>Enter the site password to access Dayboard.</p>
+    <form id="site-lock-form" class="site-lock-form" autocomplete="off">
+      <input id="site-lock-key" type="password" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Site password" placeholder="Enter password" required>
+      <button id="site-lock-submit" type="submit">Unlock Dayboard</button>
+      <div id="site-lock-err" class="site-lock-err" role="alert"></div>
+    </form>
+  </div>
+</div>
+<div id="site-shell" hidden>
 <header class="top">
   <a href="./" class="brand"><span aria-hidden="true">◇</span> Dayboard</a>
   <nav aria-label="Workspace views"><a href="./">Dashboard</a><a class="active" href="./map.html" aria-current="page">Node map</a></nav>
@@ -60,5 +75,6 @@
   </form>
 </dialog>
 <div id="message" class="message" role="status"></div>
+</div>
 </body>
 </html>

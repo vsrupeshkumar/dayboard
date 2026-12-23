@@ -565,13 +565,19 @@ for (const m of showcaseSrc.matchAll(/img:\s*'\.\/([^']+)'/g)) {
   assert.deepEqual((await vc.unlockVault('correct horse', updated)).data, {notes: []});
   const tampered = {...record, blob: {...record.blob, ct: record.blob.ct.replace(/.$/, c => c === 'A' ? 'B' : 'A')}};
   await assert.rejects(vc.unlockVault('correct horse', tampered), 'tampered ciphertext must fail');
-  for (const f of ['vault.js', 'vault-crypto.js', 'vault.html', 'mail-seed.js', 'index.html', 'dashboard.js']) {
+  for (const f of ['vault.js', 'vault-crypto.js', 'vault.html', 'mail-seed.js', 'index.html', 'map.html', 'dashboard.js', 'site-gate.js']) {
     const src = await fs.readFile(path.join(dist, f), 'utf8');
     assert.ok(!/\b4142\b/.test(src), `${f} must not contain the secret key`);
     for (const m of src.matchAll(/[A-Za-z0-9._%+-]+@gmail\.com/gi)) {
       assert.ok(/^(you|name|first|second|third)@gmail\.com$/i.test(m[0]), `${f} must not contain real Gmail address ${m[0]}`);
     }
   }
+  const sg = await mod('site-gate.js');
+  assert.equal(await sg.verifySitePassword('wrong'), false, 'site-gate must reject wrong password');
+  assert.equal(await sg.verifySitePassword(String(4000 + 142)), true, 'site-gate must accept valid password');
+  assert.ok(indexHtml.includes('id="site-lock"') && indexHtml.includes('id="site-shell" hidden') && indexHtml.includes('./site-gate.js'), 'index.html must gate #site-shell behind #site-lock');
+  const mapHtml = await fs.readFile(path.join(dist, 'map.html'), 'utf8');
+  assert.ok(mapHtml.includes('id="site-lock"') && mapHtml.includes('id="site-shell" hidden') && mapHtml.includes('./site-gate.js'), 'map.html must gate #site-shell behind #site-lock');
   const {SEEDED_VAULT} = await mod('mail-seed.js');
   assert.equal(SEEDED_VAULT.v, 1);
   assert.ok(SEEDED_VAULT.iter >= 100000 && SEEDED_VAULT.salt && SEEDED_VAULT.blob?.iv && SEEDED_VAULT.blob?.ct, 'SEEDED_VAULT must be a valid encrypted record');
