@@ -204,7 +204,7 @@ export const eventDetails = {
   ],'Pick one primary track. Judging: impact 40%, technical depth 30%, code quality and docs 20%, originality 10%.',['Public GitHub repo (MIT or Apache-2.0)','README','Demo video up to 3 min','Team of 1–4, 18+']),
   'road-safety-2027':brief('₹6,00,000 total prize pool (₹2,00,000 for each of 3 themes)',['Safer speeds on rural roads and highways','Two further themes (see the brief)'],[
     ['1st prize per theme','₹1,00,000'],['2nd prize per theme','₹60,000'],['3rd prize per theme','₹40,000']
-  ],[['Submission window','9 Dec 2026, 1:00 PM IST → 20 Dec 2026, 11:59 PM IST'],['Results','Not stated on the listing']],[
+  ],[['Submission window','9 Dec 2026, 1:00 PM IST → 31 Dec 2026, 11:59 PM IST (moved from 20 Dec)'],['Results','Not stated on the listing']],[
     source('Submission guidelines (PDF)','https://d8it4huxumps7.cloudfront.net/uploads/submissions_case/6b1a6a2a00aba_online_hackathon_submission_guidelines_1.pdf')
   ],
   'Choose the theme your idea addresses most directly, define the exact problem within it, then build the solution. Prize counts per theme can vary with the quality of entries.',

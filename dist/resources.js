@@ -137,6 +137,14 @@ export const extraExternalResources = [
     explanation:'The ultimate hub for open-source contributors (1,500+ developers, free & no login required). Discover hand-picked open-source projects, good first issues, trending repos, YC-backed OSS, GSoC orgs, OSS programs, Web3/self-hostable repos, and open-source bounties — plus built-in Repo Analyzer, Alerts, Timelines, GitHub Selfbot, and Ossistant.'
   },
   {
+    id:'ext-didi-secrets-vault',
+    name:'Didi Secrets Vault',
+    url:'https://didi-secrets-vault.vercel.app/',
+    tag:'Tool · Secrets',
+    sublinks:[],
+    explanation:'Didi Secrets Vault, added as a personal resource link.'
+  },
+  {
     id:'ext-resourcehive',
     name:'ResourceHive',
     url:'https://resourcehive.dev/',
