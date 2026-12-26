@@ -249,7 +249,6 @@ for (const track of atlas.atlasTracks) {
 assert.ok(fresh.groups.find(g => g.id === 'niche-mlh-spring-2027')?.evidence?.sources?.length >= 1);
 assert.ok(fresh.groups.find(g => g.id === 'atlas-cern-summer')?.evidence?.sources?.length >= 1);
 assert.ok(fresh.groups.find(g => g.id === 'social-15')?.evidence?.sources?.length >= 1);
-assert.ok(fresh.groups.find(g => g.id === 'neo4j')?.evidence?.sources?.length >= 1);
 localStorage.setItem('dayboard-opportunity-map-v1', 'null');
 assert.ok(stor.readState().groups.length > 100);
 localStorage.setItem('dayboard-opportunity-map-v1', JSON.stringify({groups:[{id:'hackathons',title:'Hackathons',parent:'root'}]}));
@@ -346,7 +345,7 @@ assert.equal(idMap.get('hero-metrics').children.length, 4);
 const routes = [
   '#radar',
   '#hackathons',
-  '#hackathons/neo4j',
+  '#hackathons/adaptive',
   '#open-source',
   '#open-source/program-0/aossie',
   '#open-source/program-1/history',

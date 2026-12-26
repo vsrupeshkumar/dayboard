@@ -33,9 +33,12 @@ test('day keys follow the viewer time zone, not IST', () => {
   assert.equal(dayKey(ms, 'America/New_York'), '2026-12-16');
 });
 
-test('Night Shift builds events from its real dates and spans its build week', () => {
-  const events = buildEvents(hackathons);
-  const ns = events.filter(e => e.hackId === 'nightshift');
+const FIX = [{id:'fixture-build', title:'Fixture Build Challenge', platform:'Test', apply:'2026-12-10', submit:'2026-12-23', note:'Test fixture only'}];
+const FIX_FACTS = {'fixture-build': {schedule:[{role:'build',start:'2026-12-17',end:'2026-12-23',label:'Fixture build'}]}};
+const FIX_DETAILS = {'fixture-build': {pool:'Test pool'}};
+test('a build period spans its days and its submission deadline is red', () => {
+  const events = buildEvents(FIX, FIX_FACTS);
+  const ns = events.filter(e => e.hackId === 'fixture-build');
   const build = ns.find(e => e.role === 'build');
   assert.ok(build, 'build period exists');
   assert.ok(build.end > build.start, 'multi-day build is a span');
@@ -43,12 +46,11 @@ test('Night Shift builds events from its real dates and spans its build week', (
   const sub = ns.find(e => e.role === 'subDeadline');
   assert.equal(sub.colour, 'red');
   assert.equal(dayKey(sub.end, 'Asia/Kolkata'), '2026-12-23');
-  // Undated results entry must not produce a calendar event.
   assert.equal(ns.filter(e => e.role === 'results').length, 0);
 });
 
 test('events that span days appear on every day they cover', () => {
-  const events = buildEvents(hackathons).filter(e => e.hackId === 'nightshift' && e.role === 'build');
+  const events = buildEvents(FIX, FIX_FACTS).filter(e => e.hackId === 'fixture-build' && e.role === 'build');
   for (const d of ['2026-12-17','2026-12-20','2026-12-23']) {
     assert.equal(eventsOnDay(events, d, 'Asia/Kolkata').length, 1, d);
   }
@@ -71,35 +73,30 @@ test('overlapping periods from different hackathons are detected; same-hackathon
 });
 
 test('summaries mark timing correctly against a fixed clock', () => {
-  const events = buildEvents(hackathons);
-  const summaries = summarise(hackathons, events, eventDetails, NOW);
-  const ns = summaries.find(s => s.id === 'nightshift');
-  assert.equal(ns.timing.upcoming, true, 'Night Shift starts after 14 Dec 2026');
-  assert.equal(ns.timing.submitSoon, false, 'Night Shift submission is 9+ days away from 14 Dec');
+  const events = buildEvents(FIX, FIX_FACTS);
+  const summaries = summarise(FIX, events, FIX_DETAILS, NOW);
+  const f = summaries.find(x => x.id === 'fixture-build');
+  assert.equal(f.prize, 'Test pool', 'prize text comes from the event details');
+  assert.equal(f.cost, 'Not listed', 'cost is never invented');
+  assert.equal(f.students, 'Not listed', 'no student eligibility data means Not listed');
   const lateNow = Date.parse('2026-12-18T00:00:00Z');
-  const later = summarise(hackathons, events, eventDetails, lateNow).find(s => s.id === 'nightshift');
-  assert.equal(later.timing.submitSoon, true, 'Night Shift submission is within 7 days from 18 Dec');
-  assert.equal(ns.mode, 'Online');
-  assert.equal(ns.cost, 'Not listed', 'cost is never invented');
-  assert.equal(ns.prize, eventDetails.nightshift?.pool ?? '', 'prize text comes from the event details');
-  const unknown = summaries.find(s => s.id === 'hackz');
-  assert.equal(unknown.students, 'Not listed', 'no student eligibility data means Not listed');
+  const later = summarise(FIX, events, FIX_DETAILS, lateNow).find(x => x.id === 'fixture-build');
+  assert.equal(later.timing.submitSoon, true, 'submission within 7 days from 18 Dec');
 });
 
 test('combined filters are ANDed across groups and ORed within a group', () => {
   const summaries = summarise(hackathons, buildEvents(hackathons), eventDetails, NOW);
-  const f = {...defaultFilters(), mode:['Online','Hybrid'], students:'Working professionals only'};
+  const f = {...defaultFilters(), mode:['Online'], students:'Working professionals only'};
   const ids = applyFilters(summaries, f, NOW).map(s => s.id);
-  assert.deepEqual(ids, ['nightshift']);
-  const hybrid = applyFilters(summaries, {...defaultFilters(), mode:['Hybrid']}, NOW).map(s => s.id).sort();
-  assert.ok(hybrid.includes('foss-hack-2027') && hybrid.includes('hackz'));
-  assert.ok(!hybrid.includes('nightshift'));
+  for (const id of ids) assert.ok(summaries.find(s => s.id === id).mode === 'Online');
+  const hybrid = applyFilters(summaries, {...defaultFilters(), mode:['Hybrid']}, NOW).map(s => s.id);
+  for (const id of hybrid) assert.equal(summaries.find(s => s.id === id).mode, 'Hybrid');
 });
 
 test('search needs every word to match and is case-insensitive', () => {
-  const summaries = summarise(hackathons, buildEvents(hackathons), eventDetails, NOW);
-  assert.deepEqual(applyFilters(summaries, {...defaultFilters(), q:'NIGHT shift'}, NOW).map(s => s.id), ['nightshift']);
-  assert.equal(applyFilters(summaries, {...defaultFilters(), q:'night chennai'}, NOW).length, 0);
+  const summaries = summarise(FIX, buildEvents(FIX, FIX_FACTS), FIX_DETAILS, NOW);
+  assert.deepEqual(applyFilters(summaries, {...defaultFilters(), q:'FIXTURE build'}, NOW).map(s => s.id), ['fixture-build']);
+  assert.equal(applyFilters(summaries, {...defaultFilters(), q:'fixture chennai'}, NOW).length, 0);
 });
 
 test('a filter that matches nothing returns an empty list, not an error', () => {

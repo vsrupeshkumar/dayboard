@@ -43,16 +43,6 @@
   ],
   "hackathons": [
     {
-      "id": "slay",
-      "title": "SLAY HACKS",
-      "platform": "Devpost",
-      "source": "https://slayy-hacks.devpost.com/",
-      "deadline": "2026-12-26T03:30:00+05:30",
-      "open": true,
-      "state": "not-started",
-      "repos": []
-    },
-    {
       "id": "sbi-ideationx-3",
       "title": "SBI Life IdeationX 3.0 · National Innovation Challenge",
       "platform": "Unstop",
@@ -353,109 +343,6 @@
       "repos": []
     },
     {
-      "id": "neo4j",
-      "title": "Relate by Neo4j Hackathon",
-      "platform": "Devpost",
-      "source": "https://relate.devpost.com/details/dates",
-      "deadline": "2026-12-11T18:00:00-08:00",
-      "open": false,
-      "state": "started",
-      "repos": [
-        {
-          "name": "Neo4js",
-          "url": "https://github.com/victrvondoom/Neo4js",
-          "pushed": "2026-12-13T19:14:21Z",
-          "evidence": "README “built for” line"
-        },
-        {
-          "name": "Relate-by-Neo4j-Hackathon",
-          "url": "https://github.com/victrvondoom/Relate-by-Neo4j-Hackathon",
-          "pushed": "2026-11-12T17:55:19Z",
-          "evidence": "repo name"
-        }
-      ]
-    },
-    {
-      "id": "shakti",
-      "title": "Hack ShaktiDB",
-      "platform": "IITM Pravartak",
-      "source": "https://shaktidb.iitmpravartak.net/hackathon/",
-      "deadline": "2026-12-14",
-      "open": false,
-      "state": "started",
-      "repos": [
-        {
-          "name": "HACK-SHAKTIDB",
-          "url": "https://github.com/victrvondoom/HACK-SHAKTIDB",
-          "pushed": "2026-12-10T04:35:22Z",
-          "evidence": "repo name"
-        }
-      ]
-    },
-    {
-      "id": "qnx",
-      "title": "QNX Global Hackathon",
-      "platform": "Devpost",
-      "source": "https://qnx.devpost.com/details/dates",
-      "deadline": "2026-12-15T14:00:00-05:00",
-      "open": false,
-      "state": "started",
-      "repos": [
-        {
-          "name": "QNX-TWIG",
-          "url": "https://github.com/victrvondoom/QNX-TWIG",
-          "pushed": "2026-12-14T13:51:24Z",
-          "evidence": "repo name"
-        },
-        {
-          "name": "QNX-Global-Hack",
-          "url": "https://github.com/victrvondoom/QNX-Global-Hack",
-          "pushed": "2026-11-05T07:54:21Z",
-          "evidence": "repo name"
-        }
-      ]
-    },
-    {
-      "id": "silicon-valley",
-      "title": "Silicon Valley Buildathon",
-      "platform": "Devpost",
-      "source": "https://silicon-valley-buildathon.devpost.com/details/dates",
-      "deadline": "2026-12-15T23:45:00-05:00",
-      "open": false,
-      "state": "started",
-      "repos": [
-        {
-          "name": "silicon-valley-buildathon-",
-          "url": "https://github.com/victrvondoom/silicon-valley-buildathon-",
-          "pushed": "2026-12-12T10:55:46Z",
-          "evidence": "repo name"
-        },
-        {
-          "name": "Silicon-Valley-Buildathon",
-          "url": "https://github.com/victrvondoom/Silicon-Valley-Buildathon",
-          "pushed": "2026-11-12T17:56:34Z",
-          "evidence": "repo name"
-        }
-      ]
-    },
-    {
-      "id": "adaptive",
-      "title": "Adaptive Intelligence Challenge",
-      "platform": "HackCulture",
-      "source": "https://hackculture.io/hackathons/adaptive-intelligence-challenge",
-      "deadline": "2026-12-17",
-      "open": false,
-      "state": "started",
-      "repos": [
-        {
-          "name": "adaptation-challenge",
-          "url": "https://github.com/victrvondoom/adaptation-challenge",
-          "pushed": "2026-12-11T13:57:07Z",
-          "evidence": "repo name"
-        }
-      ]
-    },
-    {
       "id": "aadhaar",
       "title": "Aadhaar VC ID’athon 2.0",
       "platform": "UIDAI",
@@ -469,23 +356,6 @@
           "url": "https://github.com/victrvondoom/id-aathar",
           "pushed": "2026-12-14T06:51:24Z",
           "evidence": "README “built for” line"
-        }
-      ]
-    },
-    {
-      "id": "nightshift",
-      "title": "Night Shift: Build AI agents that work while you sleep",
-      "platform": "WeMakeDevs",
-      "source": "https://www.wemakedevs.org/hackathons/nightshift",
-      "deadline": "2026-12-23T23:59:00+05:30",
-      "open": true,
-      "state": "started",
-      "repos": [
-        {
-          "name": "Night-Shift",
-          "url": "https://github.com/victrvondoom/Night-Shift",
-          "pushed": "2026-12-12T00:32:32Z",
-          "evidence": "README / description"
         }
       ]
     },
@@ -539,36 +409,6 @@
           "evidence": "repo name"
         }
       ]
-    },
-    {
-      "id": "climate",
-      "title": "Climate Tech Incubator 2.0",
-      "platform": "Villgro / MBRDI",
-      "source": "https://climatetechincubator.villgroapps.org/",
-      "deadline": "2026-12-10",
-      "open": false,
-      "state": "missed",
-      "repos": []
-    },
-    {
-      "id": "cyberpeace",
-      "title": "CyberPeace Foundation ISR Innovation Hackathon",
-      "platform": "Unstop",
-      "source": "https://api.unstop.com/competitions/cyberpeace-foundation-isr-innovation-hackathon-defence-intelligence-summit-2027-iit-madras-1794097",
-      "deadline": "2026-12-13T18:00:00+05:30",
-      "open": false,
-      "state": "missed",
-      "repos": []
-    },
-    {
-      "id": "hackz",
-      "title": "HackZ’26 · Anna University",
-      "platform": "Unstop",
-      "source": "https://api.unstop.com/hackathons/hackz26-computer-science-and-engineering-association-csea-ceg-anna-university-1776729",
-      "deadline": "2026-12-15",
-      "open": false,
-      "state": "missed",
-      "repos": []
     },
     {
       "id": "road-safety-2027",

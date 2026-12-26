@@ -13,25 +13,6 @@ export const hubFacts = {
     regOpens:'2027-01-15',
     schedule:[{role:'build',start:'2027-02-01',end:'2027-02-28',label:'Hacking period'}]
   },
-  nightshift: {
-    mode:'Online', location:'Online', team:'Team', teamSize:'up to 4', students:'Working professionals only', kind:'Software',
-    schedule:[
-      {role:'build',start:'2026-12-17',end:'2026-12-23',label:'Agent build and overnight runs'},
-      {role:'results',label:'Winners announced: early January 2027 (exact date not published)',undated:true}
-    ]
-  },
-  hackz: {
-    mode:'Hybrid', location:'Chennai, India', kind:'Themed tracks',
-    note:'Round 1 proposal is submitted online; the finale is in person.',
-    schedule:[{role:'pitch',start:'2027-01-29',end:'2027-01-30',label:'In-person finale'}]
-  },
-  slay: {
-    kind:'Software · AI',
-    schedule:[
-      {role:'pitch',start:'2026-12-26',end:'2026-12-30',label:'Judging period (Eastern)'},
-      {role:'results',start:'2026-12-31',end:'2026-12-31',label:'Results announcement (6 PM EST)'}
-    ]
-  },
   'greenscape-geoai': {
     team:'Team', teamSize:'1–5', kind:'Software · GeoAI',
     regOpens:'2026-12-15',
