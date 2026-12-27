@@ -1,4 +1,4 @@
-import {ownerFor} from './team-assignments.js';
+import {ownerFor, githubOrgs} from './team-assignments.js';
 const link = (label,url) => ({label,url});
 const github = username => link('@' + username,'https://github.com/' + username);
 
@@ -803,4 +803,7 @@ export const programOrganizations = [...gsocOrganizations,...gsoc2026ListedOrgan
 for (const org of programOrganizations) {
   const owner = ownerFor(org);
   if (owner) org.owner = owner;
+  // Keep only GitHub or GitLab repository links; then add the organisation's GitHub page when it is confirmed.
+  org.repositories = (org.repositories || []).filter(u => /github\.com|gitlab\.com/.test(u));
+  if (!org.repositories.length && githubOrgs[org.name]) org.repositories = ['https://github.com/' + githubOrgs[org.name]];
 }
