@@ -1,3 +1,4 @@
+import {ownerFor} from './team-assignments.js';
 const link = (label,url) => ({label,url});
 const github = username => link('@' + username,'https://github.com/' + username);
 
@@ -669,7 +670,19 @@ export const gsoc2026ListedOrganizations = [
     "name": "FOSSology",
     "repositories": [],
     "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "wagtail-gsoc-2026",
+    "program": "Google Summer of Code",
+    "name": "Wagtail",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
   }
 ];
 
 export const programOrganizations = [...gsocOrganizations,...gsoc2026ListedOrganizations,...lfxOrganizations,...sobOrganizations,...mlhOrganizations,...outreachyOrganizations];
+
+for (const org of programOrganizations) {
+  const owner = ownerFor(org);
+  if (owner) org.owner = owner;
+}

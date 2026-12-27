@@ -868,7 +868,7 @@ function curatedOrganizationRow(org) {
     profile,
     '—',
     orgStatusControl(org.program + ':' + org.id,org.name),
-    org.notes ?? '—'
+    [org.owner ? 'Owner: ' + org.owner : '', org.notes].filter(Boolean).join(' · ') || '—'
   ];
 }
 function researchTable(parent,title,headers,rows,exportRows = rows) {
