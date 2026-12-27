@@ -680,7 +680,108 @@ export const gsoc2026ListedOrganizations = [
   }
 ];
 
-export const programOrganizations = [...gsocOrganizations,...gsoc2026ListedOrganizations,...lfxOrganizations,...sobOrganizations,...mlhOrganizations,...outreachyOrganizations];
+export const sob2026ListedOrganizations = [
+  {
+    "id": "asmap-sob-2026",
+    "program": "Summer of Bitcoin",
+    "name": "asmap",
+    "repositories": [],
+    "profileLabel": "SoB 2026"
+  },
+  {
+    "id": "bdk-sob-2026",
+    "program": "Summer of Bitcoin",
+    "name": "BDK",
+    "repositories": [],
+    "profileLabel": "SoB 2026"
+  },
+  {
+    "id": "bitcoin-core-sob-2026",
+    "program": "Summer of Bitcoin",
+    "name": "Bitcoin Core",
+    "repositories": [],
+    "profileLabel": "SoB 2026"
+  },
+  {
+    "id": "contextvm-sob-2026",
+    "program": "Summer of Bitcoin",
+    "name": "ContextVM",
+    "repositories": [],
+    "profileLabel": "SoB 2026"
+  },
+  {
+    "id": "cove-sob-2026",
+    "program": "Summer of Bitcoin",
+    "name": "Cove",
+    "repositories": [],
+    "profileLabel": "SoB 2026"
+  },
+  {
+    "id": "demand-sob-2026",
+    "program": "Summer of Bitcoin",
+    "name": "Demand",
+    "repositories": [],
+    "profileLabel": "SoB 2026"
+  },
+  {
+    "id": "fedimint-sob-2026",
+    "program": "Summer of Bitcoin",
+    "name": "Fedimint",
+    "repositories": [],
+    "profileLabel": "SoB 2026"
+  },
+  {
+    "id": "floresta-sob-2026",
+    "program": "Summer of Bitcoin",
+    "name": "Floresta",
+    "repositories": [],
+    "profileLabel": "SoB 2026"
+  },
+  {
+    "id": "flotilla-sob-2026",
+    "program": "Summer of Bitcoin",
+    "name": "Flotilla",
+    "repositories": [],
+    "profileLabel": "SoB 2026"
+  },
+  {
+    "id": "formstr-sob-2026",
+    "program": "Summer of Bitcoin",
+    "name": "Formstr",
+    "repositories": [],
+    "profileLabel": "SoB 2026"
+  },
+  {
+    "id": "krux-sob-2026",
+    "program": "Summer of Bitcoin",
+    "name": "Krux",
+    "repositories": [],
+    "profileLabel": "SoB 2026"
+  },
+  {
+    "id": "nostr-components-sob-2026",
+    "program": "Summer of Bitcoin",
+    "name": "Nostr Components",
+    "repositories": [],
+    "profileLabel": "SoB 2026"
+  },
+  {
+    "id": "nostream-sob-2026",
+    "program": "Summer of Bitcoin",
+    "name": "nostream",
+    "repositories": [],
+    "profileLabel": "SoB 2026"
+  },
+  {
+    "id": "smite-sob-2026",
+    "program": "Summer of Bitcoin",
+    "name": "smite",
+    "repositories": [],
+    "profileLabel": "SoB 2026"
+  }
+];
+
+export const programOrganizations = [...gsocOrganizations,...gsoc2026ListedOrganizations,...lfxOrganizations,...sobOrganizations,...sob2026ListedOrganizations,...mlhOrganizations,...outreachyOrganizations];
 
 for (const org of programOrganizations) {
   const owner = ownerFor(org);
