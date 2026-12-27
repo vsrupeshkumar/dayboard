@@ -145,6 +145,19 @@ export const extraExternalResources = [
     explanation:'Didi Secrets Vault, added as a personal resource link.'
   },
   {
+    id:'ext-mergana',
+    name:'Mergana',
+    url:'https://mergana.cv/',
+    tag:'Open Source · Repo Analyzer',
+    sublinks:[
+      {label:'Repository analyzer', url:'https://mergana.cv/#analyzer'},
+      {label:'Organizations', url:'https://mergana.cv/#orgs'},
+      {label:'Compare repos', url:'https://mergana.cv/#compare'},
+      {label:'Contribution tracker', url:'https://mergana.cv/#tracker'}
+    ],
+    explanation:'Mergana is a free open-source assistant that analyses a public GitHub repository before you contribute: how recently it is active, how often pull requests are merged, whether someone already has an open draft PR for an issue, and who the real human maintainers are. It also indexes about 665 mentorship organisations (GSoC, LFX Mentorship, Outreachy, MLH Fellowship, Summer of Bitcoin, Season of KDE) and lets you compare up to three repositories side by side. Its workspace saves data in your browser only. Use it to choose a repository that actually merges code, so you don\'t spend days on a stale project or a duplicate fix. Its scores are its own estimates from public GitHub data, so check them against the repository yourself.'
+  },
+  {
     id:'ext-resourcehive',
     name:'ResourceHive',
     url:'https://resourcehive.dev/',
