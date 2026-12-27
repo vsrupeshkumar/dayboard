@@ -17,7 +17,7 @@ export const gsocOwnership = {
   "GSoC P10": ["Joplin", "GRAME", "OpenAFS", "Metasploit", "LibreCube Initiative"],
   "GSoC P11": ["JSON Schema", "stdlib", "MariaDB", "Free and Open Source Silicon Foundation", "Tiled"],
   "GSoC P12": ["OpenWISP", "BRL-CAD", "Sugar Labs", "C2SI", "Layer5 (Sistent)"],
-  "GSoC P13": ["HumanAI", "LabLua", "NixOS Foundation", "SageMath"],
+  "GSoC P13": ["HumanAI", "LabLua", "NixOS Foundation", "SageMath", "Stellar Group - HPX"],
   "GSoC P14": ["OpenVINO Toolkit", "Oppia Foundation", "Kubeflow", "Open Transit Software Foundation"],
   "GSoC P15": ["GNU Mailman", "MoganLab", "DeepChem", "GeomScale"],
   "GSoC P16": ["The P4 Language Consortium", "OWASP Foundation", "ScummVM", "Gambit: The package for computation in game theory"],
