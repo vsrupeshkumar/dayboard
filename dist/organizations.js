@@ -207,4 +207,469 @@ const outreachyOrganizations = [
   notes
 }));
 
-export const programOrganizations = [...gsocOrganizations,...lfxOrganizations,...sobOrganizations,...mlhOrganizations,...outreachyOrganizations];
+export const gsoc2026ListedOrganizations = [
+  {
+    "id": "webpack",
+    "program": "Google Summer of Code",
+    "name": "webpack",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "tardis-rt-collaboration",
+    "program": "Google Summer of Code",
+    "name": "TARDIS RT Collaboration",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "open-healthcare-network",
+    "program": "Google Summer of Code",
+    "name": "Open HealthCare Network",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "gprmax",
+    "program": "Google Summer of Code",
+    "name": "gprMax",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "d-language-foundation",
+    "program": "Google Summer of Code",
+    "name": "D Language Foundation",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "blender-foundation",
+    "program": "Google Summer of Code",
+    "name": "Blender Foundation",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "the-linux-foundation",
+    "program": "Google Summer of Code",
+    "name": "The Linux Foundation",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "drupal-association",
+    "program": "Google Summer of Code",
+    "name": "Drupal Association",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "metacall",
+    "program": "Google Summer of Code",
+    "name": "MetaCall",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "mdanalysis",
+    "program": "Google Summer of Code",
+    "name": "MDAnalysis",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "neovim",
+    "program": "Google Summer of Code",
+    "name": "Neovim",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "erofs-filesystem",
+    "program": "Google Summer of Code",
+    "name": "EROFS filesystem",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "kornia",
+    "program": "Google Summer of Code",
+    "name": "Kornia",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "fortran-lang",
+    "program": "Google Summer of Code",
+    "name": "Fortran-lang",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "open-genome-informatics",
+    "program": "Google Summer of Code",
+    "name": "Open Genome Informatics",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "52-north-spatial-information-research-gm",
+    "program": "Google Summer of Code",
+    "name": "52°North Spatial Information Research GmbH",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "llvm-compiler-infrastructure",
+    "program": "Google Summer of Code",
+    "name": "LLVM Compiler Infrastructure",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "r-project-for-statistical-computing",
+    "program": "Google Summer of Code",
+    "name": "R project for statistical computing",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "openelis-global",
+    "program": "Google Summer of Code",
+    "name": "OpenELIS Global",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "qemu",
+    "program": "Google Summer of Code",
+    "name": "QEMU",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "konflux",
+    "program": "Google Summer of Code",
+    "name": "Konflux",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "kotlin-foundation",
+    "program": "Google Summer of Code",
+    "name": "Kotlin Foundation",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "global-alliance-for-genomics-and-health",
+    "program": "Google Summer of Code",
+    "name": "Global Alliance for Genomics and Health",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "boa",
+    "program": "Google Summer of Code",
+    "name": "Boa",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "mllam",
+    "program": "Google Summer of Code",
+    "name": "MLLAM",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "the-libreswan-project",
+    "program": "Google Summer of Code",
+    "name": "The Libreswan Project",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "jenkins",
+    "program": "Google Summer of Code",
+    "name": "Jenkins",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "checkstyle",
+    "program": "Google Summer of Code",
+    "name": "checkstyle",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "the-ns-3-network-simulator-project",
+    "program": "Google Summer of Code",
+    "name": "The ns-3 Network Simulator Project",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "omegaup",
+    "program": "Google Summer of Code",
+    "name": "omegaUp",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "cuneiform-digital-library-initiative-cdl",
+    "program": "Google Summer of Code",
+    "name": "Cuneiform Digital Library Initiative (CDLI)",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "open-science-initiative-for-perfusion-im",
+    "program": "Google Summer of Code",
+    "name": "Open Science Initiative for Perfusion Imaging",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "accord-project",
+    "program": "Google Summer of Code",
+    "name": "Accord Project",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "libssh",
+    "program": "Google Summer of Code",
+    "name": "libssh",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "liquid-galaxy-project",
+    "program": "Google Summer of Code",
+    "name": "Liquid Galaxy project",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "joplin",
+    "program": "Google Summer of Code",
+    "name": "Joplin",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "grame",
+    "program": "Google Summer of Code",
+    "name": "GRAME",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "openafs",
+    "program": "Google Summer of Code",
+    "name": "OpenAFS",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "metasploit",
+    "program": "Google Summer of Code",
+    "name": "Metasploit",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "librecube-initiative",
+    "program": "Google Summer of Code",
+    "name": "LibreCube Initiative",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "stdlib",
+    "program": "Google Summer of Code",
+    "name": "stdlib",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "mariadb",
+    "program": "Google Summer of Code",
+    "name": "MariaDB",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "free-and-open-source-silicon-foundation",
+    "program": "Google Summer of Code",
+    "name": "Free and Open Source Silicon Foundation",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "openwisp",
+    "program": "Google Summer of Code",
+    "name": "OpenWISP",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "brl-cad",
+    "program": "Google Summer of Code",
+    "name": "BRL-CAD",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "c2si",
+    "program": "Google Summer of Code",
+    "name": "C2SI",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "humanai",
+    "program": "Google Summer of Code",
+    "name": "HumanAI",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "lablua",
+    "program": "Google Summer of Code",
+    "name": "LabLua",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "nixos-foundation",
+    "program": "Google Summer of Code",
+    "name": "NixOS Foundation",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "sagemath",
+    "program": "Google Summer of Code",
+    "name": "SageMath",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "oppia-foundation",
+    "program": "Google Summer of Code",
+    "name": "Oppia Foundation",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "kubeflow",
+    "program": "Google Summer of Code",
+    "name": "Kubeflow",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "gnu-mailman",
+    "program": "Google Summer of Code",
+    "name": "GNU Mailman",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "moganlab",
+    "program": "Google Summer of Code",
+    "name": "MoganLab",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "deepchem",
+    "program": "Google Summer of Code",
+    "name": "DeepChem",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "geomscale",
+    "program": "Google Summer of Code",
+    "name": "GeomScale",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "the-p4-language-consortium",
+    "program": "Google Summer of Code",
+    "name": "The P4 Language Consortium",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "scummvm",
+    "program": "Google Summer of Code",
+    "name": "ScummVM",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "gambit-the-package-for-computation-in-ga",
+    "program": "Google Summer of Code",
+    "name": "Gambit: The package for computation in game theory",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "qc-devs",
+    "program": "Google Summer of Code",
+    "name": "QC-Devs",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "gnu-image-manipulation-program-gimp",
+    "program": "Google Summer of Code",
+    "name": "GNU Image Manipulation Program (GIMP)",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "jitsi",
+    "program": "Google Summer of Code",
+    "name": "Jitsi",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "qubes-os",
+    "program": "Google Summer of Code",
+    "name": "Qubes OS",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "python-software-foundation",
+    "program": "Google Summer of Code",
+    "name": "Python Software Foundation",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "learning-unlimited",
+    "program": "Google Summer of Code",
+    "name": "Learning Unlimited",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "fossology",
+    "program": "Google Summer of Code",
+    "name": "FOSSology",
+    "repositories": [],
+    "profileLabel": "GSoC 2026"
+  }
+];
+
+export const programOrganizations = [...gsocOrganizations,...gsoc2026ListedOrganizations,...lfxOrganizations,...sobOrganizations,...mlhOrganizations,...outreachyOrganizations];
