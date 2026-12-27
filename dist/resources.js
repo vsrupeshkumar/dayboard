@@ -158,6 +158,17 @@ export const extraExternalResources = [
     explanation:'Mergana is a free open-source assistant that analyses a public GitHub repository before you contribute: how recently it is active, how often pull requests are merged, whether someone already has an open draft PR for an issue, and who the real human maintainers are. It also indexes about 665 mentorship organisations (GSoC, LFX Mentorship, Outreachy, MLH Fellowship, Summer of Bitcoin, Season of KDE) and lets you compare up to three repositories side by side. Its workspace saves data in your browser only. Use it to choose a repository that actually merges code, so you don\'t spend days on a stale project or a duplicate fix. Its scores are its own estimates from public GitHub data, so check them against the repository yourself.'
   },
   {
+    id:'ext-gsocprep',
+    name:'GSoC Prep (GSoC Haven)',
+    url:'https://www.gsocprep.xyz/',
+    tag:'GSoC · Unofficial Prep Tool',
+    sublinks:[
+      {label:'Find repeated orgs (2024–2026)', url:'https://www.gsocprep.xyz/#finder'},
+      {label:'2027 timeline', url:'https://www.gsocprep.xyz/#timeline'}
+    ],
+    explanation:'An unofficial community tool (no affiliation with Google or GSoC) that lists GSoC organisations from 2024–2026, filters them by tech stack and participation streak, shows live repository activity, and collects good first issues. It also has the 2027 GSoC timeline. Use it to find organisations that have run GSoC repeatedly before choosing where to contribute. Check its data against the official GSoC pages.'
+  },
+  {
     id:'ext-resourcehive',
     name:'ResourceHive',
     url:'https://resourcehive.dev/',
