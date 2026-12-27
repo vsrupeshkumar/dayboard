@@ -655,7 +655,8 @@ export const gsoc2026ListedOrganizations = [
     "program": "Google Summer of Code",
     "name": "Python Software Foundation",
     "repositories": [],
-    "profileLabel": "GSoC 2026"
+    "profileLabel": "GSoC 2026",
+    "notes": "Repo: typeshed (python/typeshed)"
   },
   {
     "id": "learning-unlimited",
@@ -677,6 +678,14 @@ export const gsoc2026ListedOrganizations = [
     "name": "Wagtail",
     "repositories": [],
     "profileLabel": "GSoC 2026"
+  },
+  {
+    "id": "layer5-sistent-gsoc-2026",
+    "program": "Google Summer of Code",
+    "name": "Layer5 (Sistent)",
+    "repositories": [],
+    "profileLabel": "GSoC 2026",
+    "notes": "Repo: sistent (Layer5)"
   }
 ];
 
@@ -778,6 +787,14 @@ export const sob2026ListedOrganizations = [
     "name": "smite",
     "repositories": [],
     "profileLabel": "SoB 2026"
+  },
+  {
+    "id": "mostro-p2p-sob-2026",
+    "program": "Summer of Bitcoin",
+    "name": "MostroP2P",
+    "repositories": [],
+    "profileLabel": "Not on SoB 2026 list",
+    "notes": "Bitcoin/Nostr project; not on the 2026 Summer of Bitcoin list. Repos: mostro-cli, mostro-push-server"
   }
 ];
 
