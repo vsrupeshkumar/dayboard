@@ -73,6 +73,7 @@ const aliases = {
 };
 
 // GitHub organisation logins checked against GitHub search. Orgs without a confirmed login are left out.
+// GitHub organisation logins checked against GitHub search. Orgs without a confirmed login are left out.
 export const githubOrgs = {
   "InVesalius": "invesalius",
   "Sugar Labs": "sugarlabs",
@@ -154,7 +155,35 @@ export const githubOrgs = {
   "Python Software Foundation": "python",
   "Qubes OS": "QubesOS",
   "Blender Foundation": "blender",
-  "Oppia Foundation": "oppia"
+  "Oppia Foundation": "oppia",
+  "52°North Spatial Information Research GmbH": "52north",
+  "TARDIS RT Collaboration": "tardis-sn",
+  "Open HealthCare Network": "ohcnetwork",
+  "D Language Foundation": "dlang",
+  "The Linux Foundation": "linuxfoundation",
+  "Drupal Association": "drupal",
+  "EROFS filesystem": "erofs",
+  "LLVM Compiler Infrastructure": "llvm",
+  "R project for statistical computing": "r-project",
+  "OpenELIS Global": "openelisglobal",
+  "Kotlin Foundation": "KotlinFoundation",
+  "Global Alliance for Genomics and Health": "ga4gh",
+  "The Libreswan Project": "libreswan",
+  "The ns-3 Network Simulator Project": "nsnam",
+  "Cuneiform Digital Library Initiative (CDLI)": "cdli-gh",
+  "Accord Project": "accordproject",
+  "Open Science Initiative for Perfusion Imaging": "OSIPI",
+  "Liquid Galaxy project": "LiquidGalaxy",
+  "OpenAFS": "openafs",
+  "LibreCube Initiative": "LibreCube",
+  "Free and Open Source Silicon Foundation": "fossi-foundation",
+  "NixOS Foundation": "NixOS",
+  "The P4 Language Consortium": "p4lang",
+  "GNU Image Manipulation Program (GIMP)": "GNOME",
+  "Kern": "odudex",
+  "smite": "lnfuzz",
+  "Nostr Components": "saiy2k",
+  "nostream": "cameri"
 };
 
 export function ownerFor(org) {
