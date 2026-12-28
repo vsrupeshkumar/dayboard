@@ -49,7 +49,7 @@ export const sobOwnership = {
 };
 
 // Name aliases between the official lists and names already in the repo.
-const aliases = {
+export const aliases = {
   'cBioPortal for Cancer Genomics': 'cBioPortal',
   'cBioPortal': 'cBioPortal for Cancer Genomics',
   'The Mifos Initiative': 'Mifos Initiative',
@@ -187,6 +187,17 @@ export const githubOrgs = {
   "Nostr Components": "saiy2k",
   "nostream": "cameri"
 };
+
+// All owners of an organisation, in table order (an organisation can be shared by several people).
+export function ownersFor(org) {
+  const candidates = [org.name, aliases[org.name]].filter(Boolean);
+  const table = org.program === 'Summer of Bitcoin' ? sobOwnership : gsocOwnership;
+  const owners = [];
+  for (const [owner, names] of Object.entries(table)) {
+    if (names.some(n => candidates.includes(n))) owners.push(owner);
+  }
+  return owners;
+}
 
 export function ownerFor(org) {
   const candidates = [org.name, aliases[org.name]].filter(Boolean);
