@@ -1,49 +1,50 @@
 // Team ownership for the open-source column.
 // Every person on each programme team owns at least one organisation.
-// GSoC: 18 people, 82 organisations (10 people with 5, 8 people with 4).
-// Summer of Bitcoin: 18 people, 26 organisations (8 people with 2, 10 people with 1).
+// GSoC: 18 people. Vijay and Sasikala hold niche organisations chosen from their resumes;
+// the other 16 people are randomly assigned all 85 organisations (some repeat).
+// Summer of Bitcoin: 18 people, 27 organisations, randomly split (9 people with 2, 9 with 1).
 // Ownership is a responsibility for triage and claimed issues, not a PR target.
 
 export const gsocOwnership = {
-  "GSoC P1": ["Ruby", "webpack", "TARDIS RT Collaboration", "Open HealthCare Network", "gprMax"],
-  "GSoC P2": ["D Language Foundation", "Blender Foundation", "The Linux Foundation", "Invesalius", "Drupal Association"],
-  "GSoC P3": ["MetaCall", "MDAnalysis", "cBioPortal for Cancer Genomics", "Neovim", "The Mifos Initiative"],
-  "GSoC P4": ["EROFS filesystem", "Kornia", "Fortran-lang", "Open Genome Informatics", "52°North Spatial Information Research GmbH"],
-  "GSoC P5": ["Wagtail", "LLVM Compiler Infrastructure", "R project for statistical computing", "Open Technologies Alliance - GFOSS", "OpenELIS Global"],
-  "GSoC P6": ["KubeVirt", "Alaska", "QEMU", "Konflux", "Kotlin Foundation"],
-  "GSoC P7": ["Global Alliance for Genomics and Health", "Boa", "MLLAM", "CERN-HSF", "The Libreswan Project"],
-  "GSoC P8": ["Jenkins", "checkstyle", "The ns-3 Network Simulator Project", "omegaUp", "PEcAn Project"],
-  "GSoC P9": ["Cuneiform Digital Library Initiative (CDLI)", "Open Science Initiative for Perfusion Imaging", "Accord Project", "libssh", "Liquid Galaxy project"],
-  "GSoC P10": ["Joplin", "GRAME", "OpenAFS", "Metasploit", "LibreCube Initiative"],
-  "GSoC P11": ["JSON Schema", "stdlib", "MariaDB", "Free and Open Source Silicon Foundation", "Tiled"],
-  "GSoC P12": ["OpenWISP", "BRL-CAD", "Sugar Labs", "C2SI", "Layer5 (Sistent)"],
-  "GSoC P13": ["HumanAI", "LabLua", "NixOS Foundation", "SageMath", "Stellar Group - HPX"],
-  "GSoC P14": ["OpenVINO Toolkit", "Oppia Foundation", "Kubeflow", "Open Transit Software Foundation"],
-  "GSoC P15": ["GNU Mailman", "MoganLab", "DeepChem", "GeomScale"],
-  "GSoC P16": ["The P4 Language Consortium", "OWASP Foundation", "ScummVM", "Gambit: The package for computation in game theory"],
-  "GSoC P17": ["QC-Devs", "GNU Image Manipulation Program (GIMP)", "OpenMS Inc", "Jitsi"],
-  "GSoC P18": ["Qubes OS", "Python Software Foundation", "Learning Unlimited", "FOSSology"],
+  "GSoC Vijay": ["MoganLab", "Cuneiform Digital Library Initiative (CDLI)", "OpenELIS Global", "Global Alliance for Genomics and Health", "Open Science Initiative for Perfusion Imaging"],
+  "GSoC Sasikala": ["SageMath", "GeomScale", "Gambit: The package for computation in game theory", "R project for statistical computing", "stdlib"],
+  "GSoC P1": ["MDAnalysis", "JSON Schema", "GNU Mailman", "CERN-HSF", "The Linux Foundation", "Open Transit Software Foundation"],
+  "GSoC P2": ["Alaska", "Blender Foundation", "omegaUp", "LabLua", "Fortran-lang", "TARDIS RT Collaboration"],
+  "GSoC P3": ["GeomScale", "LibreCube Initiative", "Open Science Initiative for Perfusion Imaging", "OWASP Foundation", "Metasploit", "OpenWISP"],
+  "GSoC P4": ["SageMath", "OpenMS Inc", "Invesalius", "QC-Devs", "Oppia Foundation", "FOSSology"],
+  "GSoC P5": ["PEcAn Project", "Tiled", "MariaDB", "C2SI", "HumanAI", "Open HealthCare Network"],
+  "GSoC P6": ["Joplin", "Boa", "Layer5 (Sistent)", "GNU Image Manipulation Program (GIMP)", "QEMU"],
+  "GSoC P7": ["Accord Project", "The ns-3 Network Simulator Project", "Open Technologies Alliance - GFOSS", "Python Software Foundation", "52°North Spatial Information Research GmbH"],
+  "GSoC P8": ["Kubeflow", "Drupal Association", "Kotlin Foundation", "Liquid Galaxy project", "Open Genome Informatics"],
+  "GSoC P9": ["The Libreswan Project", "Jenkins", "D Language Foundation", "LLVM Compiler Infrastructure", "GRAME"],
+  "GSoC P10": ["gprMax", "Learning Unlimited", "MLLAM", "OpenAFS", "OpenELIS Global"],
+  "GSoC P11": ["stdlib", "Qubes OS", "R project for statistical computing", "Kornia", "KubeVirt"],
+  "GSoC P12": ["Jitsi", "Wagtail", "libssh", "ScummVM", "webpack"],
+  "GSoC P13": ["Sugar Labs", "cBioPortal for Cancer Genomics", "checkstyle", "The Mifos Initiative", "MetaCall"],
+  "GSoC P14": ["Ruby", "Global Alliance for Genomics and Health", "BRL-CAD", "NixOS Foundation", "MoganLab"],
+  "GSoC P15": ["The P4 Language Consortium", "Free and Open Source Silicon Foundation", "DeepChem", "Gambit: The package for computation in game theory", "Konflux"],
+  "GSoC P16": ["Neovim", "OpenVINO Toolkit", "Stellar Group - HPX", "Cuneiform Digital Library Initiative (CDLI)", "EROFS filesystem"],
 };
 
 export const sobOwnership = {
-  "SoB P1": ["asmap", "BDK"],
-  "SoB P2": ["Bitcoin Core", "Bitcoin Design"],
-  "SoB P3": ["Bitcoin-Fuzz", "braidpool"],
-  "SoB P4": ["Coinswap", "ContextVM"],
-  "SoB P5": ["Cove", "Demand"],
-  "SoB P6": ["Fedimint", "Floresta"],
-  "SoB P7": ["Flotilla", "Formstr"],
-  "SoB P8": ["Jam", "Kern"],
-  "SoB P9": ["Krux", "MostroP2P"],
-  "SoB P10": ["Nostr Components"],
-  "SoB P11": ["nostream"],
-  "SoB P12": ["SeedSigner"],
-  "SoB P13": ["Shopstr"],
-  "SoB P14": ["smite"],
-  "SoB P15": ["Stable Channels"],
-  "SoB P16": ["strfry"],
-  "SoB P17": ["VLS"],
-  "SoB P18": ["Unchained"],
+  "SoB P1": ["braidpool", "BDK"],
+  "SoB P2": ["nostream", "strfry"],
+  "SoB P3": ["Formstr", "Floresta"],
+  "SoB P4": ["Jam", "ContextVM"],
+  "SoB P5": ["Bitcoin Core", "Fedimint"],
+  "SoB P6": ["asmap", "Nostr Components"],
+  "SoB P7": ["Bitcoin-Fuzz", "Bitcoin Design"],
+  "SoB P8": ["Coinswap", "SeedSigner"],
+  "SoB P9": ["VLS", "Krux"],
+  "SoB P10": ["Unchained"],
+  "SoB P11": ["Demand"],
+  "SoB P12": ["Flotilla"],
+  "SoB P13": ["Stable Channels"],
+  "SoB P14": ["Cove"],
+  "SoB P15": ["MostroP2P"],
+  "SoB P16": ["smite"],
+  "SoB P17": ["Kern"],
+  "SoB P18": ["Shopstr"],
 };
 
 // Name aliases between the official lists and names already in the repo.
