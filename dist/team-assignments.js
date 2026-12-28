@@ -2,7 +2,8 @@
 // Every person on each programme team owns at least one organisation.
 // GSoC: 18 people. Vijay and Sasikala hold niche organisations chosen from their resumes;
 // the other 16 people are randomly assigned all 85 organisations (some repeat).
-// Summer of Bitcoin: 18 people, 27 organisations, randomly split (9 people with 2, 9 with 1).
+// Summer of Bitcoin: Vijay and Sasikala hold niche organisations chosen from their resumes;
+// the other 16 people are randomly assigned all 27 organisations (some repeat).
 // Ownership is a responsibility for triage and claimed issues, not a PR target.
 
 export const gsocOwnership = {
@@ -27,24 +28,24 @@ export const gsocOwnership = {
 };
 
 export const sobOwnership = {
-  "SoB P1": ["braidpool", "BDK"],
-  "SoB P2": ["nostream", "strfry"],
-  "SoB P3": ["Formstr", "Floresta"],
-  "SoB P4": ["Jam", "ContextVM"],
-  "SoB P5": ["Bitcoin Core", "Fedimint"],
-  "SoB P6": ["asmap", "Nostr Components"],
-  "SoB P7": ["Bitcoin-Fuzz", "Bitcoin Design"],
-  "SoB P8": ["Coinswap", "SeedSigner"],
-  "SoB P9": ["VLS", "Krux"],
-  "SoB P10": ["Unchained"],
-  "SoB P11": ["Demand"],
+  "SoB Vijay": ["Bitcoin Design", "Nostr Components", "Flotilla", "Formstr"],
+  "SoB Sasikala": ["Floresta", "Bitcoin-Fuzz", "smite", "Coinswap"],
+  "SoB P1": ["ContextVM", "MostroP2P"],
+  "SoB P2": ["Bitcoin Core", "Shopstr"],
+  "SoB P3": ["Jam", "VLS"],
+  "SoB P4": ["smite", "Unchained"],
+  "SoB P5": ["Bitcoin Design", "SeedSigner"],
+  "SoB P6": ["BDK", "Fedimint"],
+  "SoB P7": ["Stable Channels", "Kern"],
+  "SoB P8": ["Formstr", "Krux"],
+  "SoB P9": ["Nostr Components", "Demand"],
+  "SoB P10": ["Cove", "Floresta"],
+  "SoB P11": ["Bitcoin-Fuzz", "asmap"],
   "SoB P12": ["Flotilla"],
-  "SoB P13": ["Stable Channels"],
-  "SoB P14": ["Cove"],
-  "SoB P15": ["MostroP2P"],
-  "SoB P16": ["smite"],
-  "SoB P17": ["Kern"],
-  "SoB P18": ["Shopstr"],
+  "SoB P13": ["braidpool"],
+  "SoB P14": ["nostream"],
+  "SoB P15": ["Coinswap"],
+  "SoB P16": ["strfry"],
 };
 
 // Name aliases between the official lists and names already in the repo.
