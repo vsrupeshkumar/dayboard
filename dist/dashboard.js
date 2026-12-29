@@ -17,6 +17,7 @@ import {showResources} from './resources.js';
 import {showBountyRepos,bugBountyRepos} from './bug-bounty-repos.js';
 import {mountDailyReminder} from './daily-reminder.js';
 import {mountShowcase} from './showcase.js';
+import {renderTeamRoster} from './team-roster.js';
 
 const sections = [
   ['radar','Catch-up radar','Urgent & today','⚡'],
@@ -1076,6 +1077,7 @@ function showOpen(openId,organizationId) {
   const navLinks = [ {label:'Open Summer of Bitcoin tracker',url:sobRoute} ];
   if (local.github) navLinks.push({label:'GitHub · @' + local.github,url:'https://github.com/' + encodeURIComponent(local.github)});
   panel.append(linkList(navLinks));
+  panel.append(renderTeamRoster({element,link,sectionHead}));
   const toolbar = element('div','','toolbar');
   const search = element('input');
   search.type = 'search';
