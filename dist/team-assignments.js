@@ -7,13 +7,13 @@
 // Ownership is a responsibility for triage and claimed issues, not a PR target.
 
 export const gsocOwnership = {
-  "GSoC Vijay": ["MoganLab", "Cuneiform Digital Library Initiative (CDLI)", "OpenELIS Global", "Global Alliance for Genomics and Health", "Open Science Initiative for Perfusion Imaging"],
-  "GSoC Sasikala": ["SageMath", "GeomScale", "Gambit: The package for computation in game theory", "R project for statistical computing", "stdlib"],
-  "GSoC P1": ["D Language Foundation", "OpenAFS", "The Libreswan Project", "FOSSology", "Gambit: The package for computation in game theory", "libssh"],
+  "GSoC Vijay": ["OpenELIS Global", "Global Alliance for Genomics and Health", "Open Science Initiative for Perfusion Imaging"],
+  "GSoC Sasikala": ["SageMath", "GeomScale", "R project for statistical computing", "stdlib"],
+  "GSoC P1": ["D Language Foundation", "OpenAFS", "FOSSology", "libssh"],
   "GSoC P2": ["MariaDB", "Blender Foundation", "gprMax", "Alaska", "Joplin", "Ruby"],
-  "GSoC P3": ["cBioPortal for Cancer Genomics", "Konflux", "Open HealthCare Network", "Cuneiform Digital Library Initiative (CDLI)", "C2SI", "Open Science Initiative for Perfusion Imaging"],
-  "GSoC P4": ["The P4 Language Consortium", "omegaUp", "OpenVINO Toolkit", "R project for statistical computing", "Qubes OS", "MoganLab"],
-  "GSoC P5": ["KubeVirt", "Open Transit Software Foundation", "LibreCube Initiative", "Stellar Group - HPX", "Oppia Foundation", "OpenELIS Global"],
+  "GSoC P3": ["cBioPortal for Cancer Genomics", "Konflux", "Open HealthCare Network", "C2SI", "Open Science Initiative for Perfusion Imaging"],
+  "GSoC P4": ["The P4 Language Consortium", "omegaUp", "OpenVINO Toolkit", "R project for statistical computing", "Qubes OS"],
+  "GSoC P5": ["KubeVirt", "Open Transit Software Foundation", "Stellar Group - HPX", "Oppia Foundation", "OpenELIS Global"],
   "GSoC P6": ["Sugar Labs", "QEMU", "LabLua", "checkstyle", "Open Technologies Alliance - GFOSS"],
   "GSoC P7": ["The Mifos Initiative", "GNU Mailman", "Free and Open Source Silicon Foundation", "Invesalius", "Drupal Association"],
   "GSoC P8": ["Layer5 (Sistent)", "EROFS filesystem", "Learning Unlimited", "stdlib", "PEcAn Project"],
