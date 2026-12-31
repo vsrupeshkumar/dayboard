@@ -737,6 +737,7 @@ export const teamRoster = [
 export function renderTeamRoster({element, link, sectionHead}) {
   const wrap = element('section', '', 'team-roster');
   wrap.append(sectionHead('Team roster · 2027 preparation'));
+  wrap.append(link('Download the one-page roster (PDF)', 'team-roster-2027.pdf'));
   const note = element('p', 'Each organisation name opens its repository. Vijaykumar and Sasikala can share organisations with others; the other 16 people have no repeats.', 'meta');
   wrap.append(note);
   for (const person of teamRoster) {
