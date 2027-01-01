@@ -196,7 +196,7 @@ for (const h of opp.hackathons) {
   assert.ok(details.eventDetails[h.id], `Missing eventDetails for ${h.id}`);
   assert.ok(details.eventDetails[h.id].strategy?.length > 15, `Missing strategy on hackathon ${h.id}`);
 }
-assert.equal(opp.twitterLinkedinPrograms.length, 23);
+assert.equal(opp.twitterLinkedinPrograms.length, 24);
 for (const item of opp.twitterLinkedinPrograms) {
   assert.ok(item.checked, `Missing checked date on social #${item.order}`);
   assert.ok(item.strategy?.length > 15, `Missing strategy on social #${item.order}`);

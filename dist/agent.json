@@ -43,6 +43,36 @@
   ],
   "hackathons": [
     {
+      "id": "wemakedevs-checkmate",
+      "title": "Checkmate: The Chainguard Checks Hackathon · WeMakeDevs",
+      "platform": "WeMakeDevs",
+      "source": "https://wemakedevs.org/hackathons/checkmate",
+      "deadline": "2027-01-31T23:59:00+05:30",
+      "open": true,
+      "state": "not-started",
+      "repos": []
+    },
+    {
+      "id": "wemakedevs-health-hacks",
+      "title": "Health Hacks · Bharat Builds Tour (AWS) · WeMakeDevs",
+      "platform": "WeMakeDevs",
+      "source": "https://www.wemakedevs.org/aws/health",
+      "deadline": "2027-01-10T23:59:00+05:30",
+      "open": true,
+      "state": "not-started",
+      "repos": []
+    },
+    {
+      "id": "beyond-tomorrow-2",
+      "title": "Beyond Tomorrow · Chapter 02 (global innovation challenge)",
+      "platform": "Beyond Tomorrow",
+      "source": "https://beyondtomorrowsummit.com/register",
+      "deadline": "2027-01-10",
+      "open": true,
+      "state": "not-started",
+      "repos": []
+    },
+    {
       "id": "bhashini-lepcha-bhutia",
       "title": "Build for Lepcha & Bhutia Hackathon · BHASHINI × Govt of Sikkim",
       "platform": "BHASHINI / Govt of Sikkim",
