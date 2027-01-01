@@ -43,6 +43,16 @@
   ],
   "hackathons": [
     {
+      "id": "iitm-c2g-startup",
+      "title": "C2G Startup Hackathon 2027 · IIT Madras",
+      "platform": "Poster / Google Form",
+      "source": "https://docs.google.com/forms/d/e/1FAIpQLScZcsmZVmZNMbZOkltHuPsw3GEZwJr9kspSTi3tLv0R2SYgQw/viewform",
+      "deadline": "2027-01-15",
+      "open": true,
+      "state": "not-started",
+      "repos": []
+    },
+    {
       "id": "wemakedevs-checkmate",
       "title": "Checkmate: The Chainguard Checks Hackathon · WeMakeDevs",
       "platform": "WeMakeDevs",
